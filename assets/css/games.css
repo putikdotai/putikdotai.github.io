@@ -14,7 +14,10 @@
 
 /* Card grid: one game fills the row; more games flow into columns ------- */
 .game-grid { display: grid; gap: clamp(1rem, .5rem + 2vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-@media (min-width: 46rem) { .game-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 46rem) {
+  .game-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-grid--two .game-card--wide { grid-column: 1 / -1; }  /* the featured card keeps its own row on tablets too */
+}
 
 .game-card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
@@ -41,7 +44,7 @@
   background: var(--card-accent); color: #06120d; box-shadow: 0 6px 18px -6px var(--card-accent);
 }
 
-.game-card-body { display: grid; align-content: start; gap: .5rem; flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.game-card-body { display: flex; flex-direction: column; gap: .5rem; flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
 .game-tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .game-tags li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .65rem; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font-size: var(--t-xs); line-height: 1.2; white-space: nowrap; }
 .game-tags svg { width: 14px; height: 14px; flex: none; }
@@ -49,7 +52,8 @@
 .game-card:hover .game-card-title { color: var(--accent); }
 .game-card-tagline { margin: 0; font-family: var(--font-prose); font-style: italic; font-size: var(--t-md); color: var(--ink-2); }
 .game-card-desc { margin: .2rem 0 0; font-size: var(--t-sm); color: var(--ink-2); }
-.game-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .9rem; }
+/* the button row sits at the bottom, so buttons line up across cards of different text lengths */
+.game-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: auto; padding-top: .9rem; }
 .game-card-cta svg { transition: transform .2s; }
 .game-card:hover .game-card-cta { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .game-card:hover .game-card-cta svg { transform: translateX(3px); }
@@ -60,11 +64,11 @@
 @media (min-width: 56rem) {
   .game-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .game-card--wide .game-card-cover { aspect-ratio: 16 / 10; height: 100%; }
-  .game-card--wide .game-card-body { align-content: center; gap: .65rem; padding: clamp(2rem, 1rem + 2.5vw, 3.5rem); }
+  .game-card--wide .game-card-body { justify-content: center; gap: .65rem; padding: clamp(2rem, 1rem + 2.5vw, 3.5rem); }
   .game-card--wide .game-card-title { font-size: var(--t-2xl); line-height: 1; }
   .game-card--wide .game-card-tagline { font-size: var(--t-lg); }
   .game-card--wide .game-card-desc { font-size: var(--t-md); max-width: 30rem; }
-  .game-card--wide .game-card-foot { margin-top: 1.25rem; }
+  .game-card--wide .game-card-foot { margin-top: 0; padding-top: 1.25rem; }
 }
 
 /* Game page --------------------------------------------------------------- */
