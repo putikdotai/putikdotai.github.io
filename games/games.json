@@ -20,12 +20,17 @@
         "title": "Payment Rush: a 45-second payments arcade game | Putik Dhiraramanti",
         "description": "Tap green, avoid red, catch gold. Process as much money as you can in 45 seconds in Payment Rush, a free browser game on putik.ai."
       },
-      "theme": { "background": "#090c15", "accent": "#38f2b0" },
+      "theme": {
+        "background": "#090c15",
+        "accent": "#38f2b0"
+      },
       "entry": {
         "type": "script",
         "isolate": "shadow",
         "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Sora:wght@600;700;800&display=swap",
-        "styles": ["/games/payment-rush/game/styles.css"],
+        "styles": [
+          "/games/payment-rush/game/styles.css"
+        ],
         "scripts": [
           "/games/payment-rush/game/config.js",
           "/games/payment-rush/game/engine.js",
@@ -40,6 +45,55 @@
         "storageKey": "paymentRush.v1",
         "path": "best",
         "format": "currency",
+        "label": "Your best"
+      }
+    },
+    {
+      "id": "ride-rush",
+      "slug": "ride-rush",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-03",
+      "title": "Ride Rush",
+      "tagline": "Beat the rush.",
+      "description": "Dispatch cars across a busy miniature city. Match drivers to passengers, chain rides into combos and survive rush hour in 60 seconds.",
+      "category": "Strategy / Arcade",
+      "playtime": "60 seconds",
+      "playtimeISO": "PT60S",
+      "cover": "/games/ride-rush/cover.webp",
+      "coverAlt": "A tilted top-down miniature city with mountains, a needle tower and cars driving to waiting passengers, with a ×3 combo and +1,140 points",
+      "ogImage": "/games/ride-rush/og.jpg",
+      "seo": {
+        "title": "Ride Rush: a 60-second ride-hailing dispatch game | Putik Dhiraramanti",
+        "description": "Drag cars to passengers, chain rides and beat rush hour in Ride Rush, a free browser game on putik.ai."
+      },
+      "theme": {
+        "background": "#f6efe3",
+        "accent": "#1fbf6f"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap",
+        "styles": [
+          "/games/ride-rush/game/styles.css"
+        ],
+        "scripts": [
+          "/games/ride-rush/game/config.js",
+          "/games/ride-rush/game/city.js",
+          "/games/ride-rush/game/engine.js",
+          "/games/ride-rush/game/audio.js",
+          "/games/ride-rush/game/art.js",
+          "/games/ride-rush/game/ui.js"
+        ],
+        "mount": "RideRush.mount",
+        "minHeight": "640px",
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+      },
+      "personalBest": {
+        "storageKey": "rideRush.v1",
+        "path": "best",
+        "format": "number",
         "label": "Your best"
       }
     }
