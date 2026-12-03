@@ -9,16 +9,16 @@
       "published": "2026-12-03",
       "title": "Payment Rush",
       "tagline": "Make every tap count.",
-      "description": "Collect payments, dodge fraud, build combos and see how much money you can process before time runs out.",
+      "description": "Collect payments, dodge fraud and build combos in Classic, a seven-city World Tour, a Daily Challenge and six Boss Battles.",
       "category": "Arcade / Reflex",
-      "playtime": "45 seconds",
-      "playtimeISO": "PT45S",
+      "playtime": "30–70 seconds",
+      "playtimeISO": "PT1M",
       "cover": "/games/payment-rush/cover.webp",
       "coverAlt": "A glowing three-by-three grid of payment tiles: green payments, a red fraud alert and a gold VIP payment",
       "ogImage": "/games/payment-rush/og.jpg",
       "seo": {
         "title": "Payment Rush: a free payments arcade game | Putik Dhiraramanti",
-        "description": "Tap green, avoid red, catch gold: a free 45-second payments and fintech arcade game. Process as much money as you can in Payment Rush on putik.ai."
+        "description": "A free payments arcade game: tap payments, dodge fraud, route around failing gateways. Classic, World Tour, Daily Challenge and Boss Battles."
       },
       "theme": {
         "background": "#090c15",
@@ -34,12 +34,14 @@
         "scripts": [
           "/games/payment-rush/game/config.js",
           "/games/payment-rush/game/engine.js",
+          "/games/payment-rush/game/modes.js",
+          "/games/payment-rush/game/progress.js",
           "/games/payment-rush/game/audio.js",
           "/games/payment-rush/game/ui.js"
         ],
         "mount": "PaymentRush.mount",
         "minHeight": "640px",
-        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart], [data-act=pick]"
       },
       "personalBest": {
         "storageKey": "paymentRush.v1",
@@ -48,22 +50,24 @@
         "label": "Your best"
       },
       "howToPlay": [
-        "Tap green payment tiles before they expire to collect the money.",
-        "Never tap red fraud tiles: they cost you money and break your combo.",
-        "Catch gold VIP payments for big amounts, and ignore grey declined ones.",
-        "Grab power-ups such as 2× money, slow motion, a fraud shield or extra seconds.",
-        "Chain correct taps for combo multipliers up to ×5 before the 45 seconds run out."
+        "Tap green payment tiles before they expire. Never tap red fraud, and ignore grey declined payments.",
+        "Chain correct taps for combo multipliers up to ×5, and grab power-ups such as 2× money, slow motion, a fraud shield or extra seconds.",
+        "Classic is the original 45-second rush. Hard and Expert add disguised fraud with red-flag labels, 3D Secure checks that need a second tap, high-value payments and a processor with three lanes.",
+        "World Tour takes you through seven cities, each with its own twist: accepted-method signs, QR symbols, faster expiry, local debit routing. Earn a star to unlock the next city, and three stars to master it.",
+        "Boss Battles have a goal and their own rules, from routing around failing gateways to reconciling a ledger. The Daily Challenge is the same run for everyone each UTC day, with a streak to keep."
       ],
       "about": [
-        "Payment Rush is a 45-second payments arcade game: process as much money as you can while fraud attacks, Black Friday baskets and paydays speed things up.",
-        "It is inspired by Putik Dhiraramanti's work on payments at qlub, where every tap at the table is a real transaction. Free to play in any browser, with no sign-up; your personal best stays on your device."
+        "Payment Rush is a payments arcade game: process as much money as you can while fraud attacks, Black Friday baskets and paydays speed things up. It has a Classic mode in three difficulties, a World Tour, a Daily Challenge, six Boss Battles and ten achievements.",
+        "It is inspired by Putik Dhiraramanti's work on payments at qlub, where every tap at the table is a real transaction. The cities and situations are playful fiction, and the exchange rates in the game are fixed game values. Free to play in any browser, with no sign-up; your progress stays on your device."
       ],
       "keywords": [
         "payments game",
         "payment simulation game",
         "fintech game",
         "arcade",
-        "browser game"
+        "browser game",
+        "daily challenge",
+        "boss battle"
       ]
     },
     {
