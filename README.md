@@ -17,6 +17,8 @@ Personal website of Putik Dhiraramanti. Plain HTML, CSS and a little JavaScript,
 /bi-samples/            BI portfolio (legacy URL)
 /writing/               Articles
 /contact/               Contact
+/games/                 Games landing page (cards generated from games/games.json)
+/games/<slug>/          One page per game (generated; see Games below)
 404.html                Not-found page (GitHub Pages serves it automatically)
 
 assets/css/site.css     All styling. Colours and type are tokens at the top of the file.
@@ -25,7 +27,10 @@ assets/fonts/           Inter (self-hosted, SIL Open Font License).
 assets/img/             Favicon, social sharing image, illustrations.
 partials/               Shared head, header and footer. Edit here, then run the build.
 templates/article.html  Starting point for new articles (not published).
-tools/site.py           Optional helper: sync partials, rebuild sitemap, check links, preview.
+tools/site.py           Helper: sync partials, build the Games section, rebuild sitemap, check links, preview.
+tools/templates/game.html  Layout every game page is generated from.
+games/games.json        The games registry: the single list of all games.
+assets/css/games.css, assets/js/games.js  Games section styles and loader.
 CNAME                   Custom domain (putik.ai). Not in the zip: GitHub creates it when you set the custom domain in Settings → Pages.
 robots.txt, sitemap.xml Search engine files.
 .nojekyll               Tells GitHub Pages to serve files exactly as they are.
@@ -64,6 +69,40 @@ Anything awaiting your confirmation is marked with `class="ph"` and appears on t
    </ul>
    ```
 4. Run `python3 tools/site.py build`, then commit.
+
+## Games
+
+The Games section at `/games/` is generated from one file, `games/games.json`. You never edit the landing page cards or the game pages by hand: `python3 tools/site.py build` renders them from the registry and `tools/templates/game.html`.
+
+### Add a new game
+1. **Add the game's files** under `games/<slug>/`, for example `games/memory-match/game/`. A game can be either:
+   - **script**: JavaScript and CSS files plus a mount function the site calls with an empty element (like Payment Rush's `PaymentRush.mount(element)`). With `"isolate": "shadow"` it renders inside a shadow root, so the site's styles and the game's styles never affect each other.
+   - **iframe**: a self-contained HTML page (any size, any technology), shown in a frame. Add `<meta name="robots" content="noindex">` to that inner page.
+2. **Add artwork**: `cover.webp` (1600 × 1000, the card image) and `og.jpg` (1200 × 630, the social sharing image), both in `games/<slug>/`.
+3. **Register it**: add an entry to `games/games.json` (copy Payment Rush's and change the values). Start with `"status": "draft"`.
+4. **Build and preview**: run `python3 tools/site.py build`, then `python3 tools/site.py serve` and open `/games/<slug>/`. Drafts get a working page with `noindex`, but appear nowhere in the list or the sitemap.
+5. **Publish**: set `"status": "published"`, build again, check, then commit and push.
+
+The landing page adapts by itself: a featured game (or the only game) gets a wide card; other games flow into a grid. Each game page shows "More games" once there is more than one published game. Games published in the last 30 days get a "New" badge.
+
+### Registry fields
+| Field | Required | What it does |
+|---|---|---|
+| `id`, `slug` | yes | Identifier and URL (`/games/<slug>/`). Lowercase words joined by hyphens. |
+| `status` | yes | `published` or `draft`. |
+| `featured` | no | `true` puts it first, in a wide card. |
+| `published` | yes | Publication date, `YYYY-MM-DD`. Newest first after featured games. |
+| `title`, `tagline`, `description` | yes | Shown on the card and the game page. |
+| `category`, `playtime` | yes | Card tags, e.g. `Arcade / Reflex`, `45 seconds`. `playtimeISO` (e.g. `PT45S`) is optional for search engines. |
+| `cover`, `coverAlt`, `ogImage` | yes (alt optional) | Card artwork and the 1200 × 630 social image. |
+| `seo.title`, `seo.description` | no | Page title and meta description (50 to 165 characters). Defaults are built from the title and description. |
+| `theme.background`, `theme.accent` | no | The game's colours for its card cover and the band it plays in. |
+| `entry` | yes | How to load it: `type` (`script` or `iframe`); for script: `styles`, `scripts`, `mount`, `isolate`, `fonts`; for iframe: `src`, `aspectRatio` or `height`. `minHeight` reserves space while it loads. `scrollIntoViewOn` (CSS selector, optional): when one of these elements is clicked inside the game, the page scrolls the game into full view. |
+| `personalBest` | no | Shows "Your best" on the card from the game's own localStorage: `storageKey`, `path` (e.g. `best`), `format` (`currency`, `number`, `seconds`, `percent`), `label`. |
+
+Each game keeps its own scores under its own storage key; the site only reads them. Game code is only downloaded on that game's own page, when its stage scrolls into view.
+
+**Payment Rush** lives in `games/payment-rush/game/`. Those five files are the finished prototype. Don't edit them as part of site changes.
 
 ## Images
 

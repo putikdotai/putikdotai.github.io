@@ -1,0 +1,100 @@
+/* ==========================================================================
+   putik.ai — Games section
+   Builds on the tokens in site.css (paper, ink, accent, radius, type scale).
+   Each game brings its own look on its card cover and stage via two custom
+   properties set from games/games.json: --card-bg / --game-bg and --card-accent.
+   Games themselves are isolated (shadow DOM or iframe), so nothing here styles them.
+   ========================================================================== */
+
+/* Landing --------------------------------------------------------------- */
+.games-hero h1 { font-size: clamp(2.75rem, 1.4rem + 5.4vw, 5.5rem); letter-spacing: -0.04em; }
+.games-kicker { margin: .75rem 0 0; font-family: var(--font-prose); font-style: italic; font-size: var(--t-xl); line-height: 1.25; color: var(--accent); }
+.games-hero .lede { margin-top: 1.25rem; }
+.games-note { margin: 1.75rem 0 0; font-size: var(--t-sm); color: var(--ink-3); }
+
+/* Card grid: one game fills the row; more games flow into columns ------- */
+.game-grid { display: grid; gap: clamp(1rem, .5rem + 2vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+
+.game-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m);
+  overflow: hidden; text-decoration: none; color: inherit;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .2s, box-shadow .3s;
+}
+.game-card:hover { color: inherit; border-color: var(--ink); transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(10, 14, 24, .55); }
+.game-card:active { transform: translateY(-1px); }
+.game-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-m); }
+
+.game-card-cover { position: relative; aspect-ratio: 16 / 10; background: var(--card-bg); overflow: hidden; }
+.game-card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.game-card:hover .game-card-cover img { transform: scale(1.045); }
+.game-card-cover::after { /* a hairline of the game's accent, like a screen bezel catching light */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--card-accent) 70%, transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.game-card:hover .game-card-cover::after { opacity: 1; }
+.game-card-new {
+  position: absolute; right: 1rem; bottom: 1rem; padding: .4rem .65rem; border-radius: 999px;
+  font: 600 var(--t-xs)/1 var(--font-ui); letter-spacing: .01em;
+  background: var(--card-accent); color: #06120d; box-shadow: 0 6px 18px -6px var(--card-accent);
+}
+
+.game-card-body { display: grid; align-content: start; gap: .5rem; flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.game-tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.game-tags li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .65rem; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font-size: var(--t-xs); line-height: 1.2; white-space: nowrap; }
+.game-tags svg { width: 14px; height: 14px; flex: none; }
+.game-card-title { margin-top: .35rem; font-size: var(--t-xl); transition: color .15s; }
+.game-card:hover .game-card-title { color: var(--accent); }
+.game-card-tagline { margin: 0; font-family: var(--font-prose); font-style: italic; font-size: var(--t-md); color: var(--ink-2); }
+.game-card-desc { margin: .2rem 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+.game-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .9rem; }
+.game-card-cta svg { transition: transform .2s; }
+.game-card:hover .game-card-cta { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.game-card:hover .game-card-cta svg { transform: translateX(3px); }
+.game-card-best { display: inline-flex; align-items: baseline; gap: .4rem; font-size: var(--t-sm); color: var(--ink-2); }
+.game-card-best b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-md); color: var(--ink); font-feature-settings: "tnum"; }
+
+/* Featured, or the only game: a wide card with the art on the left ----- */
+@media (min-width: 56rem) {
+  .game-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .game-card--wide .game-card-cover { aspect-ratio: 16 / 10; height: 100%; }
+  .game-card--wide .game-card-body { align-content: center; gap: .65rem; padding: clamp(2rem, 1rem + 2.5vw, 3.5rem); }
+  .game-card--wide .game-card-title { font-size: var(--t-2xl); line-height: 1; }
+  .game-card--wide .game-card-tagline { font-size: var(--t-lg); }
+  .game-card--wide .game-card-desc { font-size: var(--t-md); max-width: 30rem; }
+  .game-card--wide .game-card-foot { margin-top: 1.25rem; }
+}
+
+/* Game page --------------------------------------------------------------- */
+.game-head { padding-block: clamp(1.25rem, .75rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+.game-crumbs { margin-bottom: clamp(.75rem, .5rem + 1vw, 1.25rem); }
+.game-crumbs a { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; font-weight: 500; text-decoration: none; color: var(--ink-2); }
+.game-crumbs a:hover { color: var(--accent); }
+.game-crumbs svg { width: 18px; height: 18px; transition: transform .2s; }
+.game-crumbs a:hover svg { transform: translateX(-3px); }
+.game-head-row { display: grid; gap: 1rem 2.5rem; }
+@media (min-width: 52rem) { .game-head-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+.game-head h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); letter-spacing: -0.03em; }
+.game-head-text p { margin: .6rem 0 0; max-width: 40rem; color: var(--ink-2); }
+.game-head-side { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+@media (min-width: 52rem) { .game-head-side { justify-content: flex-end; } .game-share-status { text-align: right; } }
+.game-share-status { flex-basis: 100%; min-height: 1.2em; margin: 0; font-size: var(--t-xs); color: var(--ink-3); }
+
+/* The stage: a full-width band in the game's own colour; the game draws inside it */
+.game-stage-band { background: var(--game-bg, #10141c); color-scheme: dark; }
+.game-stage { position: relative; width: 100%; }
+.game-host { display: block; width: 100%; }
+.game-frame { display: block; width: 100%; border: 0; }
+.game-loading { margin: 0; padding: 8rem var(--gutter); text-align: center; font-size: var(--t-sm); color: #8f97ad; }
+.game-loading.is-error { color: #ff9a8f; }
+
+/* More games ------------------------------------------------------------- */
+.more-games h2 { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.is-game-page .site-footer { margin-top: 0; }
+.is-game-page main:has(.more-games) + .site-footer { margin-top: var(--space-section); }
+
+@media (max-width: 40rem) {
+  .game-head h1 { font-size: 2rem; }
+  .game-head-text p { font-size: var(--t-sm); }
+}

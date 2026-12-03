@@ -1,0 +1,47 @@
+{
+  "$comment": "The games registry. Every game on putik.ai is listed here. Run `python3 tools/site.py build` after editing: it builds /games/ and each game's page from this file and templates/game.html. Field reference: README.md > Games.",
+  "games": [
+    {
+      "id": "payment-rush",
+      "slug": "payment-rush",
+      "status": "published",
+      "featured": true,
+      "published": "2026-12-03",
+      "title": "Payment Rush",
+      "tagline": "Make every tap count.",
+      "description": "Collect payments, dodge fraud, build combos and see how much money you can process before time runs out.",
+      "category": "Arcade / Reflex",
+      "playtime": "45 seconds",
+      "playtimeISO": "PT45S",
+      "cover": "/games/payment-rush/cover.webp",
+      "coverAlt": "A glowing three-by-three grid of payment tiles: green payments, a red fraud alert and a gold VIP payment",
+      "ogImage": "/games/payment-rush/og.jpg",
+      "seo": {
+        "title": "Payment Rush: a 45-second payments arcade game | Putik Dhiraramanti",
+        "description": "Tap green, avoid red, catch gold. Process as much money as you can in 45 seconds in Payment Rush, a free browser game on putik.ai."
+      },
+      "theme": { "background": "#090c15", "accent": "#38f2b0" },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Sora:wght@600;700;800&display=swap",
+        "styles": ["/games/payment-rush/game/styles.css"],
+        "scripts": [
+          "/games/payment-rush/game/config.js",
+          "/games/payment-rush/game/engine.js",
+          "/games/payment-rush/game/audio.js",
+          "/games/payment-rush/game/ui.js"
+        ],
+        "mount": "PaymentRush.mount",
+        "minHeight": "640px",
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+      },
+      "personalBest": {
+        "storageKey": "paymentRush.v1",
+        "path": "best",
+        "format": "currency",
+        "label": "Your best"
+      }
+    }
+  ]
+}
