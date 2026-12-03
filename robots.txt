@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /templates/
+Disallow: /partials/
+Disallow: /tools/
+
+Sitemap: https://putik.ai/sitemap.xml
