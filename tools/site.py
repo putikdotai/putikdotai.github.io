@@ -364,7 +364,7 @@ def build_seo():
     person_id, site_id = f"{SITE_URL}/#person", f"{SITE_URL}/#website"
     person_node = {
         "@type": "Person", "@id": person_id, "name": person["name"], "alternateName": person.get("alternateName"),
-        "url": f"{SITE_URL}/", "jobTitle": person.get("jobTitle"),
+        "url": f"{SITE_URL}/", "jobTitle": person.get("jobTitle"), "description": person.get("description"),
         "worksFor": {"@type": "Organization", "name": person["worksFor"]} if person.get("worksFor") else None,
         "address": dict({"@type": "PostalAddress"}, **person["address"]) if person.get("address") else None,
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in person.get("alumniOf", [])] or None,
