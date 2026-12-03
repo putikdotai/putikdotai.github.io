@@ -203,6 +203,73 @@
         "mega sale",
         "browser game"
       ]
+    },
+    {
+      "id": "traffic-escape",
+      "slug": "traffic-escape",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-03",
+      "title": "Traffic Escape",
+      "tagline": "Beat the traffic. Beat the clock.",
+      "description": "Pick up passengers, dodge traffic and keep your five-star streak alive. An endless ride-hailing arcade game: how many rides can you complete?",
+      "category": "Arcade / Driving",
+      "playtime": "Endless",
+      "playtimeISO": "PT2M",
+      "cover": "/games/traffic-escape/cover.webp",
+      "coverAlt": "A tilted top-down miniature city street: a mint car boosts between a taxi, a bus and a van, past a trail of gold coins, with a +$150 fare and a near miss",
+      "ogImage": "/games/traffic-escape/og.jpg",
+      "seo": {
+        "title": "Traffic Escape: a ride-hailing arcade game | Putik Dhiraramanti",
+        "description": "Switch lanes, dodge traffic and get every passenger there on time in Traffic Escape, a free endless arcade game on putik.ai."
+      },
+      "theme": {
+        "background": "#0b1018",
+        "accent": "#38f2b0"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap",
+        "styles": [
+          "/games/traffic-escape/game/styles.css"
+        ],
+        "scripts": [
+          "/games/traffic-escape/game/config.js",
+          "/games/traffic-escape/game/engine.js",
+          "/games/traffic-escape/game/audio.js",
+          "/games/traffic-escape/game/art.js",
+          "/games/traffic-escape/game/ui.js"
+        ],
+        "mount": "TrafficEscape.mount",
+        "minHeight": "760px",
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+      },
+      "personalBest": {
+        "storageKey": "trafficEscape.v1",
+        "path": "best.score",
+        "format": "number",
+        "label": "Your best"
+      },
+      "howToPlay": [
+        "Swipe left or right, use the arrow keys or A and D, or tap the arrow buttons to change lanes.",
+        "Each passenger has a destination and a countdown: reach the green drop-off zone before the timer runs out.",
+        "Dodge cars, buses, slow carts and roadworks. Cars about to change lanes flash their indicators first.",
+        "Collect coins to fill your boost, then press Space or Boost to speed up. Nothing can hurt you while boosting.",
+        "You have three health points. Smooth, on-time rides earn five stars, bigger tips and the occasional repair."
+      ],
+      "about": [
+        "Traffic Escape is an endless lane-switching arcade game: drive through downtown, quiet neighbourhoods, the highway and the airport, picking up airport runs, business travellers, tourists, VIPs and late-night passengers, with rush hour, rain and road closures along the way.",
+        "It is inspired by Putik Dhiraramanti's years leading pricing and platform products at Snapp!, one of West Asia's largest ride-hailing apps. The city and its passengers are fiction, and so is the driving: please don't drive like this. Free to play in any browser, with no sign-up; your best scores and unlocked cars stay on your device."
+      ],
+      "keywords": [
+        "ride-hailing game",
+        "driving game",
+        "endless runner",
+        "taxi game",
+        "arcade",
+        "browser game"
+      ]
     }
   ]
 }

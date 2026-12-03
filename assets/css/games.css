@@ -17,6 +17,8 @@
 @media (min-width: 46rem) {
   .game-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game-grid--two .game-card--wide { grid-column: 1 / -1; }  /* the featured card keeps its own row on tablets too */
+  .game-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }  /* three cards share one row: no card left alone */
+  .game-grid--three .game-card--wide { grid-column: 1 / -1; }
 }
 
 .game-card {

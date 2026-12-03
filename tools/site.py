@@ -164,12 +164,13 @@ def build_games():
     landing = os.path.join(ROOT, "games", "index.html")
     src = read(landing)
     # One game: a wide card. Two games: two equal cards side by side. Three or more: the
-    # featured game goes wide above the grid.
+    # featured game goes wide above the grid. Two or three regular cards always fill one row.
     n = len(published)
     wide = [n == 1 or (n >= 3 and g.get("featured", False)) for g in published]
     cards = "\n    ".join(game_card(g, "h2", wide=w) for g, w in zip(published, wide))
     # when exactly two regular cards remain, they share one row evenly instead of leaving a gap
-    grid_class = "game-grid game-grid--two" if wide.count(False) == 2 else "game-grid"
+    regular = wide.count(False)
+    grid_class = "game-grid game-grid--two" if regular == 2 else "game-grid game-grid--three" if regular == 3 else "game-grid"
     grid = f'<div class="{grid_class}">\n    {cards}\n    </div>' if published else ""
     out = re.sub(r"(<!-- @games:list -->)(.*?)(<!-- /@games:list -->)", lambda m: f"{m.group(1)}\n    {grid}\n{m.group(3)}", src, flags=re.S)
     out = re.sub(r"\n?<!-- @games:jsonld -->.*?<!-- /@games:jsonld -->", "", out, flags=re.S)  # structured data: see build_seo()
@@ -183,7 +184,7 @@ def build_games():
         more = ""
         if others:
             more = ('  <section class="section--tight section--rule more-games" aria-labelledby="more-games-title">\n'
-                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid' + (' game-grid--two' if len(others) == 2 else '') + '">\n      '
+                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid' + (' game-grid--two' if len(others) == 2 else ' game-grid--three' if len(others) == 3 else '') + '">\n      '
                     + "\n      ".join(game_card(o, "h3") for o in others) + "\n      </div>\n    </div>\n  </section>")
         entry = dict(g["entry"])
         seo = g.get("seo", {})
