@@ -156,8 +156,12 @@ def build_games():
     # 1. Landing page cards and structured data
     landing = os.path.join(ROOT, "games", "index.html")
     src = read(landing)
-    cards = "\n    ".join(game_card(g, "h2", wide=g.get("featured", False) or len(published) == 1) for g in published)
-    grid = f'<div class="game-grid">\n    {cards}\n    </div>' if published else ""
+    # One game: a wide card. Two games: two equal cards side by side, so neither sits alone
+    # next to an empty column. Three or more: the featured game goes wide above the grid.
+    n = len(published)
+    cards = "\n    ".join(game_card(g, "h2", wide=n == 1 or (n >= 3 and g.get("featured", False))) for g in published)
+    grid_class = "game-grid game-grid--pair" if n == 2 else "game-grid"
+    grid = f'<div class="{grid_class}">\n    {cards}\n    </div>' if published else ""
     out = re.sub(r"(<!-- @games:list -->)(.*?)(<!-- /@games:list -->)", lambda m: f"{m.group(1)}\n    {grid}\n{m.group(3)}", src, flags=re.S)
     out = re.sub(r"(<!-- @games:jsonld -->)(.*?)(<!-- /@games:jsonld -->)", lambda m: f"{m.group(1)}\n{games_jsonld_list(published)}\n{m.group(3)}", out, flags=re.S)
     if out != src:

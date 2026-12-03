@@ -83,14 +83,14 @@ The Games section at `/games/` is generated from one file, `games/games.json`. Y
 4. **Build and preview**: run `python3 tools/site.py build`, then `python3 tools/site.py serve` and open `/games/<slug>/`. Drafts get a working page with `noindex`, but appear nowhere in the list or the sitemap.
 5. **Publish**: set `"status": "published"`, build again, check, then commit and push.
 
-The landing page adapts by itself: a featured game (or the only game) gets a wide card; other games flow into a grid. Each game page shows "More games" once there is more than one published game. Games published in the last 30 days get a "New" badge.
+The landing page adapts by itself: a single game gets a wide card, two games sit side by side as equal cards, and with three or more the featured game gets a wide card above a grid of the rest. Each game page shows "More games" once there is more than one published game. Games published in the last 30 days get a "New" badge.
 
 ### Registry fields
 | Field | Required | What it does |
 |---|---|---|
 | `id`, `slug` | yes | Identifier and URL (`/games/<slug>/`). Lowercase words joined by hyphens. |
 | `status` | yes | `published` or `draft`. |
-| `featured` | no | `true` puts it first, in a wide card. |
+| `featured` | no | `true` puts it first, and in a wide card once there are three or more games. |
 | `published` | yes | Publication date, `YYYY-MM-DD`. Newest first after featured games. |
 | `title`, `tagline`, `description` | yes | Shown on the card and the game page. |
 | `category`, `playtime` | yes | Card tags, e.g. `Arcade / Reflex`, `45 seconds`. `playtimeISO` (e.g. `PT45S`) is optional for search engines. |
