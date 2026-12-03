@@ -355,6 +355,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tl-body h3 { font-size: var(--t-xl); }
 .tl-role { font-weight: 500; color: var(--ink-2); margin: .3rem 0 .9rem; }
 .tl-body > p { color: var(--ink-2); }
+.edu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.edu-list h3 { font-size: var(--t-xl); }
+.edu-list .tl-role { margin-bottom: 0; }
 .tl-more { margin-top: .5rem; }
 .tl-more > button { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem 0; border: 0; background: none; color: var(--ink); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
 .tl-more > button:hover { color: var(--accent); }

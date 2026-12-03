@@ -14,7 +14,7 @@
 
 /* Card grid: one game fills the row; more games flow into columns ------- */
 .game-grid { display: grid; gap: clamp(1rem, .5rem + 2vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-.game-grid--pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+@media (min-width: 46rem) { .game-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .game-card {
   position: relative; display: flex; flex-direction: column; min-width: 0;

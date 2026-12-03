@@ -96,6 +96,55 @@
         "format": "number",
         "label": "Your best"
       }
+    },
+    {
+      "id": "mega-sale-madness",
+      "slug": "mega-sale-madness",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-03",
+      "title": "Mega Sale Madness",
+      "tagline": "Big deals. Bigger chaos.",
+      "description": "Sort packages into the right lanes on the biggest shopping night of the year. Reject the damaged ones, catch duplicates and keep the warehouse from overflowing.",
+      "category": "Arcade / Sorting",
+      "playtime": "60 seconds",
+      "playtimeISO": "PT60S",
+      "cover": "/games/mega-sale-madness/cover.webp",
+      "coverAlt": "A neon-lit miniature warehouse with cardboard packages on a conveyor above orange, purple, mint and red sorting lanes, with a ×3 combo and +2,250 points",
+      "ogImage": "/games/mega-sale-madness/og.jpg",
+      "seo": {
+        "title": "Mega Sale Madness: a 60-second package-sorting game | Putik Dhiraramanti",
+        "description": "Drag packages into the right lanes, reject the duplicates and survive the mega sale in this free browser game on putik.ai."
+      },
+      "theme": {
+        "background": "#150a21",
+        "accent": "#ff8a3d"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap",
+        "styles": [
+          "/games/mega-sale-madness/game/styles.css"
+        ],
+        "scripts": [
+          "/games/mega-sale-madness/game/config.js",
+          "/games/mega-sale-madness/game/track.js",
+          "/games/mega-sale-madness/game/engine.js",
+          "/games/mega-sale-madness/game/audio.js",
+          "/games/mega-sale-madness/game/art.js",
+          "/games/mega-sale-madness/game/ui.js"
+        ],
+        "mount": "MegaSale.mount",
+        "minHeight": "680px",
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+      },
+      "personalBest": {
+        "storageKey": "megaSale.v1",
+        "path": "best",
+        "format": "number",
+        "label": "Your best"
+      }
     }
   ]
 }
