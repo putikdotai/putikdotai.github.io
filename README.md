@@ -109,7 +109,7 @@ Each game keeps its own scores under its own storage key; the site only reads th
 - Put images in `assets/img/` (articles: `assets/img/writing/`). Prefer WebP or optimized JPEG, under 300 KB, at most 2000 px wide.
 - Always include `alt` text describing what the image shows, plus `width`, `height` and `loading="lazy"` (except images at the very top of a page).
 - A portrait, if you add one: `assets/img/portrait.jpg`, and only one you hold the rights to.
-- To change the social sharing image, replace `assets/img/og-default.png` (1200 × 630).
+- To change the default social sharing image, replace `assets/img/og-default.png` (1200 × 630). The Games page uses `games/og.jpg`; each game has its own `og.jpg`.
 
 ## Add your email or résumé
 
@@ -170,3 +170,25 @@ Ask the tool to run `python3 tools/site.py check` after changes, and to keep con
 ## Credits and licences
 
 Inter typeface by The Inter Project Authors, SIL Open Font License 1.1 (`assets/fonts/LICENSE-Inter.txt`). Body text uses the visitor's system serif (Charter on Apple devices). All illustrations are original SVG.
+
+## SEO
+
+Search and sharing settings are generated, so a new page or game only needs its own text.
+
+**What each page writes by hand** (in its `<head>`): `<title>` (about 60 characters, ending `| Putik Dhiraramanti`), `<meta name="description">` (50–165 characters), `<link rel="canonical">` with the page's own URL, and the `og:` tags (`og:type`, `og:title`, `og:description`, `og:url`). Add `og:image` only if the page has its own share image; otherwise the default from `partials/head.html` is used.
+
+**What `python3 tools/site.py build` adds:** between `<!-- @seo -->` markers before `</head>`, a robots tag and one JSON-LD graph with:
+- `WebSite` (name **Putik**, alternate name Putik Dhiraramanti) and `Person` (Putik Dhiraramanti, with verified profiles in `sameAs`), both from `tools/seo.json`;
+- the page itself (`WebPage`, or the type set in `tools/seo.json`: ProfilePage, AboutPage, ContactPage, CollectionPage) with its last-modified date from git;
+- a `BreadcrumbList` (Home › parent › page). The parent is the folder above, unless `tools/seo.json` sets one (case studies sit under Work);
+- `VideoGame` for every game (from `games/games.json`), the game list on /games/, and `Article` for any page with `og:type` article and `article:published_time`.
+
+It also rebuilds `sitemap.xml` from every page that has a canonical URL and no `noindex`, with git dates and share images. Pages marked `noindex` (drafts, templates, 404) are left out automatically.
+
+**`python3 tools/site.py check`** fails if a page is missing any of the above, if its canonical or `og:url` doesn't match its folder, if its title runs over 70 characters, if its structured data is invalid or missing a breadcrumb, or if it names a country or city the site refers to as West Asia.
+
+**Adding a page:** create the folder and `index.html`, fill in the head tags above, add a link to it from its parent page (and the footer if it's a main section), optionally add a line to `tools/seo.json` for a custom type, breadcrumb name or parent, then run `build` and `check`.
+
+**Adding a game:** add its entry to `games/games.json` with `seo.title`, `seo.description`, `coverAlt`, `howToPlay` (a list of short steps), `about` (one or two paragraphs) and `keywords`; add `cover.webp`, `cover-800.webp` (800 × 500) and `og.jpg`. The build makes the page, card, structured data and sitemap entry.
+
+Never hide text, stuff keywords or write content only for search engines. Google reads what visitors read.

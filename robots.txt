@@ -3,5 +3,7 @@ Allow: /
 Disallow: /templates/
 Disallow: /partials/
 Disallow: /tools/
+Disallow: /README.md
+Disallow: /DEPLOYMENT.md
 
 Sitemap: https://putik.ai/sitemap.xml

@@ -103,3 +103,10 @@
   .game-head h1 { font-size: 2rem; }
   .game-head-text p { font-size: var(--t-sm); }
 }
+
+/* How to play / About: crawlable text under each game -------------------- */
+.game-info-grid { display: grid; gap: 2rem 4rem; }
+@media (min-width: 52rem) { .game-info-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.game-info h2 { font-size: var(--t-lg); margin-bottom: .9rem; }
+.game-steps { margin: 0; padding-left: 1.25em; display: grid; gap: .55rem; color: var(--ink-2); }
+.game-info p { color: var(--ink-2); max-width: 36rem; }

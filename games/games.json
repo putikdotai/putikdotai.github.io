@@ -17,8 +17,8 @@
       "coverAlt": "A glowing three-by-three grid of payment tiles: green payments, a red fraud alert and a gold VIP payment",
       "ogImage": "/games/payment-rush/og.jpg",
       "seo": {
-        "title": "Payment Rush: a 45-second payments arcade game | Putik Dhiraramanti",
-        "description": "Tap green, avoid red, catch gold. Process as much money as you can in 45 seconds in Payment Rush, a free browser game on putik.ai."
+        "title": "Payment Rush: a free payments arcade game | Putik Dhiraramanti",
+        "description": "Tap green, avoid red, catch gold: a free 45-second payments and fintech arcade game. Process as much money as you can in Payment Rush on putik.ai."
       },
       "theme": {
         "background": "#090c15",
@@ -46,7 +46,25 @@
         "path": "best",
         "format": "currency",
         "label": "Your best"
-      }
+      },
+      "howToPlay": [
+        "Tap green payment tiles before they expire to collect the money.",
+        "Never tap red fraud tiles: they cost you money and break your combo.",
+        "Catch gold VIP payments for big amounts, and ignore grey declined ones.",
+        "Grab power-ups such as 2× money, slow motion, a fraud shield or extra seconds.",
+        "Chain correct taps for combo multipliers up to ×5 before the 45 seconds run out."
+      ],
+      "about": [
+        "Payment Rush is a 45-second payments arcade game: process as much money as you can while fraud attacks, Black Friday baskets and paydays speed things up.",
+        "It is inspired by Putik Dhiraramanti's work on payments at qlub, where every tap at the table is a real transaction. Free to play in any browser, with no sign-up; your personal best stays on your device."
+      ],
+      "keywords": [
+        "payments game",
+        "payment simulation game",
+        "fintech game",
+        "arcade",
+        "browser game"
+      ]
     },
     {
       "id": "ride-rush",
@@ -64,7 +82,7 @@
       "coverAlt": "A tilted top-down miniature city with mountains, a needle tower and cars driving to waiting passengers, with a ×3 combo and +1,140 points",
       "ogImage": "/games/ride-rush/og.jpg",
       "seo": {
-        "title": "Ride Rush: a 60-second ride-hailing dispatch game | Putik Dhiraramanti",
+        "title": "Ride Rush: a ride-hailing dispatch game | Putik Dhiraramanti",
         "description": "Drag cars to passengers, chain rides and beat rush hour in Ride Rush, a free browser game on putik.ai."
       },
       "theme": {
@@ -95,7 +113,25 @@
         "path": "best",
         "format": "number",
         "label": "Your best"
-      }
+      },
+      "howToPlay": [
+        "Drag a green car onto a waiting passenger, or tap the car and then the passenger.",
+        "The car drives to the pickup, then takes the passenger to their flag.",
+        "Watch the patience rings: send the closest free car before a ring runs out.",
+        "VIP, urgent and long-distance passengers pay more but need quicker decisions.",
+        "Chain completed rides for combos up to ×5 and survive rush hour in 60 seconds."
+      ],
+      "about": [
+        "Ride Rush is a 60-second ride-hailing dispatch game set in a fictional miniature city, with rain, concerts, airport rushes and traffic jams to plan around.",
+        "It is inspired by Putik Dhiraramanti's years leading pricing and platform products at Snapp!, one of West Asia's largest ride-hailing apps. Free to play in any browser, with no sign-up."
+      ],
+      "keywords": [
+        "ride-hailing game",
+        "dispatch game",
+        "taxi game",
+        "strategy",
+        "browser game"
+      ]
     },
     {
       "id": "mega-sale-madness",
@@ -113,7 +149,7 @@
       "coverAlt": "A neon-lit miniature warehouse with cardboard packages on a conveyor above orange, purple, mint and red sorting lanes, with a ×3 combo and +2,250 points",
       "ogImage": "/games/mega-sale-madness/og.jpg",
       "seo": {
-        "title": "Mega Sale Madness: a 60-second package-sorting game | Putik Dhiraramanti",
+        "title": "Mega Sale Madness: a package-sorting game | Putik Dhiraramanti",
         "description": "Drag packages into the right lanes, reject the duplicates and survive the mega sale in this free browser game on putik.ai."
       },
       "theme": {
@@ -144,7 +180,25 @@
         "path": "best",
         "format": "number",
         "label": "Your best"
-      }
+      },
+      "howToPlay": [
+        "Drag each box from the conveyor into the lane with the same colour and icon: Electronics, Fashion or Home & Living.",
+        "Send damaged boxes, and the extra copy of a duplicate order, to the red Reject bin.",
+        "Ship gold express orders before their timer runs out for bonus points.",
+        "Tap the wrench or the offline lane to fix technical incidents.",
+        "Keep the backlog from filling up and chain correct sorts for combos up to ×5."
+      ],
+      "about": [
+        "Mega Sale Madness is a 60-second package-sorting game set in a miniature warehouse on the biggest shopping night of the year, with flash sales, voucher glitches and mystery boxes.",
+        "It is inspired by Putik Dhiraramanti's business intelligence and tech support work at Lazada during mega-sale campaigns. Free to play in any browser, with no sign-up."
+      ],
+      "keywords": [
+        "sorting game",
+        "e-commerce game",
+        "warehouse game",
+        "mega sale",
+        "browser game"
+      ]
     }
   ]
 }

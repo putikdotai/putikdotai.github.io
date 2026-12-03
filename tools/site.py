@@ -5,9 +5,12 @@ Nothing here is required to publish: the site is plain HTML and GitHub Pages ser
 These commands just save repetitive editing.
 
   python3 tools/site.py build   Copy partials/head|header|footer.html into every page,
-                                mark the current nav item, and regenerate sitemap.xml.
+                                mark the current nav item, write each page's SEO block
+                                (structured data + robots, from tools/seo.json) and
+                                regenerate sitemap.xml.
   python3 tools/site.py check   Check internal links, assets, titles, descriptions,
-                                canonicals and headings; list unresolved placeholders.
+                                canonicals, social tags, structured data and headings;
+                                list unresolved placeholders.
   python3 tools/site.py serve   Preview locally at http://localhost:8000 (Ctrl+C to stop).
 
 How includes work: a page contains a block like
@@ -19,7 +22,9 @@ import html.parser
 import http.server
 import os
 import re
+import json
 import socketserver
+import subprocess
 import sys
 import urllib.parse
 
@@ -104,9 +109,15 @@ def game_card(g, heading="h2", wide=False):
                 f'data-best-path="{esc(pb.get("path", "best"))}" data-best-format="{esc(pb.get("format", "number"))}" '
                 f'data-best-label="{esc(pb.get("label", "Your best"))}"></span>')
     loading = 'loading="eager" fetchpriority="high"' if wide else 'loading="lazy"'
+    # a smaller cover (same name with -800) lets phones and normal cards skip the full-size image
+    small = g["cover"].replace(".webp", "-800.webp")
+    srcset = ""
+    if small != g["cover"] and os.path.isfile(os.path.join(ROOT, small.lstrip("/"))):
+        sizes = "(min-width: 56rem) 720px, 100vw" if wide else "(min-width: 46rem) 50vw, 100vw"
+        srcset = f' srcset="{esc(small)} 800w, {esc(g["cover"])} 1600w" sizes="{sizes}"'
     return f"""<a class="game-card{' game-card--wide' if wide else ''}" href="/games/{esc(g['slug'])}/" style="{style}" data-published="{esc(g['published'])}">
       <div class="game-card-cover">
-        <img src="{esc(g['cover'])}" alt="" width="1600" height="1000" {loading} decoding="async">
+        <img src="{esc(g['cover'])}"{srcset} alt="{esc(g.get('coverAlt', ''))}" width="1600" height="1000" {loading} decoding="async">
         <span class="game-card-new" hidden>New</span>
       </div>
       <div class="game-card-body">
@@ -122,28 +133,24 @@ def game_card(g, heading="h2", wide=False):
     </a>"""
 
 
-def games_jsonld_list(published):
-    import json
-    items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE_URL}/games/{g['slug']}/", "name": g["title"]}
-             for i, g in enumerate(published)]
-    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Games",
-            "url": f"{SITE_URL}/games/", "description": "Little browser games and creative experiments by Putik Dhiraramanti.",
-            "author": {"@id": f"{SITE_URL}/#person"},
-            "mainEntity": {"@type": "ItemList", "itemListElement": items}}
-    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False).replace("<", "\\u003c") + "\n</script>"
-
-
-def game_jsonld(g):
-    import json
-    data = {"@context": "https://schema.org", "@type": "VideoGame", "name": g["title"],
-            "description": g["description"], "url": f"{SITE_URL}/games/{g['slug']}/",
-            "image": SITE_URL + g["ogImage"], "genre": g["category"], "gamePlatform": "Web browser",
-            "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer",
-            "datePublished": g["published"], "isAccessibleForFree": True,
-            "author": {"@type": "Person", "@id": f"{SITE_URL}/#person", "name": "Putik Dhiraramanti", "url": f"{SITE_URL}/"}}
-    if g.get("playtimeISO"):
-        data["timeRequired"] = g["playtimeISO"]
-    return json.dumps(data, indent=2, ensure_ascii=False).replace("<", "\\u003c")
+def game_info(g):
+    """Crawlable text under the game: how to play and what it is about (from games.json)."""
+    steps = g.get("howToPlay") or []
+    about = g.get("about") or []
+    if not steps and not about:
+        return ""
+    if isinstance(about, str):
+        about = [about]
+    parts = ['  <section class="section--tight game-info" aria-label="About ' + esc(g["title"]) + '">',
+             '    <div class="wrap game-info-grid">']
+    if steps:
+        parts.append('      <div>\n        <h2>How to play</h2>\n        <ol class="game-steps">\n'
+                     + "\n".join(f"          <li>{esc(x)}</li>" for x in steps) + "\n        </ol>\n      </div>")
+    if about:
+        parts.append(f'      <div>\n        <h2>About {esc(g["title"])}</h2>\n'
+                     + "\n".join(f"        <p>{esc(x)}</p>" for x in about) + "\n      </div>")
+    parts.append("    </div>\n  </section>")
+    return "\n".join(parts)
 
 
 def build_games():
@@ -165,7 +172,7 @@ def build_games():
     grid_class = "game-grid game-grid--two" if wide.count(False) == 2 else "game-grid"
     grid = f'<div class="{grid_class}">\n    {cards}\n    </div>' if published else ""
     out = re.sub(r"(<!-- @games:list -->)(.*?)(<!-- /@games:list -->)", lambda m: f"{m.group(1)}\n    {grid}\n{m.group(3)}", src, flags=re.S)
-    out = re.sub(r"(<!-- @games:jsonld -->)(.*?)(<!-- /@games:jsonld -->)", lambda m: f"{m.group(1)}\n{games_jsonld_list(published)}\n{m.group(3)}", out, flags=re.S)
+    out = re.sub(r"\n?<!-- @games:jsonld -->.*?<!-- /@games:jsonld -->", "", out, flags=re.S)  # structured data: see build_seo()
     if out != src:
         write(landing, out)
 
@@ -176,7 +183,7 @@ def build_games():
         more = ""
         if others:
             more = ('  <section class="section--tight section--rule more-games" aria-labelledby="more-games-title">\n'
-                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid">\n      '
+                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid' + (' game-grid--two' if len(others) == 2 else '') + '">\n      '
                     + "\n      ".join(game_card(o, "h3") for o in others) + "\n      </div>\n    </div>\n  </section>")
         entry = dict(g["entry"])
         seo = g.get("seo", {})
@@ -196,15 +203,15 @@ def build_games():
         for k, v in values.items():
             page = page.replace("{{" + k + "}}", esc(v))
         page = page.replace("{{entry_json}}", esc(json.dumps(entry, separators=(",", ":"))))
-        page = page.replace("{{jsonld}}", game_jsonld(g))
         page = page.replace("{{robots}}", '<meta name="robots" content="noindex">\n' if g["status"] == "draft" else "")
         page = page.replace("{{more_games}}", more)
+        page = page.replace("{{game_info}}", game_info(g))
         left = re.findall(r"\{\{\w+\}\}", page)
         if left:
             raise SystemExit(f"game template: unfilled {', '.join(sorted(set(left)))}")
         target = os.path.join(ROOT, "games", g["slug"], "index.html")
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        if not os.path.isfile(target) or strip_includes(read(target)) != strip_includes(page):
+        if not os.path.isfile(target) or strip_includes(strip_seo(read(target))) != strip_includes(page):
             write(target, page)
     print(f"Games: {len(published)} published, {len(games) - len(published)} draft.")
 
@@ -245,34 +252,229 @@ def build():
             write(path, out)
             changed += 1
     print(f"Includes synced: {changed} page(s) updated.")
+    build_seo()
     sitemap()
 
 
 def page_meta(path):
-    src = read(path)
+    src = strip_seo(read(path))
     canon = re.search(r'<link rel="canonical" href="([^"]+)"', src)
     noindex = re.search(r'<meta name="robots" content="[^"]*noindex', src)
     return (canon.group(1) if canon else None), bool(noindex)
 
 
+DEFAULT_OG = f"{SITE_URL}/assets/img/og-default.png"
+
+
 def sitemap():
+    """Every page with a canonical URL and no noindex, newest-first priority by depth.
+    lastmod = the file's last commit date; pages with their own share image list it too."""
     entries = []
     for path in pages():
+        r = rel(path)
+        if r.startswith(("templates/", "partials/")):
+            continue
         canon, noindex = page_meta(path)
         if noindex or not canon:
             continue
-        mtime = datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
         depth = canon.rstrip("/").count("/") - 2
         priority = "1.0" if depth == 0 else ("0.8" if depth == 1 else "0.6")
-        entries.append((canon, mtime, priority))
+        img = head_value(read(path), r'<meta property="og:image" content="([^"]*)"')
+        entries.append((canon, git_date(path), priority, img if img and img != DEFAULT_OG else None))
     entries.sort(key=lambda e: (e[2] != "1.0", e[0]))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, lastmod, pr in entries:
-        lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{pr}</priority></url>")
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for loc, lastmod, pr, img in entries:
+        extra = f"<image:image><image:loc>{esc(img)}</image:loc></image:image>" if img else ""
+        lines.append(f"  <url><loc>{esc(loc)}</loc><lastmod>{lastmod}</lastmod><priority>{pr}</priority>{extra}</url>")
     lines.append("</urlset>")
     write(os.path.join(ROOT, "sitemap.xml"), "\n".join(lines) + "\n")
     print(f"sitemap.xml written with {len(entries)} URL(s).")
+
+
+# ---------------------------------------------------------------- seo
+# Every public page gets one generated block in its <head>, between <!-- @seo --> markers:
+# a robots tag and a single JSON-LD @graph (WebSite, Person, the page itself, its breadcrumb,
+# plus a VideoGame, game list or Article where the page is one). The page's own <title>,
+# meta description, canonical and og:image stay the source for its text; tools/seo.json holds
+# the site identity and any per-page overrides. Nothing here is visible on the page.
+SEO_JSON = os.path.join(ROOT, "tools", "seo.json")
+SEO_RE = re.compile(r"\n?<!-- @seo -->.*?<!-- /@seo -->", re.S)
+LD_RE = re.compile(r'\n?<script type="application/ld\+json">.*?</script>', re.S)
+ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1"
+# Standing content rule: the site says "West Asia", never these names (see README.md).
+BANNED = re.compile(r"\b(iran|iranian|tehran|persia|persian|farsi)\b", re.I)
+
+
+def git_date(path):
+    """Last commit date of a file (YYYY-MM-DD); today if it has uncommitted changes."""
+    today = datetime.date.today().isoformat()
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", path], cwd=ROOT,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        if dirty:
+            return today
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT,
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return out or today
+    except Exception:
+        return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+
+
+def text_of(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
+
+
+def head_value(src, pattern):
+    m = re.search(pattern, src, re.S)
+    return html.unescape(m.group(1)).strip() if m else None
+
+
+def page_info(src):
+    return {
+        "title": head_value(src, r"<title>(.*?)</title>"),
+        "description": head_value(src, r'<meta name="description" content="([^"]*)"'),
+        "canonical": head_value(src, r'<link rel="canonical" href="([^"]+)"'),
+        "og_type": head_value(src, r'<meta property="og:type" content="([^"]*)"'),
+        "og_image": head_value(src, r'<meta property="og:image" content="([^"]*)"'),
+        "published": head_value(src, r'<meta property="article:published_time" content="([^"]*)"'),
+        "h1": text_of(head_value(src, r"<h1[^>]*>(.*?)</h1>")),
+        "noindex": bool(re.search(r'<meta name="robots" content="[^"]*noindex', strip_seo(src))),
+    }
+
+
+def strip_seo(text):
+    return SEO_RE.sub("", text)
+
+
+def url_path_of(path):
+    r = rel(path)
+    return "/" if r == "index.html" else "/" + r[: -len("index.html")]
+
+
+def build_seo():
+    cfg = json.loads(read(SEO_JSON))
+    site, person = cfg["site"], cfg["person"]
+    pages_cfg = cfg.get("pages", {})
+    games = load_games() if os.path.isfile(GAMES_JSON) else []
+    published = [g for g in games if g["status"] == "published"]
+    games_by_path = {f"/games/{g['slug']}/": g for g in games}
+
+    person_id, site_id = f"{SITE_URL}/#person", f"{SITE_URL}/#website"
+    person_node = {
+        "@type": "Person", "@id": person_id, "name": person["name"], "alternateName": person.get("alternateName"),
+        "url": f"{SITE_URL}/", "jobTitle": person.get("jobTitle"),
+        "worksFor": {"@type": "Organization", "name": person["worksFor"]} if person.get("worksFor") else None,
+        "address": dict({"@type": "PostalAddress"}, **person["address"]) if person.get("address") else None,
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in person.get("alumniOf", [])] or None,
+        "knowsAbout": person.get("knowsAbout"), "sameAs": person.get("sameAs"),
+    }
+    website_node = {
+        "@type": "WebSite", "@id": site_id, "url": f"{SITE_URL}/", "name": site["name"],
+        "alternateName": site.get("alternateName"), "description": site.get("description"),
+        "inLanguage": site.get("language", "en"), "publisher": {"@id": person_id},
+    }
+
+    # page path -> info, for breadcrumb labels and parents
+    infos = {}
+    for path in pages():
+        r = rel(path)
+        if r.startswith(("templates/", "partials/")) or not r.endswith("index.html") or "/game/" in r:
+            continue
+        infos[url_path_of(path)] = (path, page_info(read(path)))
+
+    def label(p):
+        if p == "/":
+            return "Home"
+        if p in pages_cfg and pages_cfg[p].get("name"):
+            return pages_cfg[p]["name"]
+        if p in games_by_path:
+            return games_by_path[p]["title"]
+        return (infos.get(p, (None, {}))[1].get("h1") or p.strip("/").split("/")[-1]).strip()
+
+    def parent(p):
+        if p == "/":
+            return None
+        if p in pages_cfg and pages_cfg[p].get("parent"):
+            return pages_cfg[p]["parent"]
+        up = p.rstrip("/").rsplit("/", 1)[0] + "/"
+        return up if up in infos or up == "/" else "/"
+
+    changed = 0
+    for p, (path, info) in sorted(infos.items()):
+        src = read(path)
+        base = strip_seo(src)
+        if info["noindex"] or not info["canonical"]:
+            out = base
+        else:
+            url = info["canonical"]
+            pc = pages_cfg.get(p, {})
+            game = games_by_path.get(p)
+            image = info["og_image"] or SITE_URL + site["image"]
+            page_node = {
+                "@type": pc.get("type", "WebPage"), "@id": url + "#webpage", "url": url,
+                "name": info["title"], "description": info["description"],
+                "isPartOf": {"@id": site_id}, "inLanguage": site.get("language", "en"),
+                "primaryImageOfPage": {"@type": "ImageObject", "url": image},
+                "dateModified": git_date(path), "author": {"@id": person_id},
+            }
+            nodes = [website_node, person_node, page_node]
+            if pc.get("mainEntity") == "person":
+                page_node["mainEntity"] = {"@id": person_id}
+                page_node["about"] = {"@id": person_id}
+            if pc.get("about"):
+                page_node["about"] = {"@type": "Organization", "name": pc["about"]}
+            if game:
+                game_node = {
+                    "@type": "VideoGame", "@id": url + "#game", "name": game["title"], "url": url,
+                    "description": game["description"], "image": SITE_URL + game["ogImage"],
+                    "genre": game["category"], "gamePlatform": "Web browser", "applicationCategory": "Game",
+                    "operatingSystem": "Any", "playMode": "SinglePlayer", "isAccessibleForFree": True,
+                    "inLanguage": site.get("language", "en"), "datePublished": game["published"],
+                    "timeRequired": game.get("playtimeISO"), "keywords": ", ".join(game.get("keywords", [])) or None,
+                    "author": {"@id": person_id}, "publisher": {"@id": person_id},
+                }
+                page_node["mainEntity"] = {"@id": url + "#game"}
+                nodes.append(game_node)
+            if p == "/games/" and published:
+                nodes.append({"@type": "ItemList", "@id": url + "#list", "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "url": f"{SITE_URL}/games/{g['slug']}/", "name": g["title"]}
+                    for i, g in enumerate(published)]})
+                page_node["mainEntity"] = {"@id": url + "#list"}
+            if info["og_type"] == "article" and info["published"]:
+                nodes.append({
+                    "@type": "Article", "@id": url + "#article", "headline": info["h1"] or info["title"],
+                    "description": info["description"], "image": image, "datePublished": info["published"],
+                    "dateModified": git_date(path), "author": {"@id": person_id}, "publisher": {"@id": person_id},
+                    "mainEntityOfPage": {"@id": url + "#webpage"}, "inLanguage": site.get("language", "en"),
+                })
+            if p != "/":
+                trail, q = [], p
+                while q:
+                    trail.insert(0, q)
+                    q = parent(q)
+                page_node["breadcrumb"] = {"@id": url + "#breadcrumb"}
+                nodes.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": label(q), "item": SITE_URL + q}
+                    for i, q in enumerate(trail)]})
+
+            def clean(o):
+                if isinstance(o, dict):
+                    return {k: clean(v) for k, v in o.items() if v not in (None, [], "")}
+                if isinstance(o, list):
+                    return [clean(v) for v in o]
+                return o
+            graph = json.dumps({"@context": "https://schema.org", "@graph": clean(nodes)}, ensure_ascii=False, separators=(",", ":"))
+            graph = graph.replace("<", "\\u003c")
+            block = (f'<!-- @seo -->\n<meta name="robots" content="{ROBOTS_INDEX}">\n'
+                     f'<script type="application/ld+json">\n{graph}\n</script>\n<!-- /@seo -->')
+            # one structured-data source per page: hand-written JSON-LD outside the block is replaced
+            base = LD_RE.sub("", base)
+            out = base.replace("</head>", block + "\n</head>", 1)
+        if out != src:
+            write(path, out)
+            changed += 1
+    print(f"SEO blocks written: {changed} page(s) updated.")
 
 
 # ---------------------------------------------------------------- check
@@ -303,6 +505,41 @@ def resolve(url_path):
     if p.endswith("/"):
         return os.path.isfile(os.path.join(target, "index.html"))
     return os.path.isfile(target) or os.path.isfile(os.path.join(target, "index.html"))
+
+
+def seo_problems(path, src):
+    """Search and sharing checks for one page (see README.md > SEO)."""
+    out = []
+    plain = re.sub(r"<script.*?</script>|<style.*?</style>", " ", src, flags=re.S)
+    if BANNED.search(text_of(plain)) or BANNED.search(" ".join(re.findall(r'content="([^"]*)"', src))):
+        out.append("names a country or city the site refers to as West Asia")
+    canon, noindex = page_meta(path)
+    if noindex or not canon:
+        return out
+    expected = SITE_URL + url_path_of(path)
+    if canon != expected:
+        out.append(f"canonical {canon} should be {expected}")
+    title = head_value(src, r"<title>(.*?)</title>") or ""
+    if len(title) > 70:
+        out.append(f"title is {len(title)} chars (search results show about 60-70)")
+    for prop in ("og:title", "og:description", "og:url", "og:image", "og:type"):
+        if not re.search(rf'<meta property="{prop}" content="[^"]+"', src):
+            out.append(f"missing {prop}")
+    og_url = head_value(src, r'<meta property="og:url" content="([^"]*)"')
+    if og_url and og_url != canon:
+        out.append(f"og:url {og_url} differs from canonical")
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    if len(blocks) != 1 or "<!-- @seo -->" not in src:
+        out.append(f"expected 1 generated structured-data block, found {len(blocks)} (run build)")
+    for b in blocks:
+        try:
+            data = json.loads(b)
+            types = {n.get("@type") for n in data.get("@graph", [data])}
+            if url_path_of(path) != "/" and "BreadcrumbList" not in types:
+                out.append("structured data has no BreadcrumbList")
+        except ValueError as e:
+            out.append(f"invalid JSON-LD: {e}")
+    return out
 
 
 def check():
@@ -348,6 +585,8 @@ def check():
                 problems.append(f"{r}: broken internal link {link}")
         if c.ph and not is_template:
             placeholders[r] = c.ph
+        if not is_template:
+            problems.extend(f"{r}: {x}" for x in seo_problems(path, src))
     for t, where in titles.items():
         if len(where) > 1:
             problems.append(f"Duplicate title '{t}' on: {', '.join(where)}")

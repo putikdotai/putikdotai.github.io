@@ -1,0 +1,38 @@
+{
+  "_readme": "Site-wide identity and per-page settings for search engines. `python3 tools/site.py build` reads this file and writes the structured data (JSON-LD), robots and site-name tags into every public page. Pages not listed here get sensible defaults: type WebPage, parent = the folder above, breadcrumb name = the page's h1. Games come from games/games.json, articles are detected from og:type article. See README.md > SEO.",
+
+  "site": {
+    "name": "Putik",
+    "alternateName": ["Putik Dhiraramanti", "putik.ai"],
+    "description": "Putik Dhiraramanti's website: product leadership in payments and merchant technology, case studies, writing and little browser games.",
+    "language": "en",
+    "image": "/assets/img/og-default.png"
+  },
+
+  "person": {
+    "name": "Putik Dhiraramanti",
+    "alternateName": "Putik",
+    "jobTitle": "Senior Director of Product",
+    "worksFor": "qlub",
+    "address": { "addressLocality": "Dubai", "addressCountry": "AE" },
+    "alumniOf": ["Universidade do Minho", "Universitas Gadjah Mada"],
+    "knowsAbout": ["Payments product management", "Payment gateway integration", "SoftPOS", "Tap to Pay", "Digital wallets", "Merchant payment technology", "Pricing strategy", "Business intelligence", "Product leadership"],
+    "sameAs": ["https://www.linkedin.com/in/putik-d-a31077116/", "https://putik-dhiraramanti.medium.com/"]
+  },
+
+  "pages": {
+    "/":                   { "type": "ProfilePage", "mainEntity": "person" },
+    "/about/":             { "type": "AboutPage", "name": "About", "mainEntity": "person" },
+    "/experience/":        { "type": "ProfilePage", "name": "Experience", "mainEntity": "person" },
+    "/contact/":           { "type": "ContactPage", "name": "Contact" },
+    "/work/":              { "type": "CollectionPage", "name": "Work" },
+    "/writing/":           { "type": "CollectionPage", "name": "Writing" },
+    "/games/":             { "type": "CollectionPage", "name": "Games" },
+    "/qlub-experience/":   { "parent": "/work/", "name": "qlub", "about": "qlub" },
+    "/snapp-experience/":  { "parent": "/work/", "name": "Snapp!", "about": "Snapp!" },
+    "/bamilo-experience/": { "parent": "/work/", "name": "Bamilo", "about": "Bamilo" },
+    "/lazada-experience/": { "parent": "/work/", "name": "Lazada", "about": "Lazada" },
+    "/ifs-experience/":    { "parent": "/work/", "name": "IFS", "about": "IFS" },
+    "/bi-samples/":        { "parent": "/work/", "name": "BI samples" }
+  }
+}
