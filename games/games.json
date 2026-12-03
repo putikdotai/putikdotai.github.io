@@ -270,6 +270,73 @@
         "arcade",
         "browser game"
       ]
+    },
+    {
+      "id": "waiter-rush",
+      "slug": "waiter-rush",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-03",
+      "title": "Waiter Rush",
+      "tagline": "Happy diners. Bigger tips. Total chaos.",
+      "description": "Take orders, serve food, collect tips and survive the dinner rush. An endless restaurant arcade game: how long can you keep your diners happy?",
+      "category": "Arcade / Time management",
+      "playtime": "Endless",
+      "playtimeISO": "PT3M",
+      "cover": "/games/waiter-rush/cover.webp",
+      "coverAlt": "A tilted top-down view of a cosy restaurant mid-rush: a smiling waiter carries pizza and fries down the aisle past a birthday table in party hats, diners waiting under speech bubbles and a +$24 tip in gold coins",
+      "ogImage": "/games/waiter-rush/og.jpg",
+      "seo": {
+        "title": "Waiter Rush: a restaurant arcade game | Putik Dhiraramanti",
+        "description": "Take orders, serve the right dishes and collect tips before your diners lose patience in Waiter Rush, a free endless restaurant game on putik.ai."
+      },
+      "theme": {
+        "background": "#1b2c24",
+        "accent": "#f2c46b"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap",
+        "styles": [
+          "/games/waiter-rush/game/styles.css"
+        ],
+        "scripts": [
+          "/games/waiter-rush/game/config.js",
+          "/games/waiter-rush/game/engine.js",
+          "/games/waiter-rush/game/audio.js",
+          "/games/waiter-rush/game/art.js",
+          "/games/waiter-rush/game/ui.js"
+        ],
+        "mount": "WaiterRush.mount",
+        "minHeight": "760px",
+        "scrollIntoViewOn": "[data-act=play], [data-act=again], [data-act=restart]"
+      },
+      "personalBest": {
+        "storageKey": "waiterRush.v1",
+        "path": "best.score",
+        "format": "number",
+        "label": "Your best"
+      },
+      "howToPlay": [
+        "Tap a table, the kitchen pass or the door, and your waiter walks there and does the job. You can line up to three tasks; tap a lined-up task again to cancel it. On a keyboard, use 1 to 6 for tables, K for the kitchen and D for the door.",
+        "Take each table's order, pick up the dishes at the kitchen pass and serve them to the table with the matching number. The wrong table costs you your streak.",
+        "Bring water, cutlery, drinks and desserts when diners ask, then bring the bill, collect the tip and clean the table for the next guests.",
+        "Every stage has a patience ring. Diners who wait too long walk out and your reputation drops; the shift ends when it reaches zero.",
+        "QR payments, QR ordering, Tap to Pay and bill splitting unlock during each shift, and every six tables earn a power-up: press Space or tap the button to use it."
+      ],
+      "about": [
+        "Waiter Rush is an endless restaurant arcade game: the dining room starts calm with two tables and builds through lunch service and the dinner rush to absolute chaos, with impatient diners, business lunches, families, split bills, VIPs and birthday parties, plus kitchen delays, surprise inspections and everyone wanting the bill at once.",
+        "It is inspired by the hospitality side of Putik Dhiraramanti's work leading payment products at qlub, where restaurant guests pay at the table. The restaurant and its diners are fiction and no real payments happen in the game. Free to play in any browser, with no sign-up; your best scores stay on your device."
+      ],
+      "keywords": [
+        "restaurant game",
+        "waiter game",
+        "time management game",
+        "serving game",
+        "arcade",
+        "browser game"
+      ]
     }
   ]
 }

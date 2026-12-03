@@ -99,6 +99,15 @@ def load_games():
     return games
 
 
+def grid_modifier(n):
+    """Pick a column count that leaves no card alone on its last row."""
+    if n == 2 or n == 4:
+        return " game-grid--two"
+    if n % 3 == 0:
+        return " game-grid--three"
+    return ""
+
+
 def game_card(g, heading="h2", wide=False):
     theme = g.get("theme", {})
     style = f'--card-bg: {esc(theme.get("background", "#10141c"))}; --card-accent: {esc(theme.get("accent", "#93acf2"))}'
@@ -170,7 +179,7 @@ def build_games():
     cards = "\n    ".join(game_card(g, "h2", wide=w) for g, w in zip(published, wide))
     # when exactly two regular cards remain, they share one row evenly instead of leaving a gap
     regular = wide.count(False)
-    grid_class = "game-grid game-grid--two" if regular == 2 else "game-grid game-grid--three" if regular == 3 else "game-grid"
+    grid_class = "game-grid" + grid_modifier(regular)
     grid = f'<div class="{grid_class}">\n    {cards}\n    </div>' if published else ""
     out = re.sub(r"(<!-- @games:list -->)(.*?)(<!-- /@games:list -->)", lambda m: f"{m.group(1)}\n    {grid}\n{m.group(3)}", src, flags=re.S)
     out = re.sub(r"\n?<!-- @games:jsonld -->.*?<!-- /@games:jsonld -->", "", out, flags=re.S)  # structured data: see build_seo()
@@ -184,7 +193,7 @@ def build_games():
         more = ""
         if others:
             more = ('  <section class="section--tight section--rule more-games" aria-labelledby="more-games-title">\n'
-                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid' + (' game-grid--two' if len(others) == 2 else ' game-grid--three' if len(others) == 3 else '') + '">\n      '
+                    '    <div class="wrap">\n      <h2 id="more-games-title">More games</h2>\n      <div class="game-grid' + grid_modifier(len(others)) + '">\n      '
                     + "\n      ".join(game_card(o, "h3") for o in others) + "\n      </div>\n    </div>\n  </section>")
         entry = dict(g["entry"])
         seo = g.get("seo", {})
