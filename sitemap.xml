@@ -4,6 +4,11 @@
   <url><loc>https://putik.ai/about/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/bamilo-experience/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/bi-samples/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://putik.ai/blog/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://putik.ai/blog/category/experiments/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://putik.ai/blog/category/money/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://putik.ai/blog/category/people/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://putik.ai/blog/category/product/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://putik.ai/contact/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/experience/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/games/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority><image:image><image:loc>https://putik.ai/games/og.jpg</image:loc></image:image></url>
@@ -18,5 +23,4 @@
   <url><loc>https://putik.ai/qlub-experience/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/snapp-experience/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://putik.ai/work/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://putik.ai/writing/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
 </urlset>

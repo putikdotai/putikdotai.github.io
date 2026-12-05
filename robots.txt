@@ -3,6 +3,7 @@ Allow: /
 Disallow: /templates/
 Disallow: /partials/
 Disallow: /tools/
+Disallow: /content/
 Disallow: /README.md
 Disallow: /DEPLOYMENT.md
 

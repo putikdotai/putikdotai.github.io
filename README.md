@@ -15,7 +15,11 @@ Personal website of Putik Dhiraramanti. Plain HTML, CSS and a little JavaScript,
 /lazada-experience/     Case study   (legacy URL)
 /ifs-experience/        Early career (legacy URL)
 /bi-samples/            BI portfolio (legacy URL)
-/writing/               Articles
+/blog/                  Blog landing page (generated from content/blog/)
+/blog/<slug>/           One page per published article (generated)
+/blog/category/<name>/  Money, Product, People, Curiosity, Experiments (generated)
+/blog/feed.xml          RSS feed (generated)
+/writing/               Redirects to /blog/ (the old address)
 /contact/               Contact
 /games/                 Games landing page (cards generated from games/games.json)
 /games/<slug>/          One page per game (generated; see Games below)
@@ -26,8 +30,11 @@ assets/js/site.js       Theme toggle, mobile menu, timeline details, hero animat
 assets/fonts/           Inter (self-hosted, SIL Open Font License).
 assets/img/             Favicon, social sharing image, illustrations.
 partials/               Shared head, header and footer. Edit here, then run the build.
-templates/article.html  Starting point for new articles (not published).
-tools/site.py           Helper: sync partials, build the Games section, rebuild sitemap, check links, preview.
+content/blog/           Blog articles as Markdown, one file per article. See Blog below.
+tools/site.py           Helper: sync partials, build the Games section and the blog, rebuild sitemap, check links, preview.
+tools/blog.py           The blog engine (Markdown, covers, feed, search index). Called by site.py.
+tools/templates/blog-page.html  Layout every blog page is generated from.
+assets/css/blog.css, assets/js/blog.js  Blog styles and enhancements (filters, search, reading progress).
 tools/templates/game.html  Layout every game page is generated from.
 games/games.json        The games registry: the single list of all games.
 assets/css/games.css, assets/js/games.js  Games section styles and loader.
@@ -58,17 +65,65 @@ Anything awaiting your confirmation is marked with `class="ph"` and appears on t
 3. Link to it from at least one other page (and from `partials/header.html` if it belongs in the menu).
 4. Run `python3 tools/site.py build` to sync the header/footer and add it to `sitemap.xml`.
 
-## Publish an article
+## Blog
 
-1. Copy `templates/article.html` to `writing/your-article-slug/index.html`.
-2. Replace every ALL-CAPS value (title, description, slug, date, body) and delete the `noindex` line.
-3. In `writing/index.html`, replace the empty state with a list (or add to it):
-   ```html
-   <ul class="post-list">
-     <li class="post"><a href="/writing/your-article-slug/"><time datetime="2027-01-15">Jan 2027</time><span class="post-title">Article title<span class="post-topic">Payments and fintech</span></span><span class="post-src">Article</span></a></li>
-   </ul>
+Every article is one Markdown file in `content/blog/`. `python3 tools/site.py build` turns the published ones into pages, puts them on `/blog/`, its category pages, the home page's "From the blog" list, the RSS feed, the sitemap and the search index. No CMS, database or paid service.
+
+### Publish a new article
+1. Create `content/blog/<slug>.md`. The file name must equal the slug (lowercase words joined by hyphens; it becomes the address `/blog/<slug>/`, so don't change it once published).
+2. Start it with front matter, then write the article in Markdown:
    ```
-4. Run `python3 tools/site.py build`, then commit.
+   ---
+   title: Why every country pays differently
+   subtitle: One or two sentences that sell the article. Used on cards and in search results.
+   slug: why-every-country-pays-differently
+   published: 2027-01-15
+   updated: 2027-01-15
+   category: Money            # Money, Product, People, Curiosity or Experiments
+   tags: [Payments, Fintech]
+   featured: false            # true puts it in the big slot on /blog/ (one article at a time)
+   status: draft              # draft, review or published
+   seo_title: Optional, if the title is too long for search results
+   seo_description: Optional, 50 to 165 characters; the subtitle is used if empty
+   medium_url: Only for articles first published on Medium
+   medium_minutes: 3         # Medium's read time, shown while the card links to Medium
+   link_to_medium: true      # until it's published here, list it on /blog/ with its card linking to Medium
+   context: Optional one-line note shown above the article, e.g. for older pieces
+   review_notes:
+     - Notes for yourself or a reviewer. Shown only in the preview, never published.
+   ---
+
+   Your first paragraph...
+   ```
+   Reading time, the cover illustration and the share image are made for you.
+3. Preview it: `python3 tools/site.py preview`, then open http://localhost:8000/blog/. The preview is a temporary copy that also shows `draft` and `review` articles, with their review notes. Nothing in your folder changes.
+4. When it reads right, set `status: published`, run `python3 tools/site.py og` once (draws the share image; needs Playwright on your machine), then `python3 tools/site.py build` and `python3 tools/site.py check`, and commit.
+
+### Phase 1: list everything, link to Medium
+Until an article's putik.ai version is approved, `link_to_medium: true` gives it a card on /blog/, its category page and the home page list that opens the original on Medium (marked "On Medium", with the Medium title). It gets no page here, no feed entry and no sitemap entry, and none of its revised text is published (the search index holds only its title, subtitle and tags). When you publish the article (`status: published`), the card switches to the putik.ai page by itself. An article without `link_to_medium` is not listed until it is published.
+
+### Update an article
+Edit its Markdown, set `updated:` to today's date, build and commit. The page, feed and structured data pick up the new date.
+
+### Unpublish an article
+Set `status: draft` (or `review`), build and commit. The build removes the article's page, card, feed entry and sitemap entry. Links to it from other articles automatically point to its Medium original instead, or to /blog/. To bring it back, set `status: published` again. To delete it for good, delete the Markdown file and its share image in `assets/img/blog/`.
+
+### Writing in Markdown
+- `## Heading` and `### Subheading` (the title is the H1; don't use `#`). Articles with 3 or more `##` sections and 3+ minutes get a table of contents.
+- Paragraphs, `**bold**`, `*italic*`, `` `code` ``, `[links](/blog/other-slug/)`, `- bullets`, `1. numbered`, `> quotes`, pipe tables, and fenced code blocks with a language (```` ```r ````), which get a Copy button.
+- Images: put them in `assets/img/blog/<slug>/` (WebP or JPEG, under 300 KB, at most 2000 px wide), then `![What the image shows](/assets/img/blog/<slug>/chart.webp "Optional caption")` on its own line.
+- An image still to come: `![Alt text](pending: "What is missing")`. It shows as a dashed placeholder in the preview, and the build refuses to publish an article that still has one. `:::pending` … `:::` does the same for missing text or code.
+- A highlighted box: `:::update Looking back from 2027` … `:::` (or `:::note Title`). Use it to keep new thoughts visibly separate from an older original.
+- `---` on its own line draws a dotted divider.
+
+### Rules the build enforces
+- Front matter must be complete and valid (category, status, dates as YYYY-MM-DD).
+- Published articles can't contain pending images or code.
+- The West Asia rule applies to articles too: `check` fails if any page names the countries listed under Content rules.
+- Each article gets a self-referencing canonical, Open Graph and article tags, BlogPosting structured data with breadcrumbs (Home > Blog > Category > Article) and a sitemap entry. Categories with no published article are marked noindex.
+
+### Medium originals
+Migrated articles keep `medium_url`, and the page ends with "Originally published on Medium on <date>. This article has been revised for putik.ai." linking to the original. Leave the Medium stories online. To point search engines at putik.ai, open each story on Medium → ⋯ menu → More settings → Advanced settings → "This story was originally published elsewhere", paste the putik.ai address, save and publish.
 
 ## Games
 
@@ -108,7 +163,7 @@ Each game keeps its own scores under its own storage key; the site only reads th
 
 ## Images
 
-- Put images in `assets/img/` (articles: `assets/img/writing/`). Prefer WebP or optimized JPEG, under 300 KB, at most 2000 px wide.
+- Put images in `assets/img/` (blog articles: `assets/img/blog/<slug>/`). Prefer WebP or optimized JPEG, under 300 KB, at most 2000 px wide.
 - Always include `alt` text describing what the image shows, plus `width`, `height` and `loading="lazy"` (except images at the very top of a page).
 - A portrait, if you add one: `assets/img/portrait.jpg`, and only one you hold the rights to.
 - To change the default social sharing image, replace `assets/img/og-default.png` (1200 × 630). The Games page uses `games/og.jpg`; each game has its own `og.jpg`.
@@ -162,7 +217,7 @@ Give the tool this repository (or the relevant files) and a specific request. Us
 
 - "In `experience/index.html`, update my current role to … and move qlub's dates to 2021 to 2027. Keep the existing markup pattern."
 - "Add a case study at `/payments-orchestration/` using `qlub-experience/index.html` as the pattern. Here is the content: … Add it to `work/index.html` and run `python3 tools/site.py build`."
-- "Publish an article from `templates/article.html`. Title …, slug …, body: …"
+- "Add a blog article to `content/blog/` as a draft. Title …, category …, tags …, body: … Then run `python3 tools/site.py preview`."
 - "Add this approved outcome to the homepage ledger: …"
 - "Replace the email placeholder with name@domain.com everywhere, using the snippet in `contact/index.html`."
 - "Change the hero headline to … and check it still fits on mobile."

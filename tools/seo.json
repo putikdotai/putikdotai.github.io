@@ -4,7 +4,7 @@
   "site": {
     "name": "Putik",
     "alternateName": ["Putik Dhiraramanti", "putik.ai"],
-    "description": "Putik Dhiraramanti's website: product leadership in payments and merchant technology, case studies, writing and little browser games.",
+    "description": "Putik Dhiraramanti's website: product leadership in payments and merchant technology, case studies, a blog and little browser games.",
     "language": "en",
     "image": "/assets/img/og-default.png"
   },
@@ -27,7 +27,7 @@
     "/experience/":        { "type": "ProfilePage", "name": "Experience", "mainEntity": "person" },
     "/contact/":           { "type": "ContactPage", "name": "Contact" },
     "/work/":              { "type": "CollectionPage", "name": "Work" },
-    "/writing/":           { "type": "CollectionPage", "name": "Writing" },
+    "/blog/":              { "type": "CollectionPage", "name": "Blog" },
     "/games/":             { "type": "CollectionPage", "name": "Games" },
     "/qlub-experience/":   { "parent": "/work/", "name": "qlub", "about": "qlub" },
     "/snapp-experience/":  { "parent": "/work/", "name": "Snapp!", "about": "Snapp!" },
