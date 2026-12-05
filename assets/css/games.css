@@ -19,6 +19,11 @@
   .game-grid--two .game-card--wide { grid-column: 1 / -1; }  /* the featured card keeps its own row on tablets too */
   .game-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }  /* three cards share one row: no card left alone */
   .game-grid--three .game-card--wide { grid-column: 1 / -1; }
+  /* five cards: three on the first row, the last two share the second row evenly */
+  .game-grid--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .game-grid--five > .game-card { grid-column: span 2; }
+  .game-grid--five > .game-card--wide { grid-column: 1 / -1; }
+  .game-grid--five > .game-card:nth-last-child(-n+2) { grid-column: span 3; }
 }
 
 .game-card {

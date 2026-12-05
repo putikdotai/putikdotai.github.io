@@ -337,6 +337,76 @@
         "arcade",
         "browser game"
       ]
+    },
+    {
+      "id": "payment-passport",
+      "slug": "payment-passport",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-05",
+      "title": "Payment Passport",
+      "tagline": "One world. A thousand ways to pay.",
+      "description": "A fast trivia adventure about how the world pays. Beat the clock, travel from Pix in Brazil to PayNow in Singapore and collect passport stamps.",
+      "category": "Trivia / Quiz",
+      "playtime": "2–3 minutes",
+      "playtimeISO": "PT3M",
+      "cover": "/games/payment-passport/cover.webp",
+      "coverAlt": "Split-flap letters spelling Payment Passport beside an illustrated route map with flight arcs and inked passport stamps for the UAE, India and Saudi Arabia",
+      "ogImage": "/games/payment-passport/og.jpg",
+      "seo": {
+        "title": "Payment Passport: a payments trivia game | Putik Dhiraramanti",
+        "description": "A free, fast-paced trivia game about how the world pays. Answer against the clock, earn passport stamps and test your payments knowledge."
+      },
+      "theme": {
+        "background": "#0f3a2e",
+        "accent": "#dcc287"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap",
+        "styles": [
+          "/games/payment-passport/game/styles.css"
+        ],
+        "scripts": [
+          "/games/payment-passport/game/registry.js",
+          "/games/payment-passport/game/questions.js",
+          "/games/payment-passport/game/validate.js",
+          "/games/payment-passport/game/engine.js",
+          "/games/payment-passport/game/progress.js",
+          "/games/payment-passport/game/audio.js",
+          "/games/payment-passport/game/ui.js"
+        ],
+        "mount": "PaymentPassport.mount",
+        "minHeight": "760px",
+        "scrollIntoViewOn": "[data-action=start], [data-action=start-tour], [data-action=retry], [data-action=tour], [data-action=intro], [data-action=passport], [data-action=about], [data-action=home], [data-action=pick-go], [data-action=next]"
+      },
+      "personalBest": {
+        "storageKey": "paymentPassport.v1",
+        "path": "bests.quick",
+        "format": "number",
+        "label": "Quick Checkout best"
+      },
+      "howToPlay": [
+        "Every question is on the clock: 15 seconds in World Tour and the Daily Challenge, 20 in Payment Expert, 10 in Quick Checkout. Running out of time, or pausing or leaving the tab mid-question, counts as a miss.",
+        "World Tour: answer ten questions about a country's payments. Six right earns a bronze stamp, eight silver and all ten gold. Bronze unlocks the next destination.",
+        "Quick Checkout: answer as many as you can in 60 seconds. Five in a row adds three seconds; a miss costs three.",
+        "The Daily Challenge is the same ten questions for everyone each UTC day. Payment Expert is for payments professionals: acquiring, interchange, tokenisation, 3-D Secure and settlement.",
+        "Questions come in many forms: guess the country or payment method, currencies, true or false, odd one out, matching pairs and putting steps in order. Lifelines include 50:50, Ask the Local, Extra time and Skip."
+      ],
+      "about": [
+        "Payment Passport is a trivia adventure about payment systems around the world, from instant transfers and national card schemes to currencies and payment history. It has four modes, collectible passport stamps, achievements and explorer titles.",
+        "It is inspired by Putik Dhiraramanti's work leading payment products across international markets at qlub. Every published question was checked against a public source, such as a central bank or a payment scheme operator, and each answer links to it. Free to play in any browser, with no sign-up; your progress stays on your device."
+      ],
+      "keywords": [
+        "payments trivia",
+        "fintech quiz",
+        "payment methods",
+        "instant payments",
+        "currency quiz",
+        "browser game",
+        "daily challenge"
+      ]
     }
   ]
 }

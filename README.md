@@ -102,6 +102,8 @@ The landing page adapts by itself: a single game gets a wide card, two games sit
 
 Each game keeps its own scores under its own storage key; the site only reads them. Game code is only downloaded on that game's own page, when its stage scrolls into view.
 
+**Payment Passport** lives in `games/payment-passport/game/` (a trivia game: `questions.js` holds the question bank with a source for every published fact; `registry.js` holds the markets). Its working copy, tests and cover tool live outside this repo. Change facts only after checking a source.
+
 **Payment Rush** lives in `games/payment-rush/game/`. Those five files are the finished prototype. Don't edit them as part of site changes.
 
 ## Images

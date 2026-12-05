@@ -105,6 +105,8 @@ def grid_modifier(n):
         return " game-grid--two"
     if n % 3 == 0:
         return " game-grid--three"
+    if n == 5:
+        return " game-grid--five"
     return ""
 
 
