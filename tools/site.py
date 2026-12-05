@@ -331,6 +331,18 @@ def git_date(path):
         return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
 
 
+def iso_datetime(day):
+    """A date as a full ISO 8601 date-time for structured data (Google rejects date-only values
+    as "Invalid datetime value"). Midnight UTC on that day, so the value only changes when the
+    date does and rebuilding after a commit never changes the page again."""
+    if not day or "T" in day:
+        return day
+    return f"{day}T00:00:00+00:00"
+
+
+DATETIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$")
+
+
 def text_of(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
 
@@ -426,7 +438,7 @@ def build_seo():
                 "name": info["title"], "description": info["description"],
                 "isPartOf": {"@id": site_id}, "inLanguage": site.get("language", "en"),
                 "primaryImageOfPage": {"@type": "ImageObject", "url": image},
-                "dateModified": git_date(path), "author": {"@id": person_id},
+                "dateModified": iso_datetime(git_date(path)), "author": {"@id": person_id},
             }
             nodes = [website_node, person_node, page_node]
             if pc.get("mainEntity") == "person":
@@ -440,7 +452,7 @@ def build_seo():
                     "description": game["description"], "image": SITE_URL + game["ogImage"],
                     "genre": game["category"], "gamePlatform": "Web browser", "applicationCategory": "Game",
                     "operatingSystem": "Any", "playMode": "SinglePlayer", "isAccessibleForFree": True,
-                    "inLanguage": site.get("language", "en"), "datePublished": game["published"],
+                    "inLanguage": site.get("language", "en"), "datePublished": iso_datetime(game["published"]),
                     "timeRequired": game.get("playtimeISO"), "keywords": ", ".join(game.get("keywords", [])) or None,
                     "author": {"@id": person_id}, "publisher": {"@id": person_id},
                 }
@@ -454,8 +466,8 @@ def build_seo():
             if info["og_type"] == "article" and info["published"]:
                 nodes.append({
                     "@type": "Article", "@id": url + "#article", "headline": info["h1"] or info["title"],
-                    "description": info["description"], "image": image, "datePublished": info["published"],
-                    "dateModified": git_date(path), "author": {"@id": person_id}, "publisher": {"@id": person_id},
+                    "description": info["description"], "image": image, "datePublished": iso_datetime(info["published"]),
+                    "dateModified": iso_datetime(git_date(path)), "author": {"@id": person_id}, "publisher": {"@id": person_id},
                     "mainEntityOfPage": {"@id": url + "#webpage"}, "inLanguage": site.get("language", "en"),
                 })
             if p != "/":
@@ -544,9 +556,14 @@ def seo_problems(path, src):
     for b in blocks:
         try:
             data = json.loads(b)
-            types = {n.get("@type") for n in data.get("@graph", [data])}
+            graph = data.get("@graph", [data])
+            types = {n.get("@type") for n in graph}
             if url_path_of(path) != "/" and "BreadcrumbList" not in types:
                 out.append("structured data has no BreadcrumbList")
+            for n in graph:
+                for key in ("dateModified", "datePublished", "dateCreated"):
+                    if key in n and not DATETIME_RE.match(str(n[key])):
+                        out.append(f"{n.get('@type')} {key} '{n[key]}' must be a full date-time with time zone")
         except ValueError as e:
             out.append(f"invalid JSON-LD: {e}")
     return out
