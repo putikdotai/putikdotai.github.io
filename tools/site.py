@@ -585,12 +585,26 @@ def build_seo():
         pages_cfg.setdefault(p["url"], {"name": p["title"], "parent": f"/blog/category/{blogmod.cat_slug(p['category'])}/"})
 
     person_id, site_id = f"{SITE_URL}/#person", f"{SITE_URL}/#website"
+    orgs = cfg.get("organizations", {})
+
+    def org_id(name):
+        return f"{SITE_URL}/#org-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+    def org_node(name, default_type="Organization"):
+        # employers and universities: full node with an @id when registered, name only otherwise
+        o = orgs.get(name)
+        if o is None:
+            return {"@type": default_type, "name": name}
+        return {"@type": o.get("type", "Organization"), "@id": org_id(name), "name": name,
+                "alternateName": o.get("alternateName"), "legalName": o.get("legalName"),
+                "url": o.get("url"), "sameAs": o.get("sameAs")}
+
     person_node = {
         "@type": "Person", "@id": person_id, "name": person["name"], "alternateName": person.get("alternateName"),
         "url": f"{SITE_URL}/", "jobTitle": person.get("jobTitle"), "description": person.get("description"),
-        "worksFor": {"@type": "Organization", "name": person["worksFor"]} if person.get("worksFor") else None,
+        "worksFor": org_node(person["worksFor"]) if person.get("worksFor") else None,
         "address": dict({"@type": "PostalAddress"}, **person["address"]) if person.get("address") else None,
-        "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in person.get("alumniOf", [])] or None,
+        "alumniOf": [org_node(n, "CollegeOrUniversity") for n in person.get("alumniOf", [])] or None,
         "knowsAbout": person.get("knowsAbout"), "sameAs": person.get("sameAs"),
     }
     website_node = {
@@ -669,7 +683,9 @@ def build_seo():
                 page_node["mainEntity"] = {"@id": person_id}
                 page_node["about"] = {"@id": person_id}
             if pc.get("about"):
-                page_node["about"] = {"@type": "Organization", "name": pc["about"]}
+                # points at the Organization node inside the Person when it's a registered employer
+                in_person = pc["about"] in orgs and pc["about"] in [person.get("worksFor"), *person.get("alumniOf", [])]
+                page_node["about"] = {"@id": org_id(pc["about"])} if in_person else org_node(pc["about"])
             if game:
                 game_node = {
                     "@type": "VideoGame", "@id": url + "#game", "name": game["title"], "url": url,

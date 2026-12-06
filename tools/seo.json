@@ -16,9 +16,25 @@
     "description": "Senior Director of Product at qlub, leading payment product strategy and infrastructure across 20 countries, spanning 20 payment gateways and 3 payment orchestrators.",
     "worksFor": "qlub",
     "address": { "addressLocality": "Dubai", "addressCountry": "AE" },
-    "alumniOf": ["Universidade do Minho", "Universitas Gadjah Mada"],
+    "alumniOf": ["Universidade do Minho", "Universitas Gadjah Mada", "Snapp!", "Bamilo", "Lazada", "IFS"],
     "knowsAbout": ["Payments product management", "Payment gateway integration", "Payment orchestration", "Payment infrastructure", "Multi-market payments expansion", "SoftPOS", "Tap to Pay", "Digital wallets", "Merchant payment technology", "Pricing strategy", "Business intelligence", "Product leadership"],
     "sameAs": ["https://www.linkedin.com/in/putik-d-a31077116/", "https://putik-dhiraramanti.medium.com/"]
+  },
+
+  "_organizations": "Employers and universities, keyed by the name used in person.worksFor, person.alumniOf and a page's \"about\". Each becomes an Organization node with an @id (https://putik.ai/#org-<slug>) inside the Person, so case-study pages can point to it. Only add url/sameAs addresses that were checked to be the organisation's own site or its Wikipedia/Wikidata/LinkedIn page.",
+  "organizations": {
+    "qlub":                    { "legalName": "Fast Technology Services FZCO", "url": "https://qlub.io/",
+                                 "sameAs": ["https://www.linkedin.com/company/qlub-pay/"] },
+    "Snapp!":                  { "sameAs": ["https://en.wikipedia.org/wiki/Snapp!"] },
+    "Bamilo":                  { "sameAs": ["https://en.wikipedia.org/wiki/Bamilo"] },
+    "Lazada":                  { "alternateName": "Lazada Group", "url": "https://www.lazada.com/",
+                                 "sameAs": ["https://en.wikipedia.org/wiki/Lazada", "https://www.wikidata.org/wiki/Q18712406"] },
+    "IFS":                     { "alternateName": "Industrial and Financial Systems", "url": "https://www.ifs.com/",
+                                 "sameAs": ["https://en.wikipedia.org/wiki/IFS_AB"] },
+    "Universidade do Minho":   { "type": "CollegeOrUniversity", "alternateName": "University of Minho", "url": "https://www.uminho.pt/",
+                                 "sameAs": ["https://en.wikipedia.org/wiki/University_of_Minho"] },
+    "Universitas Gadjah Mada": { "type": "CollegeOrUniversity", "alternateName": "Gadjah Mada University", "url": "https://ugm.ac.id/",
+                                 "sameAs": ["https://en.wikipedia.org/wiki/Gadjah_Mada_University"] }
   },
 
   "pages": {

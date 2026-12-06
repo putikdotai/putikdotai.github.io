@@ -236,6 +236,7 @@ Search and sharing settings are generated, so a new page or game only needs its 
 
 **What `python3 tools/site.py build` adds:** between `<!-- @seo -->` markers before `</head>`, a robots tag and one JSON-LD graph with:
 - `WebSite` (name **Putik**, alternate name Putik Dhiraramanti) and `Person` (Putik Dhiraramanti, with verified profiles in `sameAs`), both from `tools/seo.json`;
+- the Person's current employer (`worksFor`) and past employers and universities (`alumniOf`) as `Organization` nodes from the `organizations` list in `tools/seo.json`, each with its official website and Wikipedia/LinkedIn page, so search engines connect the name with qlub, Snapp!, Lazada and the rest. A case study's `about` points at the same node. **Changing jobs:** move the old employer from `worksFor` into `alumniOf`, add the new one to `organizations` (only with checked addresses) and set `worksFor`, `jobTitle` and `description`;
 - the page itself (`WebPage`, or the type set in `tools/seo.json`: ProfilePage, AboutPage, ContactPage, CollectionPage) with its last-modified date from git;
 - a `BreadcrumbList` (Home › parent › page). The parent is the folder above, unless `tools/seo.json` sets one (case studies sit under Work);
 - `VideoGame` for every game (from `games/games.json`), the game list on /games/, and `Article` for any page with `og:type` article and `article:published_time`.
