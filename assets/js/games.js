@@ -6,7 +6,8 @@
                        With isolate "shadow" the game renders inside a shadow root, so
                        site styles and game styles never touch each other.
         type "iframe": embed a self-contained game page (any size, any technology).
-   4. Page-level "Share game". */
+   4. Page-level "Share game".
+   5. Global leaderboard (assets/js/leaderboard.js), on pages built with one. */
 (function () {
   "use strict";
 
@@ -106,6 +107,8 @@
     stage.appendChild(host);
     var root = entry.isolate === "shadow" && host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
     var container = document.createElement("div");
+    // Tells a game that scores go to the site's global leaderboard (so it can hide its own local one).
+    if (document.querySelector("[data-leaderboard]")) container.setAttribute("data-global-leaderboard", "");
 
     Promise.all((entry.styles || []).map(function (href) { return loadStyle(href, entry.isolate === "shadow" ? root : document.head); }))
       .then(function () { return (entry.scripts || []).reduce(function (p, src) { return p.then(function () { return loadScript(src); }); }, Promise.resolve()); })
@@ -148,6 +151,19 @@
     }, { rootMargin: "400px 0px" });
     io.observe(stage);
   });
+
+  /* 5. Global leaderboard ------------------------------------------------------
+     Only on a page whose build added a leaderboard section (games.json > leaderboards).
+     Games announce runs with a 'putik:run' event (detail: phase 'start' | 'end', board,
+     score, stats); leaderboard.js turns them into API calls. Games work the same without it. */
+  var leaderboard = document.querySelector("[data-leaderboard]");
+  if (leaderboard) {
+    var queued = window.PutikLeaderboardQueue = [];
+    document.addEventListener("putik:run", function (e) {
+      if (window.PutikLeaderboard) window.PutikLeaderboard.run(e.detail); else queued.push(e.detail);
+    });
+    loadScript("/assets/js/leaderboard.js").catch(function () { leaderboard.hidden = true; });
+  }
 
   /* 4. Share game -------------------------------------------------------------- */
   function copy(text) {

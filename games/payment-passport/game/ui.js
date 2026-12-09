@@ -145,7 +145,14 @@
   }
 
   /* ---------- state ---------- */
-  let ROOT = null, MAIN = null, OV = null, TOASTS = null, EMBED = false;
+  let ROOT = null, MAIN = null, OV = null, TOASTS = null, EMBED = false, HOST = null;
+  // On putik.ai, Quick Checkout, Payment Expert and the Daily Challenge go to the site's global
+  // leaderboard; the page marks the host with data-global-leaderboard and the local boards step aside.
+  let GLOBAL = false;
+  function emitRun(detail) {
+    if (!HOST || !['quick', 'expert', 'daily'].includes(detail.board)) return;
+    try { HOST.dispatchEvent(new root.CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ }
+  }
   /* On its own page the game scrolls itself to the top on each screen. Inside putik.ai the site's
      loader does that (scrollIntoViewOn), keeping the game clear of the sticky header. */
   function toTop() { if (EMBED) return; try { ROOT.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } }
@@ -552,7 +559,8 @@
           <button class="btn btn-ink" data-action="passport">${I.passport}Passport</button>
           <button class="btn btn-terra" data-action="share" data-kind="round">${I.share}Share</button>
         </div>
-        ${out.mode !== 'tour' ? `<div class="lb">${canSubmit ? `<form class="lbform" data-form="lb"><label class="sr" for="pp-nick">Nickname</label><input id="pp-nick" name="nick" maxlength="18" placeholder="Nickname" value="${esc(d.nickname)}" autocomplete="nickname"><button class="btn btn-ink" type="submit">Save score</button></form>` : ''}${lbTable(board, out.mode)}</div>` : ''}
+        ${out.mode !== 'tour' && GLOBAL ? `<p class="muted" style="font-size:14px">${fx.practice ? 'Practice replays don’t go to the leaderboard.' : 'This round goes to the putik.ai leaderboard under the game.'}</p>` : ''}
+        ${out.mode !== 'tour' && !GLOBAL ? `<div class="lb">${canSubmit ? `<form class="lbform" data-form="lb"><label class="sr" for="pp-nick">Nickname</label><input id="pp-nick" name="nick" maxlength="18" placeholder="Nickname" value="${esc(d.nickname)}" autocomplete="nickname"><button class="btn btn-ink" type="submit">Save score</button></form>` : ''}${lbTable(board, out.mode)}</div>` : ''}
       </div>
     </div>
     <section class="paper review" id="pp-review" aria-labelledby="pp-rv-h">
@@ -632,8 +640,9 @@
         <li><b>Scoring:</b> 100 / 200 / 300 / 500 points by difficulty, up to 50 for speed, combos of 1.5× at 3, 2× at 5 and 3× at 10. A perfect country adds 1,000. Matching puzzles earn partial points.</li>
         <li><b>Keys:</b> 1–4 or A–D to answer, T/F for true or false, Enter for next, Esc to pause.</li></ul>
         <h2>Fair play and leaderboards</h2>
-        <p>Leaderboards are stored on this device only. There is no global ranking yet, and no score here is anyone else’s. Boards only compare rounds played under identical rules and the same question bank version.</p>
-        <p class="muted">In a browser game the answers ship with the page, so a determined player could find them. A real global leaderboard would need answers checked on a server.</p>
+        ${GLOBAL ? `<p>Quick Checkout, Payment Expert and the Daily Challenge have public leaderboards under the game. Add a nickname to join them; skip it and your scores stay on this device. Only your first Daily Challenge of each UTC day counts. World Tour stamps stay on this device.</p>
+        <p class="muted">Every score is checked on the server against the round’s time and scoring limits, and unusually high new records are reviewed before they appear. The answers still ship with the page, so treat the boards as friendly competition.</p>` : `<p>Leaderboards are stored on this device only. There is no global ranking yet, and no score here is anyone else’s. Boards only compare rounds played under identical rules and the same question bank version.</p>
+        <p class="muted">In a browser game the answers ship with the page, so a determined player could find them. A real global leaderboard would need answers checked on a server.</p>`}
         <h2>The fine print</h2>
         <p>Inspired by Putik Dhiraramanti’s work leading payment products across international markets at qlub. The game uses public information only and no qlub data, and mentioning a payment method doesn’t mean any company supports it. Brand names are factual references; the stamps, map and artwork are original.</p>
         <div class="cta-row" style="margin-top:4px"><button class="btn btn-ghost" style="color:var(--bad)" data-action="reset">Reset my progress</button></div>
@@ -729,6 +738,7 @@
     if (mode === 'daily') opts.date = PP.utcDate();
     S.session = PP.createSession(opts);
     S.lastRound = { mode, code };
+    emitRun({ phase: 'start', board: mode });
     S.reveal = null; S.flash = null; S.locked = false; S.hint = false; S.paused = false; S.pendingAdvance = false; S.lbSaved = false; S.showAll = false;
     resetPuzzle();
     beginQuestion();
@@ -786,6 +796,7 @@
     const out = PP.finish(s);
     const fx = PP.record(out, COV);
     S.out = out; S.fx = fx;
+    if (!fx.practice) emitRun({ phase: 'end', board: out.mode, score: out.score, stats: { correct: out.correct, answered: out.answered } });
     S.screen = 'results';
     render();
     toTop();
@@ -986,6 +997,8 @@
     if (BANKCHECK.errors.length && root.console) root.console.warn('Payment Passport: questions removed by validation', BANKCHECK.errors);
     POOL = BANKCHECK.published;
     COV = PP.coverage(POOL, BANKCHECK.drafts);
+    HOST = host;
+    GLOBAL = !!(host.hasAttribute && host.hasAttribute('data-global-leaderboard'));
     EMBED = typeof root.ShadowRoot !== 'undefined' && host.getRootNode && host.getRootNode() instanceof root.ShadowRoot;
     host.innerHTML = `<div class="pp${EMBED ? ' pp-embed' : ''}">${defs()}<div class="pp-head"></div><main class="wrap" id="pp-main"></main><div class="toasts" aria-live="polite"></div><div id="pp-ov"></div></div>`;
     ROOT = host.querySelector('.pp');

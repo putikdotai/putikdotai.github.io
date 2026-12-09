@@ -172,11 +172,42 @@ def game_info(g):
     return "\n".join(parts)
 
 
+GAMES_NOTE_LOCAL = "Scores stay in this browser. No accounts, no global leaderboards: just you against your last run."
+GAMES_NOTE_LEADERBOARD = "Play without an account. Add a nickname and your best scores join the public leaderboards; skip it and they stay in this browser."
+
+
+def leaderboard_settings():
+    import json
+    with open(GAMES_JSON, encoding="utf-8") as fh:
+        return json.load(fh).get("leaderboards") or {}
+
+
+def leaderboard_section(g, settings):
+    """The global leaderboard under a game. Empty unless leaderboards are enabled in games.json
+    and the game lists its boards. assets/js/games.js fills it from the API."""
+    import json
+    boards = (g.get("leaderboard") or {}).get("boards") or []
+    if not settings.get("enabled") or not settings.get("api") or not boards or g["status"] != "published":
+        return ""
+    cfg = {"api": settings["api"].rstrip("/"), "game": g["id"], "title": g["title"], "boards": boards}
+    return ('  <section class="section--tight lb-band" aria-labelledby="lb-title" data-leaderboard="' + esc(json.dumps(cfg, separators=(",", ":"))) + '">\n'
+            '    <div class="wrap">\n'
+            '      <div class="lb-head">\n'
+            '        <h2 id="lb-title">Leaderboard</h2>\n'
+            '        <p class="lb-note">Play without an account. Add a nickname and your best scores join the public leaderboards; skip it and they stay in this browser.</p>\n'
+            '      </div>\n'
+            '      <div class="lb-body" data-lb-body><p class="lb-empty">Loading the leaderboard…</p></div>\n'
+            '      <noscript><p class="lb-empty">The leaderboard needs JavaScript.</p></noscript>\n'
+            '    </div>\n'
+            '  </section>')
+
+
 def build_games():
     import json
     if not os.path.isfile(GAMES_JSON):
         return
     games = load_games()
+    lb_settings = leaderboard_settings()
     published = [g for g in games if g["status"] == "published"]
 
     # 1. Landing page cards and structured data
@@ -193,6 +224,9 @@ def build_games():
     grid = f'<div class="{grid_class}">\n    {cards}\n    </div>' if published else ""
     out = re.sub(r"(<!-- @games:list -->)(.*?)(<!-- /@games:list -->)", lambda m: f"{m.group(1)}\n    {grid}\n{m.group(3)}", src, flags=re.S)
     out = re.sub(r"\n?<!-- @games:jsonld -->.*?<!-- /@games:jsonld -->", "", out, flags=re.S)  # structured data: see build_seo()
+    # The privacy note under the grid follows the leaderboard switch
+    note = (GAMES_NOTE_LEADERBOARD if lb_settings.get("enabled") else GAMES_NOTE_LOCAL)
+    out = re.sub(r'<p class="games-note">.*?</p>', lambda m: f'<p class="games-note">{note}</p>', out, count=1, flags=re.S)
     if out != src:
         write(landing, out)
 
@@ -226,6 +260,8 @@ def build_games():
         page = page.replace("{{robots}}", '<meta name="robots" content="noindex">\n' if g["status"] == "draft" else "")
         page = page.replace("{{more_games}}", more)
         page = page.replace("{{game_info}}", game_info(g))
+        lb = leaderboard_section(g, lb_settings)
+        page = page.replace("{{leaderboard}}\n", lb + "\n" if lb else "")
         left = re.findall(r"\{\{\w+\}\}", page)
         if left:
             raise SystemExit(f"game template: unfilled {', '.join(sorted(set(left)))}")

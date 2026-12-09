@@ -1,5 +1,10 @@
 {
   "$comment": "The games registry. Every game on putik.ai is listed here. Run `python3 tools/site.py build` after editing: it builds /games/ and each game's page from this file and templates/game.html. Field reference: README.md > Games.",
+  "leaderboards": {
+    "$comment": "Global leaderboards served by api.putik.ai (repository putik-games-api). While enabled is false, no game page shows a leaderboard or calls the API.",
+    "enabled": true,
+    "api": "https://api.putik.ai"
+  },
   "games": [
     {
       "id": "payment-rush",
@@ -68,7 +73,31 @@
         "browser game",
         "daily challenge",
         "boss battle"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "classic-normal",
+            "label": "Classic: Normal",
+            "format": "currency"
+          },
+          {
+            "id": "classic-hard",
+            "label": "Classic: Hard",
+            "format": "currency"
+          },
+          {
+            "id": "classic-expert",
+            "label": "Classic: Expert",
+            "format": "currency"
+          },
+          {
+            "id": "daily",
+            "label": "Daily Challenge",
+            "format": "number"
+          }
+        ]
+      }
     },
     {
       "id": "ride-rush",
@@ -135,7 +164,16 @@
         "taxi game",
         "strategy",
         "browser game"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "main",
+            "label": "Score",
+            "format": "number"
+          }
+        ]
+      }
     },
     {
       "id": "mega-sale-madness",
@@ -202,7 +240,16 @@
         "warehouse game",
         "mega sale",
         "browser game"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "main",
+            "label": "Score",
+            "format": "number"
+          }
+        ]
+      }
     },
     {
       "id": "traffic-escape",
@@ -269,7 +316,16 @@
         "taxi game",
         "arcade",
         "browser game"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "main",
+            "label": "Score",
+            "format": "number"
+          }
+        ]
+      }
     },
     {
       "id": "waiter-rush",
@@ -336,7 +392,16 @@
         "serving game",
         "arcade",
         "browser game"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "main",
+            "label": "Score",
+            "format": "number"
+          }
+        ]
+      }
     },
     {
       "id": "payment-passport",
@@ -406,7 +471,26 @@
         "currency quiz",
         "browser game",
         "daily challenge"
-      ]
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "quick",
+            "label": "Quick Checkout",
+            "format": "number"
+          },
+          {
+            "id": "expert",
+            "label": "Payment Expert",
+            "format": "number"
+          },
+          {
+            "id": "daily",
+            "label": "Daily Challenge",
+            "format": "number"
+          }
+        ]
+      }
     }
   ]
 }

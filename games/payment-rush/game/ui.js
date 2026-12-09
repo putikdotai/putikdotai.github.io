@@ -692,11 +692,19 @@
       rootEl.style.setProperty('--pr-chrome', chrome + 'px');
     }
 
+    // Classic difficulties and the Daily Challenge have putik.ai leaderboards; World Tour and Boss Battles don't.
+    function lbBoard() { return sess.mode === 'classic' ? 'classic-' + sess.id : sess.mode === 'daily' ? 'daily' : null; }
+    function emitRun(detail) {
+      if (!detail.board) return;
+      try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ }
+    }
+
     function startRound() {
       stopLoop(); clearTimers(); closeCard();
       paused = false; rootEl.classList.remove('is-paused');
       els.pauseCover.hidden = true;
       if (sess.mode === 'daily') setSession('daily', null); // the date may have rolled over
+      emitRun({ phase: 'start', board: lbBoard() });
       lastFailWhy = null;
       if (isNormal()) game = E.createGame(CFG);
       else game = E.createGame(sess.cfg, null, sess.rules);
@@ -741,6 +749,7 @@
     function finish() {
       running = false;
       const r = game.results();
+      emitRun({ phase: 'end', board: lbBoard(), score: sess.mode === 'daily' ? r.score : r.gmv, stats: { payments: r.payments, accuracy: Math.round(r.accuracy * 100) / 100, maxCombo: r.maxCombo } });
       if (!isNormal()) { finishMode(r); return; }
       const plays = store.plays || 0;
       const prevBest = store.best || 0;

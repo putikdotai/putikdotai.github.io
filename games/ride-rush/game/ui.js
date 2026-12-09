@@ -148,6 +148,8 @@
     const uid = 'rr' + (++uidN) + Math.floor(Math.random() * 1e4);
     rootEl.classList.add('rr-root');
     rootEl.innerHTML = TEMPLATE(uid);
+    // Tells the page a run started or ended (putik.ai turns this into a leaderboard entry). Harmless when nothing listens.
+    const emitRun = detail => { try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ } };
     const $ = s => rootEl.querySelector(s);
     const els = {
       screens: rootEl.querySelectorAll('[data-screen]'),
@@ -234,6 +236,7 @@
     /* ---------- round lifecycle ---------- */
     function startRound() {
       clearTimers(); clearSel(); closeOverlays();
+      emitRun({ phase: 'start', board: 'main' });
       running = false; paused = false;
       game = E.createGame(CFG, CITY);
       resetView();
@@ -276,6 +279,7 @@
       running = false;
       clearSel();
       const r = game.results();
+      emitRun({ phase: 'end', board: 'main', score: r.score, stats: { rides: r.rides, maxCombo: r.maxCombo } });
       const plays = store.plays || 0, prevBest = store.best || 0, last = store.last || null;
       const isBest = r.score > prevBest && r.score > 0;
       const msg = E.messageFor(CFG, r, { isBest, plays, last });

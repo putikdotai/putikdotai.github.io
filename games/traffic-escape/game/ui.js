@@ -165,6 +165,8 @@
   function mount(rootEl) {
     rootEl.classList.add('te-root');
     rootEl.innerHTML = TEMPLATE();
+    // Tells the page a run started or ended (putik.ai turns this into a leaderboard entry). Harmless when nothing listens.
+    const emitRun = detail => { try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ } };
     const $ = q => rootEl.querySelector(q);
     const els = {
       stage: $('.te-stage'), canvas: $('.te-canvas'), hud: $('.te-hud'),
@@ -697,6 +699,7 @@
     }
     function startGame() {
       clearTimers();
+      emitRun({ phase: 'start', board: 'main' });
       game = E.createGame(CFG, Math.random, {});
       bot = null; result = null;
       resetScenery(game.state.d);
@@ -722,6 +725,7 @@
     function finish() {
       Sfx.musicStop();
       const R = game.results();
+      emitRun({ phase: 'end', board: 'main', score: R.score, stats: { rides: R.rides, fare: R.fare, km: Math.round(R.km * 10) / 10 } });
       const d = store;
       const prevBest = d.best.score;
       const isBest = R.score > prevBest && R.score > 0;
