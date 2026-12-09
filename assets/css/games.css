@@ -130,7 +130,7 @@
 .lb-tabs { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--sunk); }
 .lb-tab { min-height: 2.25rem; padding: .4rem .85rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: 500 var(--t-xs)/1.2 var(--font-ui); cursor: pointer; transition: background .15s, color .15s; }
 .lb-tab:hover { color: var(--ink); }
-.lb-tab[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(10, 14, 24, .14); }
+.lb-tab[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(10, 14, 24, .14), inset 0 0 0 1.5px var(--lb-accent, transparent); }
 .lb-tab:focus-visible, .lb-link:focus-visible, .lb-toast button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lb-period-note { margin: 0; font-size: var(--t-xs); color: var(--ink-3); }
 .lb-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -143,8 +143,9 @@
 .lb-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 500; }
 .lb-tag { color: var(--ink-3); font-weight: 400; font-feature-settings: "tnum"; }
 .lb-score { font-family: var(--font-display); font-weight: 600; font-feature-settings: "tnum"; color: var(--ink); }
-.lb-row.is-me { background: var(--accent-soft); border-radius: var(--radius-s); }
-.lb-you-badge { display: inline-block; margin-left: .25rem; padding: .1rem .45rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .6875rem; font-weight: 600; vertical-align: 1px; }
+/* the game's company highlight (games/themes/themes.json) marks your row and the selected tab; medals stay gold, silver, bronze */
+.lb-row.is-me { background: color-mix(in srgb, var(--lb-accent, var(--accent)) 14%, var(--surface)); border-radius: var(--radius-s); }
+.lb-you-badge { display: inline-block; margin-left: .25rem; padding: .1rem .45rem; border-radius: 999px; background: var(--lb-accent, var(--accent)); color: var(--lb-accent-ink, var(--accent-ink)); font-size: .6875rem; font-weight: 600; vertical-align: 1px; }
 .lb-gap { display: block; min-height: 0; padding: .15rem .5rem; text-align: center; color: var(--ink-3); border-bottom: 1px solid var(--line); }
 .lb-count { margin: .6rem 0 0; font-size: var(--t-xs); color: var(--ink-3); }
 .lb-you { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); }

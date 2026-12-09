@@ -129,6 +129,16 @@ Migrated articles keep `medium_url`, and the page ends with "Originally publishe
 
 The Games section at `/games/` is generated from one file, `games/games.json`. You never edit the landing page cards or the game pages by hand: `python3 tools/site.py build` renders them from the registry and `tools/templates/game.html`.
 
+### Company colour families
+
+Each game takes its colours from the company that inspired it: qlub (Payment Rush, Waiter Rush, Payment Passport), Lazada (Mega Sale Madness) and Snapp! (Ride Rush, Traffic Escape). This is inspiration only: no logos, company names in the games, or claims of affiliation.
+
+- `games/themes/themes.json` is the single source: verified brand colours with where they were read, then the `--brand-*` tokens (primary, secondary, accent, background, surface, text, border, button, gradient, semantic gameplay colours, illustration and share-card colours, leaderboard highlight).
+- `python3 tools/site.py build` writes `games/themes/<family>.css`, and each game in `games.json` names its `family`. The build loads that file into the game's shadow root before the game's own styles.
+- Each game extends the family in the token block at the top of its `styles.css`: brand moments (titles, main buttons, frames) read `--brand-*`, the rest is the game's own palette. Canvas drawing reads the same tokens at mount.
+- Gameplay colours never follow the brand: success green, error red, warning amber, gold rewards and Mega Sale's lane colours stay the same in every family.
+- New company: add a family to `themes.json`, set `family` on its games, build.
+
 ### Add a new game
 1. **Add the game's files** under `games/<slug>/`, for example `games/memory-match/game/`. A game can be either:
    - **script**: JavaScript and CSS files plus a mount function the site calls with an empty element (like Payment Rush's `PaymentRush.mount(element)`). With `"isolate": "shadow"` it renders inside a shadow root, so the site's styles and the game's styles never affect each other.

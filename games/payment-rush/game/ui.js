@@ -32,7 +32,7 @@
   /* ---------- icons (custom SVG, currentColor) ---------- */
   const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   const ICON = {
-    logo: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="22" height="24" rx="5" fill="#131a2c" stroke="#38f2b0" stroke-width="1.6"/><rect x="7" y="6" width="14" height="7" rx="2" fill="#38f2b0"/><circle cx="9.5" cy="18" r="1.6" fill="#ffc84a"/><circle cx="14" cy="18" r="1.6" fill="#eef1f8"/><circle cx="18.5" cy="18" r="1.6" fill="#ff6b5b"/><rect x="8" y="21.5" width="12" height="1.6" rx=".8" fill="#8f97ad"/></svg>`,
+    logo: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="22" height="24" rx="5" fill="#1a102f" style="stroke:var(--pr-brand)" stroke-width="1.6"/><rect x="7" y="6" width="14" height="7" rx="2" style="fill:var(--pr-brand)"/><circle cx="9.5" cy="18" r="1.6" fill="#ffc84a"/><circle cx="14" cy="18" r="1.6" fill="#f1eef8"/><circle cx="18.5" cy="18" r="1.6" fill="#ff6b5b"/><rect x="8" y="21.5" width="12" height="1.6" rx=".8" fill="#9990ac"/></svg>`,
     pay: `<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9.2"/><path d="M7.6 12.4l3 3 5.8-6.4" stroke-width="2.4"/></svg>`,
     fraud: `<svg viewBox="0 0 24 24" ${S}><path d="M12 3.2L22 20.5H2z" stroke-width="2.1"/><path d="M12 9.5v5" stroke-width="2.4"/><circle cx="12" cy="17.4" r=".6" fill="currentColor" stroke-width="1.6"/></svg>`,
     declined: `<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2L18.2 5.8"/></svg>`,
@@ -140,30 +140,30 @@
 
   /* ---------- original art: modes, cities, bosses ---------- */
   const ART = {
-    classic: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0e1322" stroke="rgba(255,255,255,.12)"/>${[0, 1, 2].map(r => [0, 1, 2].map(c => { const col = ['#38f2b0', '#1b2236', '#ffc84a', '#1b2236', '#38f2b0', '#ff6b5b', '#a98bff', '#1b2236', '#38f2b0'][r * 3 + c]; return `<rect x="${7 + c * 12}" y="${7 + r * 12}" width="10" height="10" rx="3" fill="${col}"/>`; }).join('')).join('')}</svg>`,
-    tour: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0e1322" stroke="rgba(255,255,255,.12)"/><circle cx="24" cy="26" r="13" fill="none" stroke="#3db8ff" stroke-width="2"/><path d="M11 26h26M24 13c5 4 5 22 0 26M24 13c-5 4-5 22 0 26" fill="none" stroke="#3db8ff" stroke-width="1.5" opacity=".7"/><path d="M8 16c8-9 24-10 32-2" fill="none" stroke="#ffc84a" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M40 14l-5-.6 2.6-3.6z" fill="#ffc84a"/></svg>`,
-    daily: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0e1322" stroke="rgba(255,255,255,.12)"/><rect x="10" y="12" width="28" height="26" rx="5" fill="#1b2236" stroke="#38f2b0" stroke-width="2"/><path d="M10 19h28" stroke="#38f2b0" stroke-width="2"/><path d="M17 9v6M31 9v6" stroke="#38f2b0" stroke-width="2.4" stroke-linecap="round"/><path d="M24 23l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#ffc84a"/></svg>`,
-    boss: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0e1322" stroke="rgba(255,255,255,.12)"/><path d="M12 14l4 4M36 14l-4 4" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="16" width="22" height="24" rx="5" fill="#3d1514" stroke="#ff6b5b" stroke-width="2"/><path d="M17 24l5 2M31 24l-5 2" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/><path d="M18 33l3-2 3 2 3-2 3 2" fill="none" stroke="#ffc84a" stroke-width="2" stroke-linejoin="round"/></svg>`
+    classic: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#130c24" stroke="rgba(255,255,255,.12)"/>${[0, 1, 2].map(r => [0, 1, 2].map(c => { const col = ['#38f2b0', '#221839', '#ffc84a', '#221839', '#38f2b0', '#ff6b5b', '#a98bff', '#221839', '#38f2b0'][r * 3 + c]; return `<rect x="${7 + c * 12}" y="${7 + r * 12}" width="10" height="10" rx="3" fill="${col}"/>`; }).join('')).join('')}</svg>`,
+    tour: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#130c24" stroke="rgba(255,255,255,.12)"/><circle cx="24" cy="26" r="13" fill="none" stroke="#3db8ff" stroke-width="2"/><path d="M11 26h26M24 13c5 4 5 22 0 26M24 13c-5 4-5 22 0 26" fill="none" stroke="#3db8ff" stroke-width="1.5" opacity=".7"/><path d="M8 16c8-9 24-10 32-2" fill="none" stroke="#ffc84a" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M40 14l-5-.6 2.6-3.6z" fill="#ffc84a"/></svg>`,
+    daily: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#130c24" stroke="rgba(255,255,255,.12)"/><rect x="10" y="12" width="28" height="26" rx="5" fill="#221839" stroke="#38f2b0" stroke-width="2"/><path d="M10 19h28" stroke="#38f2b0" stroke-width="2"/><path d="M17 9v6M31 9v6" stroke="#38f2b0" stroke-width="2.4" stroke-linecap="round"/><path d="M24 23l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#ffc84a"/></svg>`,
+    boss: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#130c24" stroke="rgba(255,255,255,.12)"/><path d="M12 14l4 4M36 14l-4 4" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="16" width="22" height="24" rx="5" fill="#3d1514" stroke="#ff6b5b" stroke-width="2"/><path d="M17 24l5 2M31 24l-5 2" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/><path d="M18 33l3-2 3 2 3-2 3 2" fill="none" stroke="#ffc84a" stroke-width="2" stroke-linejoin="round"/></svg>`
   };
   const SKY = {
     dubai: '<path d="M58 6l3 12v40h-6V18z"/><rect x="18" y="34" width="9" height="24"/><rect x="29" y="28" width="8" height="30"/><rect x="40" y="38" width="10" height="20"/><rect x="66" y="30" width="9" height="28"/><rect x="78" y="22" width="7" height="36"/><path d="M88 58V34q6-10 12 0v24z"/><rect x="104" y="40" width="10" height="18"/>',
     singapore: '<rect x="34" y="22" width="9" height="36"/><rect x="48" y="22" width="9" height="36"/><rect x="62" y="22" width="9" height="36"/><path d="M28 20h50l-4 4H30z"/><circle cx="96" cy="36" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M96 22v28M82 36h28M86 26l20 20M106 26L86 46" stroke="currentColor" stroke-width="1"/><rect x="10" y="40" width="14" height="18"/>',
-    london: '<rect x="22" y="18" width="10" height="40"/><path d="M22 18l5-12 5 12z"/><circle cx="27" cy="26" r="3" fill="#0e1322"/><circle cx="76" cy="34" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M76 17v34M59 34h34M64 22l24 24M88 22L64 46" stroke="currentColor" stroke-width="1"/><path d="M70 58l6-24 6 24z"/><rect x="38" y="38" width="14" height="20"/><rect x="100" y="42" width="14" height="16"/>',
+    london: '<rect x="22" y="18" width="10" height="40"/><path d="M22 18l5-12 5 12z"/><circle cx="27" cy="26" r="3" fill="#130c24"/><circle cx="76" cy="34" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M76 17v34M59 34h34M64 22l24 24M88 22L64 46" stroke="currentColor" stroke-width="1"/><path d="M70 58l6-24 6 24z"/><rect x="38" y="38" width="14" height="20"/><rect x="100" y="42" width="14" height="16"/>',
     tokyo: '<path d="M20 58l34-34 34 34z" opacity=".35"/><path d="M60 4l3 10 6 44h-6l-3-30-3 30h-6l6-44z"/><path d="M54 36h12M52 46h16" stroke="currentColor" stroke-width="2"/><rect x="12" y="38" width="12" height="20"/><rect x="80" y="30" width="10" height="28"/><rect x="94" y="40" width="16" height="18"/><rect x="28" y="44" width="10" height="14"/>',
     sydney: '<path d="M14 58h62v-4H14z"/><path d="M22 54q6-22 14 0zM34 54q7-28 16 0zM48 54q6-20 14 0z"/><path d="M78 58q16-34 34 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M78 50h34" stroke="currentColor" stroke-width="1.6"/><rect x="66" y="34" width="8" height="24"/>',
-    riyadh: '<path d="M54 58V16q7-14 14 0v42z"/><path d="M56 22q5 8 10 0v-2h-10z" fill="#0e1322"/><path d="M82 58V28l4-16 4 16v30z"/><circle cx="86" cy="26" r="4"/><rect x="18" y="40" width="12" height="18"/><rect x="34" y="34" width="10" height="24"/><rect x="96" y="40" width="14" height="18"/>',
+    riyadh: '<path d="M54 58V16q7-14 14 0v42z"/><path d="M56 22q5 8 10 0v-2h-10z" fill="#130c24"/><path d="M82 58V28l4-16 4 16v30z"/><circle cx="86" cy="26" r="4"/><rect x="18" y="40" width="12" height="18"/><rect x="34" y="34" width="10" height="24"/><rect x="96" y="40" width="14" height="18"/>',
     saopaulo: '<path d="M4 58q30-26 60-6t60-4v10z" opacity=".35"/><rect x="14" y="30" width="8" height="28"/><rect x="24" y="22" width="9" height="36"/><rect x="35" y="34" width="7" height="24"/><rect x="44" y="18" width="10" height="40"/><rect x="56" y="28" width="8" height="30"/><path d="M76 58V30h2v28zM104 58V30h2v28z"/><path d="M77 30l-8 28M77 30l14 28M105 30l-14 28M105 30l8 28" stroke="currentColor" stroke-width="1"/>'
   };
-  const skyline = (c, cls) => `<svg class="${cls || 'pr-sky'}" viewBox="0 0 120 60" aria-hidden="true" style="color:${c.accent}"><rect x="0" y="0" width="120" height="60" rx="8" fill="#0e1322"/><circle cx="100" cy="14" r="6" fill="${c.accent}" opacity=".35"/><g fill="currentColor">${SKY[c.id]}</g><rect x="0" y="57" width="120" height="3" fill="currentColor" opacity=".5"/></svg>`;
+  const skyline = (c, cls) => `<svg class="${cls || 'pr-sky'}" viewBox="0 0 120 60" aria-hidden="true" style="color:${c.accent}"><rect x="0" y="0" width="120" height="60" rx="8" fill="#130c24"/><circle cx="100" cy="14" r="6" fill="${c.accent}" opacity=".35"/><g fill="currentColor">${SKY[c.id]}</g><rect x="0" y="57" width="120" height="3" fill="currentColor" opacity=".5"/></svg>`;
   const BOSS_ART = {
-    meltdown: '<rect x="12" y="18" width="12" height="30" rx="3"/><rect x="26" y="18" width="12" height="30" rx="3"/><rect x="40" y="18" width="12" height="30" rx="3"/><path d="M34 6l-8 14h7l-5 12 11-16h-7l4-10z" fill="#ffc84a"/><circle cx="18" cy="26" r="2" fill="#0e1322"/><circle cx="32" cy="40" r="2" fill="#0e1322"/><circle cx="46" cy="30" r="2" fill="#0e1322"/>',
-    blackfriday: '<path d="M14 22h36l-3 30H17z"/><path d="M24 22v-4a8 8 0 0 1 16 0v4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 32l6 3M41 32l-6 3" stroke="#0e1322" stroke-width="3" stroke-linecap="round"/><path d="M25 44q7-5 14 0" fill="none" stroke="#0e1322" stroke-width="3" stroke-linecap="round"/>',
-    fraud: '<path d="M8 26q24-14 48 0-2 12-12 12-6 0-8-6h-8q-2 6-8 6-10 0-12-12z"/><circle cx="21" cy="28" r="4" fill="#0e1322"/><circle cx="43" cy="28" r="4" fill="#0e1322"/><path d="M24 48q8 4 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-    threeds: '<rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-6a12 12 0 0 1 24 0v6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 38l6 2M42 38l-6 2" stroke="#0e1322" stroke-width="3" stroke-linecap="round"/><path d="M26 48h12" stroke="#0e1322" stroke-width="3" stroke-linecap="round"/>',
-    recon: '<rect x="8" y="12" width="22" height="36" rx="3"/><rect x="34" y="16" width="22" height="36" rx="3"/><path d="M13 22h12M13 28h12M13 34h8M39 26h12M39 32h12M39 38h8" stroke="#0e1322" stroke-width="2.4"/><path d="M27 54l10-10M27 44l10 10" stroke="#ff6b5b" stroke-width="3.4" stroke-linecap="round"/>',
-    final: '<circle cx="32" cy="36" r="20"/><path d="M32 22v14l9 6" stroke="#0e1322" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M18 14l6 6M46 14l-6 6M32 8v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+    meltdown: '<rect x="12" y="18" width="12" height="30" rx="3"/><rect x="26" y="18" width="12" height="30" rx="3"/><rect x="40" y="18" width="12" height="30" rx="3"/><path d="M34 6l-8 14h7l-5 12 11-16h-7l4-10z" fill="#ffc84a"/><circle cx="18" cy="26" r="2" fill="#130c24"/><circle cx="32" cy="40" r="2" fill="#130c24"/><circle cx="46" cy="30" r="2" fill="#130c24"/>',
+    blackfriday: '<path d="M14 22h36l-3 30H17z"/><path d="M24 22v-4a8 8 0 0 1 16 0v4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 32l6 3M41 32l-6 3" stroke="#130c24" stroke-width="3" stroke-linecap="round"/><path d="M25 44q7-5 14 0" fill="none" stroke="#130c24" stroke-width="3" stroke-linecap="round"/>',
+    fraud: '<path d="M8 26q24-14 48 0-2 12-12 12-6 0-8-6h-8q-2 6-8 6-10 0-12-12z"/><circle cx="21" cy="28" r="4" fill="#130c24"/><circle cx="43" cy="28" r="4" fill="#130c24"/><path d="M24 48q8 4 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+    threeds: '<rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-6a12 12 0 0 1 24 0v6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 38l6 2M42 38l-6 2" stroke="#130c24" stroke-width="3" stroke-linecap="round"/><path d="M26 48h12" stroke="#130c24" stroke-width="3" stroke-linecap="round"/>',
+    recon: '<rect x="8" y="12" width="22" height="36" rx="3"/><rect x="34" y="16" width="22" height="36" rx="3"/><path d="M13 22h12M13 28h12M13 34h8M39 26h12M39 32h12M39 38h8" stroke="#130c24" stroke-width="2.4"/><path d="M27 54l10-10M27 44l10 10" stroke="#ff6b5b" stroke-width="3.4" stroke-linecap="round"/>',
+    final: '<circle cx="32" cy="36" r="20"/><path d="M32 22v14l9 6" stroke="#130c24" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M18 14l6 6M46 14l-6 6M32 8v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
   };
-  const bossArt = b => `<svg class="pr-boss-art" viewBox="0 0 64 64" aria-hidden="true" style="color:${b.accent}"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0e1322" stroke="rgba(255,255,255,.12)"/><g fill="currentColor">${BOSS_ART[b.id]}</g></svg>`;
+  const bossArt = b => `<svg class="pr-boss-art" viewBox="0 0 64 64" aria-hidden="true" style="color:${b.accent}"><rect x="1" y="1" width="62" height="62" rx="14" fill="#130c24" stroke="rgba(255,255,255,.12)"/><g fill="currentColor">${BOSS_ART[b.id]}</g></svg>`;
   const dots = (n, max) => `<span class="pr-dots" role="img" aria-label="Difficulty ${n} of ${max || 5}">${Array.from({ length: max || 5 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
   const starsHtml = (n, cls) => `<span class="pr-stars ${cls || ''}" role="img" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}">${ICON.star}</i>`).join('')}</span>`;
 
@@ -1201,7 +1201,7 @@
     function lastWhy() { return lastFailWhy; }
 
     function confetti() {
-      const colors = ['#38f2b0', '#ffc84a', '#a98bff', '#ff6b5b', '#eef1f8'];
+      const colors = ['#38f2b0', '#ffc84a', '#a98bff', '#ff6b5b', '#f1eef8'];
       for (let i = 0; i < 36; i++) {
         const el = document.createElement('span');
         el.className = 'pr-confetti';
@@ -1248,32 +1248,34 @@
       if (R.mode === 'boss') return { lead: `Boss battle · ${sess.meta.name}`, big: num(R.score) + ' pts', sub: R.outcome === 'win' ? `Defeated in ${R.seconds} seconds` : 'The boss won this round', pill: R.outcome === 'win' ? 'Boss defeated' : 'Rematch pending' };
       return { lead: `Daily Challenge · ${sess.date}`, big: num(R.score) + ' pts', sub: sess.meta.name, pill: R.rec.streak > 1 ? `${R.rec.streak}-day streak` : 'Daily player' };
     }
+    // Colours from the game's tokens (which read the qlub family theme), for drawing on canvas.
+    function tok(name, fallback) { try { return getComputedStyle(rootEl).getPropertyValue(name).trim() || fallback; } catch (e) { return fallback; } }
     async function drawCard(R) {
       try { await Promise.all([document.fonts.load('800 120px Sora'), document.fonts.load('600 30px Inter')]); } catch (e) { /* system fonts */ }
       const K = cardText(R);
       const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
       const x = c.getContext('2d');
       const D = 'Sora, system-ui, sans-serif', T = 'Inter, system-ui, sans-serif';
-      x.fillStyle = '#090c15'; x.fillRect(0, 0, 1200, 630);
+      x.fillStyle = '#0c0816'; x.fillRect(0, 0, 1200, 630);
       const glow = x.createRadialGradient(600, -60, 40, 600, -60, 700);
-      glow.addColorStop(0, 'rgba(56,120,255,0.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      glow.addColorStop(0, 'rgba(125,0,212,0.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = glow; x.fillRect(0, 0, 1200, 630);
       x.fillStyle = 'rgba(255,255,255,0.05)';
       for (let gx = 11; gx < 1200; gx += 22) for (let gy = 11; gy < 630; gy += 22) x.fillRect(gx, gy, 1.5, 1.5);
       // logo
-      x.font = `800 46px ${D}`; x.fillStyle = '#eef1f8'; x.textBaseline = 'alphabetic';
+      x.font = `800 46px ${D}`; x.fillStyle = '#f1eef8'; x.textBaseline = 'alphabetic';
       x.fillText('PAYMENT', 70, 104);
       const w = x.measureText('PAYMENT ').width;
-      x.lineWidth = 2; x.strokeStyle = '#38f2b0'; x.strokeText('RUSH', 70 + w, 104);
-      x.font = `600 26px ${T}`; x.fillStyle = '#38f2b0'; x.fillText('Make every tap count.', 70, 146);
+      x.lineWidth = 2; x.strokeStyle = tok('--pr-brand', '#b07cff'); x.strokeText('RUSH', 70 + w, 104);
+      x.font = `600 26px ${T}`; x.fillStyle = tok('--pr-brand-soft', '#c9a6ff'); x.fillText('Make every tap count.', 70, 146);
       // score
-      x.font = `600 30px ${T}`; x.fillStyle = '#8f97ad'; x.fillText(K.lead, 70, 236);
+      x.font = `600 30px ${T}`; x.fillStyle = '#9990ac'; x.fillText(K.lead, 70, 236);
       let size = 132;
       x.font = `800 ${size}px ${D}`;
       while (x.measureText(K.big).width > 720 && size > 70) { size -= 6; x.font = `800 ${size}px ${D}`; }
       x.fillStyle = '#38f2b0'; x.shadowColor = 'rgba(56,242,176,0.45)'; x.shadowBlur = 40;
       x.fillText(K.big, 62, 362); x.shadowBlur = 0;
-      x.font = `600 30px ${T}`; x.fillStyle = '#8f97ad'; x.fillText(K.sub, 70, 412);
+      x.font = `600 30px ${T}`; x.fillStyle = '#9990ac'; x.fillText(K.sub, 70, 412);
       // rank pill
       x.font = `700 32px ${D}`;
       const rw = x.measureText(K.pill).width + 56;
@@ -1281,18 +1283,18 @@
       x.beginPath(); x.roundRect(70, 446, rw, 62, 31); x.fill(); x.stroke();
       x.fillStyle = '#ffc84a'; x.fillText(K.pill, 98, 488);
       // stats
-      x.font = `600 24px ${T}`; x.fillStyle = '#8f97ad';
+      x.font = `600 24px ${T}`; x.fillStyle = '#9990ac';
       x.fillText(`${R.payments} payments  ·  best combo ${R.maxCombo}  ·  ${Math.round(R.accuracy * 100)}% accuracy`, 70, 566);
       // mini board
-      const cols = ['#38f2b0', '#131a2c', '#ffc84a', '#131a2c', '#38f2b0', '#ff6b5b', '#a98bff', '#38f2b0', '#131a2c'];
+      const cols = ['#38f2b0', '#1a102f', '#ffc84a', '#1a102f', '#38f2b0', '#ff6b5b', '#a98bff', '#38f2b0', '#1a102f'];
       cols.forEach((col, i) => {
         const bx = 830 + (i % 3) * 104, by = 200 + Math.floor(i / 3) * 104;
-        x.fillStyle = col === '#131a2c' ? 'rgba(255,255,255,0.04)' : col;
-        x.globalAlpha = col === '#131a2c' ? 1 : 0.9;
+        x.fillStyle = col === '#1a102f' ? 'rgba(255,255,255,0.04)' : col;
+        x.globalAlpha = col === '#1a102f' ? 1 : 0.9;
         x.beginPath(); x.roundRect(bx, by, 92, 92, 16); x.fill();
       });
       x.globalAlpha = 1;
-      x.font = `700 28px ${D}`; x.fillStyle = '#eef1f8'; x.textAlign = 'right';
+      x.font = `700 28px ${D}`; x.fillStyle = '#f1eef8'; x.textAlign = 'right';
       x.fillText('Play at putik.ai', 1130, 566);
       return c.toDataURL('image/png');
     }

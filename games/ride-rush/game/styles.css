@@ -311,11 +311,12 @@
 .rr-btn svg { width: 18px; height: 18px; }
 .rr-btn:active { transform: scale(0.97); }
 .rr-btn-primary {
-  width: 100%; min-height: 54px; font: 800 18px/1 var(--rr-font-display); color: #fff; border: 0;
-  background: linear-gradient(180deg, #2fd17e, #17a85e); box-shadow: 0 4px 0 #0f7a45, 0 14px 24px -12px rgba(15, 122, 69, 0.8);
+  width: 100%; min-height: 54px; font: 800 18px/1 var(--rr-font-display); color: var(--brand-button-text, #fff); border: 0;
+  /* Snapp! greens (games/themes/snapp.css): white text reads at 3:1 or better across the button */
+  background: var(--brand-button-bg, linear-gradient(180deg, #21aa58, #17773e)); box-shadow: 0 4px 0 var(--brand-button-edge, #0f5c2f), 0 14px 24px -12px var(--brand-button-glow, rgba(23, 119, 62, 0.8));
 }
 .rr-btn-primary:hover { filter: brightness(1.05); }
-.rr-btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f7a45; }
+.rr-btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--brand-button-edge, #0f5c2f); }
 .rr-welcome .rr-btn-primary { margin-top: 14px; }
 .rr-best { margin-top: 10px; font-size: 14px; color: var(--rr-muted); }
 .rr-best b { color: var(--rr-ink); font-family: var(--rr-font-display); }

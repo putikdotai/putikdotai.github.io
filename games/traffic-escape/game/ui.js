@@ -43,7 +43,7 @@
   /* ---------- small SVG icons for the HUD (currentColor) ---------- */
   const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   const ICON = {
-    logo: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#10202a"/><path d="M11 4v24M21 4v24" stroke="#3a4a58" stroke-width="2" stroke-dasharray="3 3"/><rect x="12.5" y="15" width="7" height="12" rx="3" fill="#2fe0a0"/><rect x="13.5" y="17" width="5" height="3" rx="1" fill="#0d3b2d"/><rect x="5" y="6" width="5" height="9" rx="2" fill="#ffc93c"/><rect x="22" y="9" width="5" height="9" rx="2" fill="#e05a47"/></svg>`,
+    logo: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#10202a"/><path d="M11 4v24M21 4v24" stroke="#3a4a58" stroke-width="2" stroke-dasharray="3 3"/><rect x="12.5" y="15" width="7" height="12" rx="3" fill="#21aa58"/><rect x="13.5" y="17" width="5" height="3" rx="1" fill="#0d3d22"/><rect x="5" y="6" width="5" height="9" rx="2" fill="#ffc93c"/><rect x="22" y="9" width="5" height="9" rx="2" fill="#e05a47"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" ${S}><path d="M9 5v14M15 5v14" stroke-width="2.6"/></svg>`,
     soundOff: `<svg viewBox="0 0 24 24" ${S}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`,
     soundOn: `<svg viewBox="0 0 24 24" ${S}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg>`,
@@ -224,7 +224,7 @@
       const r = Math.random();
       if (t === 'downtown') {
         if (r < 0.45) Object.assign(p, { kind: 'office', w: w * rand(0.75, 1), h: rand(80, 150), col: pickR(T.block), units: 2 + Math.floor(Math.random() * 4), style: pickR([0, 0, 1, 1, 2, 3, 3, 3]) });
-        else if (r < 0.75) Object.assign(p, { kind: 'shop', w: Math.min(w, 90), h: rand(44, 70), col: pickR(T.block), awn: pickR(['#e05a47', '#38f2b0', '#ffc93c', '#4f8bd6', '#a98bff']) });
+        else if (r < 0.75) Object.assign(p, { kind: 'shop', w: Math.min(w, 90), h: rand(44, 70), col: pickR(T.block), awn: pickR(['#e05a47', '#22c46c', '#ffc93c', '#4f8bd6', '#a98bff']) });
         else if (r < 0.9) Object.assign(p, { kind: 'tree', w: 30, h: 34, r: 12, col: '#3f8f4c' });
         else Object.assign(p, { kind: 'lamp', w: 20, h: 30 });
       } else if (t === 'residential') {
@@ -235,12 +235,12 @@
       } else if (t === 'highway') {
         if (r < 0.32) Object.assign(p, { kind: 'field', w, h: rand(110, 190), col: pickR(['#9bb35a', '#c2b45c', '#86a95a', '#b3c172']), rot: Math.random() < 0.5 });
         else if (r < 0.62) { const n = 3 + Math.floor(Math.random() * 4); const hh = rand(50, 90); Object.assign(p, { kind: 'trees', n, w, h: hh, r: 10, col: '#5d8f45', xs: Array.from({ length: n }, () => rand(10, w - 10)), ys: Array.from({ length: n }, () => rand(10, hh - 10)), rs: Array.from({ length: n }, () => rand(0.8, 1.4)) }); }
-        else if (r < 0.74) Object.assign(p, { kind: 'billboard', w: Math.min(w, 90), h: 56, col: pickR(['#38f2b0', '#e05a47', '#ffc93c', '#4f8bd6']) });
+        else if (r < 0.74) Object.assign(p, { kind: 'billboard', w: Math.min(w, 90), h: 56, col: pickR(['#22c46c', '#e05a47', '#ffc93c', '#4f8bd6']) });
         else if (r < 0.88) Object.assign(p, { kind: 'lamp', w: 20, h: 40 });
         else Object.assign(p, { kind: 'grass', w, h: rand(50, 80), bushes: Array.from({ length: 4 }, () => [rand(8, w - 8), rand(8, 60), rand(5, 10)]) });
       } else {
         if (r < 0.35) Object.assign(p, { kind: 'terminal', w, h: rand(120, 200) });
-        else if (r < 0.65) Object.assign(p, { kind: 'plane', w: Math.max(60, Math.min(w, 110)), h: 100, rot: rand(-0.5, 0.5) + (Math.random() < 0.5 ? 0 : Math.PI), col: pickR(['#e05a47', '#38f2b0', '#4f8bd6', '#ffc93c']) });
+        else if (r < 0.65) Object.assign(p, { kind: 'plane', w: Math.max(60, Math.min(w, 110)), h: 100, rot: rand(-0.5, 0.5) + (Math.random() < 0.5 ? 0 : Math.PI), col: pickR(['#e05a47', '#22c46c', '#4f8bd6', '#ffc93c']) });
         else if (r < 0.8) Object.assign(p, { kind: 'tower', w: 40, h: 46 });
         else Object.assign(p, { kind: 'lamp', w: 20, h: 36 });
       }
@@ -358,9 +358,9 @@
           const zy0 = y - 75, zh = 150;
           const pulse = 0.5 + Math.sin(now / 200) * 0.2;
           c.fillStyle = `rgba(56,242,176,${0.16 + pulse * 0.1})`; c.fillRect(cx - ROAD_HALF + 6, zy0, ROAD_HALF * 2 - 12, zh);
-          c.strokeStyle = '#38f2b0'; c.lineWidth = 3; c.setLineDash([10, 8]); c.lineDashOffset = -now / 40;
+          c.strokeStyle = '#22c46c'; c.lineWidth = 3; c.setLineDash([10, 8]); c.lineDashOffset = -now / 40;
           c.strokeRect(cx - ROAD_HALF + 8, zy0 + 2, ROAD_HALF * 2 - 16, zh - 4); c.setLineDash([]);
-          c.fillStyle = '#38f2b0'; c.font = '800 18px Sora, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillStyle = '#22c46c'; c.font = '800 18px Sora, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
           c.fillText('DROP-OFF', cx, zy0 + zh / 2);
           c.font = '700 10px Inter, sans-serif'; c.fillText(d.m.dest.name.toUpperCase(), cx, zy0 + zh / 2 + 20);
         }
@@ -504,14 +504,14 @@
           g.addColorStop(0, 'rgba(255,240,180,0.95)'); g.addColorStop(0.4, 'rgba(255,140,60,0.8)'); g.addColorStop(1, 'rgba(255,80,40,0)');
           c.fillStyle = g; c.beginPath(); const fx = i ? 7 : -7; c.moveTo(fx - 4, model.len / 2 - 2); c.lineTo(fx + 4, model.len / 2 - 2); c.lineTo(fx, model.len / 2 + fl); c.closePath(); c.fill();
         }
-        c.fillStyle = 'rgba(56,242,176,0.18)'; c.beginPath(); c.ellipse(0, 18, 26, 54, 0, 0, 7); c.fill();
+        c.fillStyle = 'rgba(34,196,108,0.18)'; c.beginPath(); c.ellipse(0, 18, 26, 54, 0, 0, 7); c.fill();
       }
       if (s.magnet > 0) { c.strokeStyle = `rgba(169,139,255,${0.35 + 0.2 * Math.sin(now / 120)})`; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 44 + Math.sin(now / 150) * 4, 0, 7); c.stroke(); }
       c.rotate(tilt);
       if (s.invuln > 0 && s.boost.left <= 0 && Math.floor(now / 90) % 2 === 0) c.globalAlpha = 0.45;
       // glow under the hero car
-      c.fillStyle = nightOn ? 'rgba(56,242,176,0.2)' : 'rgba(56,242,176,0.1)';
-      c.strokeStyle = 'rgba(56,242,176,0.45)'; c.lineWidth = 1.5;
+      c.fillStyle = nightOn ? 'rgba(34,196,108,0.2)' : 'rgba(34,196,108,0.1)';
+      c.strokeStyle = 'rgba(34,196,108,0.45)'; c.lineWidth = 1.5;
       c.beginPath(); c.ellipse(0, 3, 24, 36, 0, 0, 7); c.fill(); c.stroke();
       A.car(c, Object.assign({}, model, { t: now, night: nightOn }));
       c.globalAlpha = 1;
@@ -608,7 +608,7 @@
       restart(els.big, 'go');
     }
     function bubble(m) {
-      const col = ['#38f2b0', '#ffc93c', '#a98bff', '#ff8a5b', '#3db8ff', '#ef6fa0'][m.name.length % 6];
+      const col = ['#22c46c', '#ffc93c', '#a98bff', '#ff8a5b', '#3db8ff', '#ef6fa0'][m.name.length % 6];
       els.bubble.innerHTML = `<span class="te-ava" style="--c:${col}">${esc(m.name[0])}</span><div><b>${esc(m.name)} · ${esc(m.label)}</b><span>“${esc(m.line)}”</span></div>`;
       restart(els.bubble, 'go');
     }
@@ -651,9 +651,9 @@
             break;
           case 'dropoff': {
             const stars = '★'.repeat(e.stars) + '☆'.repeat(5 - e.stars);
-            float(cx + s.x, PY - 90, '+' + money(e.fare), '#38f2b0', 26, 70);
-            walkers.push({ t: 0, x0: cx + s.x, y0: PY, x1: cx + ROAD_HALF + WALK / 2, col: pickR(['#38f2b0', '#ffc93c', '#a98bff', '#ff8a5b', '#3db8ff']), bag: e.mission.type === 'airport' });
-            burst(cx + s.x, PY - 40, reduced() ? 10 : 34, ['#38f2b0', '#ffc93c', '#ffffff', '#a98bff', '#ff8a5b'], { max: 300, up: 120, g: 380, sq: 0.8 });
+            float(cx + s.x, PY - 90, '+' + money(e.fare), '#22c46c', 26, 70);
+            walkers.push({ t: 0, x0: cx + s.x, y0: PY, x1: cx + ROAD_HALF + WALK / 2, col: pickR(['#22c46c', '#ffc93c', '#a98bff', '#ff8a5b', '#3db8ff']), bag: e.mission.type === 'airport' });
+            burst(cx + s.x, PY - 40, reduced() ? 10 : 34, ['#22c46c', '#ffc93c', '#ffffff', '#a98bff', '#ff8a5b'], { max: 300, up: 120, g: 380, sq: 0.8 });
             if (!demo) {
               const line = e.mission.type === 'airport' && e.ratio < 0.25 ? 'Airport arrival: just in time!' : e.parts.tip ? (e.stars === 5 ? 'Your passenger left a generous tip.' : 'Your passenger left a tip!') : pickR(DROP_LINES[e.stars]);
               big(stars, esc(line) + (e.objectiveMet ? '<br><em>Bonus: ' + esc(e.mission.objective.label) + '</em>' : ''), e.stars >= 4 ? 'good' : 'meh');
@@ -782,7 +782,7 @@
         fin.textContent = num(R.score * (1 - Math.pow(1 - k, 3)));
         if (k < 1) requestAnimationFrame(count); else rank.classList.add('go');
       })(t0);
-      if (R.isBest && store.plays > 1 && !reduced()) later(() => burst(W / 2, VH * 0.3, 60, ['#38f2b0', '#ffc93c', '#a98bff', '#ff8a5b', '#ffffff'], { max: 380, up: 200, g: 420, sq: 0.8 }), 1200);
+      if (R.isBest && store.plays > 1 && !reduced()) later(() => burst(W / 2, VH * 0.3, 60, ['#22c46c', '#ffc93c', '#a98bff', '#ff8a5b', '#ffffff'], { max: 380, up: 200, g: 420, sq: 0.8 }), 1200);
       const again = els.over.querySelector('[data-act="again"]'); again && again.focus({ preventScroll: true });
     }
     function drawCarThumb(cv) {

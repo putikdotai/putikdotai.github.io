@@ -28,9 +28,9 @@
     plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2.5 13.5l7-1.5L14 4.5c.6-1 2.3-.7 2.2.5l-1 7.5 5.3 1.4c.9.3.9 1.6 0 1.9l-5.3 1.4 1 3.8-2.4.5-2.6-4.7-6.9-1z"/></svg>',
     bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
     local: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg>',
-    medal: '<svg viewBox="0 0 40 40"><path d="M13 3h6l3 9h-6z" fill="#c0603e"/><path d="M27 3h-6l-3 9h6z" fill="#1f3a5f"/><circle cx="20" cy="25" r="11" fill="#b8964a"/><circle cx="20" cy="25" r="7.5" fill="none" stroke="#fbf7ec" stroke-width="1.6"/><path d="M20 20.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#fbf7ec"/></svg>'
+    medal: '<svg viewBox="0 0 40 40"><path d="M13 3h6l3 9h-6z" fill="#c0603e"/><path d="M27 3h-6l-3 9h6z" fill="#6a00b8"/><circle cx="20" cy="25" r="11" fill="#b8964a"/><circle cx="20" cy="25" r="7.5" fill="none" stroke="#fbf7ec" stroke-width="1.6"/><path d="M20 20.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#fbf7ec"/></svg>'
   };
-  const BRAND = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="3" width="26" height="34" rx="4" fill="#1d3f33" stroke="#dcc287" stroke-width="1.5"/><circle cx="20" cy="17" r="6.5" fill="none" stroke="#dcc287" stroke-width="1.5"/><path d="M13.5 17h13M20 10.5c-2 1.8-2.8 4-2.8 6.5s.8 4.7 2.8 6.5c2-1.8 2.8-4 2.8-6.5s-.8-4.7-2.8-6.5" fill="none" stroke="#dcc287" stroke-width="1.2"/><path d="M13 29h14" stroke="#dcc287" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const BRAND = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="3" width="26" height="34" rx="4" fill="#241b41" stroke="#dcc287" stroke-width="1.5"/><circle cx="20" cy="17" r="6.5" fill="none" stroke="#dcc287" stroke-width="1.5"/><path d="M13.5 17h13M20 10.5c-2 1.8-2.8 4-2.8 6.5s.8 4.7 2.8 6.5c2-1.8 2.8-4 2.8-6.5s-.8-4.7-2.8-6.5" fill="none" stroke="#dcc287" stroke-width="1.2"/><path d="M13 29h14" stroke="#dcc287" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
   /* ---------- stamps ---------- */
   const TIER_INK = { bronze: '#8a5a2b', silver: '#55656f', gold: '#957322' };
@@ -111,7 +111,7 @@
       const mx = (x1 + x2) / 2;
       const my = Math.min(y1, y2) - Math.min(140, Math.abs(x2 - x1) * 0.35 + 30);
       const done = (d.countries[route[i + 1].code] || {}).best;
-      legs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${done ? '#1f3a5f' : '#b8964a'}" stroke-width="${done ? 2.4 : 2}" ${done ? '' : `class="${opts.animate && !reduced() ? 'route-anim' : ''}" stroke-dasharray="6 7"`} stroke-linecap="round"/>`);
+      legs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${done ? '#6a00b8' : '#b8964a'}" stroke-width="${done ? 2.4 : 2}" ${done ? '' : `class="${opts.animate && !reduced() ? 'route-anim' : ''}" stroke-dasharray="6 7"`} stroke-linecap="round"/>`);
     }
     const pins = PP.COUNTRIES.map((c) => {
       const [x, y] = proj(c);
@@ -130,17 +130,17 @@
       const status = tier ? tier + ' stamp' : !playable ? 'route being charted' : isOpen ? 'open' : 'locked';
       return `<g class="pin" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button" data-action="pick" data-code="${c.code}" aria-label="${esc(c.name + ', ' + status)}" opacity="${dim ? 0.35 : 1}">
         <g transform="scale(1.45)">${sel ? `<circle r="16" fill="none" stroke="#c0603e" stroke-width="2.5"/>` : ''}${body}</g>
-        ${showLabel ? `<text y="${c.lat < -20 ? 36 : -22}" text-anchor="middle" font-family="var(--mono, monospace)" font-weight="700" font-size="17" fill="#142740" style="paint-order:stroke;stroke:#fbf7ec;stroke-width:4px">${c.iata}</text>` : ''}
+        ${showLabel ? `<text y="${c.lat < -20 ? 36 : -22}" text-anchor="middle" font-family="var(--mono, monospace)" font-weight="700" font-size="17" fill="#4a0083" style="paint-order:stroke;stroke:#fbf7ec;stroke-width:4px">${c.iata}</text>` : ''}
         <circle r="24" fill="transparent"/></g>`;
     }).join('');
     const labels = [['Americas', 150, 250], ['Europe', 400, 120], ['Middle East & Africa', 470, 290], ['Asia-Pacific', 860, 330]]
-      .map(([t, x, y]) => `<text x="${x}" y="${y}" font-family="var(--display, serif)" font-style="italic" font-size="22" fill="#1f3a5f" opacity=".38" text-anchor="middle">${esc(t)}</text>`).join('');
+      .map(([t, x, y]) => `<text x="${x}" y="${y}" font-family="var(--display, serif)" font-style="italic" font-size="22" fill="#6a00b8" opacity=".38" text-anchor="middle">${esc(t)}</text>`).join('');
     return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="group" aria-label="Route map of payment markets">
       <rect width="${MAP.w}" height="${MAP.h}" rx="10" fill="#f6efdc"/>
-      <g stroke="#1f3a5f" stroke-opacity=".12" stroke-width="1">${g.join('')}</g>
-      <rect x="1" y="1" width="${MAP.w - 2}" height="${MAP.h - 2}" rx="10" fill="none" stroke="#1f3a5f" stroke-opacity=".25"/>
+      <g stroke="#6a00b8" stroke-opacity=".12" stroke-width="1">${g.join('')}</g>
+      <rect x="1" y="1" width="${MAP.w - 2}" height="${MAP.h - 2}" rx="10" fill="none" stroke="#6a00b8" stroke-opacity=".25"/>
       ${labels}${legs.join('')}${pins}
-      <g transform="translate(${MAP.w - 64} ${MAP.h - 64})" opacity=".55"><circle r="26" fill="none" stroke="#1f3a5f" stroke-width="1.2"/><path d="M0-30L5 0 0 30-5 0z" fill="#1f3a5f"/><path d="M-30 0L0 4 30 0 0-4z" fill="#1f3a5f" opacity=".5"/><text y="-34" text-anchor="middle" font-size="11" font-family="var(--mono, monospace)" fill="#1f3a5f">N</text></g>
+      <g transform="translate(${MAP.w - 64} ${MAP.h - 64})" opacity=".55"><circle r="26" fill="none" stroke="#6a00b8" stroke-width="1.2"/><path d="M0-30L5 0 0 30-5 0z" fill="#6a00b8"/><path d="M-30 0L0 4 30 0 0-4z" fill="#6a00b8" opacity=".5"/><text y="-34" text-anchor="middle" font-size="11" font-family="var(--mono, monospace)" fill="#6a00b8">N</text></g>
     </svg>`;
   }
 
@@ -354,6 +354,7 @@
     return PP.Leaderboard.boardId(mode);
   }
   function lbTable(board, mode) {
+    if (GLOBAL) return `<div class="lb"><span class="label">Leaderboard</span><p class="muted" style="margin:6px 0 0">Scores go to the public putik.ai leaderboard under the game.</p></div>`;
     const rows = PP.Leaderboard.top(board);
     return `<div class="lb"><span class="label">Local leaderboard · ${esc(PP.Leaderboard.label)}${mode === 'daily' ? ' · today' : ''}</span>
       ${rows.length ? `<table><thead><tr><th>#</th><th>Name</th><th class="n">Correct</th><th class="n">Score</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td class="n">${r.correct}</td><td class="n">${fmt(r.score)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted" style="font-size:14px">No saved scores on this device yet. A global leaderboard needs a server; until then, scores stay here.</p>`}</div>`;
@@ -417,7 +418,7 @@
       return `<button class="opt ${cls}${gone ? ' gone' : ''}" data-action="answer" data-i="${i}" ${done || gone ? 'disabled' : ''} aria-label="${esc(keys[i] + ': ' + o + (gone ? ' (removed by 50:50)' : ''))}"><span class="key">${keys[i]}</span><span>${esc(o)}</span>${mark}</button>`;
     }).join('')}</div>`;
   }
-  const PAIR_COLORS = ['#1f3a5f', '#c0603e', '#2f8a3e', '#7a3f8f', '#b07a2a', '#2a6f8f'];
+  const PAIR_COLORS = ['#6a00b8', '#c0603e', '#2f8a3e', '#7a3f8f', '#b07a2a', '#2a6f8f'];
   function matchBody(inst) {
     const q = inst.q;
     const m = S.match.map;
@@ -612,7 +613,7 @@
     <div class="book">
       <div class="page">
         <span class="label">Passport · Passeport · Pasaporte</span>
-        <div class="idrow"><svg viewBox="0 0 86 104" aria-hidden="true"><rect x="1" y="1" width="84" height="102" rx="6" fill="#e9dfc6" stroke="#1f3a5f" stroke-opacity=".3"/><circle cx="43" cy="40" r="17" fill="#1f3a5f" opacity=".8"/><path d="M14 98c3-20 15-30 29-30s26 10 29 30" fill="#1f3a5f" opacity=".8"/><circle cx="43" cy="40" r="25" fill="none" stroke="#b8964a" stroke-width="1.2" stroke-dasharray="3 3"/></svg>
+        <div class="idrow"><svg viewBox="0 0 86 104" aria-hidden="true"><rect x="1" y="1" width="84" height="102" rx="6" fill="#e9dfc6" stroke="#6a00b8" stroke-opacity=".3"/><circle cx="43" cy="40" r="17" fill="#6a00b8" opacity=".8"/><path d="M14 98c3-20 15-30 29-30s26 10 29 30" fill="#6a00b8" opacity=".8"/><circle cx="43" cy="40" r="25" fill="none" stroke="#b8964a" stroke-width="1.2" stroke-dasharray="3 3"/></svg>
           <dl><dt>Holder</dt><dd>Global payment explorer</dd><dt>Title</dt><dd>${esc(pass.title)}</dd><dt>Issued</dt><dd>${esc(Object.values(d.countries).map((x) => x.firstStamp).filter(Boolean).sort()[0] || PP.utcDate())}</dd><dt>Valid for</dt><dd>${COV.playable.length} markets, more being charted</dd></dl></div>
         <div class="grid4"><div><b>${pass.visited}</b><span>Visited</span></div><div><b>${pass.mastered}</b><span>Mastered</span></div><div><b>${pass.stamps}</b><span>Stamps</span></div><div><b>${pass.pct}%</b><span>Complete</span></div></div>
         <div class="grid4"><div><b style="color:var(--goldstamp)">${pass.gold}</b><span>Gold</span></div><div><b style="color:var(--silver)">${pass.silver}</b><span>Silver</span></div><div><b style="color:var(--bronze)">${pass.bronze}</b><span>Bronze</span></div><div><b>${Object.keys(d.achievements).length}</b><span>Achievements</span></div></div>
@@ -869,7 +870,7 @@
     const pass = PP.passport(COV);
     const lines = text.split('\n');
     overlay(`<div class="paper modal" role="dialog" aria-modal="true" aria-labelledby="pp-sh"><h2 id="pp-sh">Share your passport</h2>
-      <div style="background:var(--forest);color:var(--ivory);border-radius:14px;padding:18px;display:grid;gap:10px">
+      <div style="background:var(--cover);color:var(--ivory);border-radius:14px;padding:18px;display:grid;gap:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">${BRAND.replace('<svg', '<svg style="width:40px;height:40px"')}<span style="font-family:var(--mono);font-size:12px;opacity:.8">${esc(pass.title.toUpperCase())}</span></div>
         <p style="font-family:var(--display);font-size:22px;line-height:1.2">${esc(lines[0])}</p>
         <p style="color:var(--gold-2);font-style:italic">${esc(lines[1])}</p><p style="font-family:var(--mono);font-size:13px;opacity:.85">${esc(lines[2])}</p></div>

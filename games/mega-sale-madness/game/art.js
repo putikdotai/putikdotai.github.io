@@ -19,7 +19,7 @@
   }
 
   const COL = {
-    plum: '#1c0f2b', plum2: '#2a1840', floor: '#2b1a3f', tile: '#36224d', lav: '#c9b6ff', lav2: '#8d78b8',
+    plum: '#0c0e2f', plum2: '#131645', floor: '#151844', tile: '#1d2052', lav: '#ffc3e3', lav2: '#5f67d1',
     orange: '#ff8a3d', purple: '#a879ff', mint: '#3ddc9b', red: '#ff5470', gold: '#ffc83d',
     box: '#e2b071', boxDark: '#b5793f', boxLine: '#c48a4e'
   };
@@ -50,13 +50,13 @@
   }
   function packageMarkup(p, dupIndex) {
     const kind = p.kind;
-    let s = `<rect class="ms-pkg-shadow" x="-20" y="-16" width="46" height="42" rx="6" fill="#0b0414" opacity="0.38"/>`;
+    let s = `<rect class="ms-pkg-shadow" x="-20" y="-16" width="46" height="42" rx="6" fill="#020316" opacity="0.38"/>`;
     if (kind === 'mystery') {
       s += `<g class="ms-mystery-glow"><circle r="30" fill="${COL.gold}" opacity="0.18"/></g>`;
-      s += `<rect x="-23" y="-6" width="46" height="29" rx="4" fill="#4b2a99"/><rect x="-23" y="-23" width="46" height="34" rx="4" fill="#7446e6"/>`;
+      s += `<rect x="-23" y="-6" width="46" height="29" rx="4" fill="#1c25a7"/><rect x="-23" y="-23" width="46" height="34" rx="4" fill="#5c64d0"/>`;
       s += `<rect x="-4" y="-23" width="8" height="46" fill="${COL.gold}"/><rect x="-23" y="-9" width="46" height="7" fill="${COL.gold}" opacity="0.9"/>`;
       s += `<path d="M0 -23C-8 -33 -15 -24 -2 -22M0 -23C8 -33 15 -24 2 -22" fill="none" stroke="${COL.gold}" stroke-width="3" stroke-linecap="round"/>`;
-      s += `<circle cx="0" cy="-6" r="10" fill="#2b1466" stroke="${COL.gold}" stroke-width="1.6"/>${ICONS.question.replace(/#fff/g, COL.gold).replace('<path', '<path transform="translate(0 -6) scale(0.85)"').replace('<circle cx="0" cy="6.2"', '<circle cx="0" cy="-0.7"')}`;
+      s += `<circle cx="0" cy="-6" r="10" fill="#0a1170" stroke="${COL.gold}" stroke-width="1.6"/>${ICONS.question.replace(/#fff/g, COL.gold).replace('<path', '<path transform="translate(0 -6) scale(0.85)"').replace('<circle cx="0" cy="6.2"', '<circle cx="0" cy="-0.7"')}`;
       s += `<g class="ms-sparkle"><path d="M-17 -27l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#fff"/><path d="M19 4l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z" fill="#fff"/></g>`;
       return s;
     }
@@ -83,8 +83,8 @@
     s += `<g transform="translate(0 -7)">${badge(p.cat, 11)}</g>`;
     if (kind === 'dup') {
       const c = DUP_COLORS[dupIndex % DUP_COLORS.length];
-      s += `<g class="ms-dup-chip"><rect x="-21" y="12" width="22" height="9.5" rx="2.5" fill="${c}" stroke="#1c0f2b" stroke-width="0.8"/>` +
-        `<text x="-10" y="19.6" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1c0f2b">#${(p.group * 37) % 90 + 10}</text></g>`;
+      s += `<g class="ms-dup-chip"><rect x="-21" y="12" width="22" height="9.5" rx="2.5" fill="${c}" stroke="#0c0e2f" stroke-width="0.8"/>` +
+        `<text x="-10" y="19.6" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0c0e2f">#${(p.group * 37) % 90 + 10}</text></g>`;
       s += `<g class="ms-dup-stamp" opacity="0"><rect x="-20" y="-15" width="40" height="17" rx="3" fill="none" stroke="${COL.red}" stroke-width="2.6" transform="rotate(-12)"/>` +
         `<text x="0" y="-2.3" text-anchor="middle" font-size="11" font-weight="900" fill="${COL.red}" transform="rotate(-12)" letter-spacing="1">DUP</text></g>`;
     }
@@ -111,9 +111,9 @@
     let s = `<defs>
       <pattern id="${uid}-tiles" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${COL.floor}"/><path d="M40 0H0V40" fill="none" stroke="${COL.tile}" stroke-width="1"/></pattern>
       <pattern id="${uid}-hazard" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2a0f1c"/><rect width="6" height="12" fill="${COL.red}"/></pattern>
-      <pattern id="${uid}-mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#8d78b8" stroke-width="0.6" opacity="0.6"/></pattern>
+      <pattern id="${uid}-mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#5f67d1" stroke-width="0.6" opacity="0.6"/></pattern>
       <radialGradient id="${uid}-glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ff8a3d" stop-opacity="0.35"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
-      <linearGradient id="${uid}-chute" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05020a"/><stop offset="1" stop-color="#1c0f2b"/></linearGradient>
+      <linearGradient id="${uid}-chute" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01020b"/><stop offset="1" stop-color="#0c0e2f"/></linearGradient>
     </defs>`;
     // floor and back wall
     s += `<rect width="400" height="600" fill="url(#${uid}-tiles)"/>`;
@@ -121,7 +121,7 @@
     // shelving racks with stock
     for (let rack = 0; rack < 2; rack++) {
       const rx = rack ? 262 : 8, rw = 130;
-      s += `<rect x="${rx}" y="38" width="${rw}" height="64" fill="#2a1840" stroke="#4a3466" stroke-width="1"/>`;
+      s += `<rect x="${rx}" y="38" width="${rw}" height="64" fill="#131645" stroke="#2e326c" stroke-width="1"/>`;
       for (let row = 0; row < 2; row++) {
         const y = 42 + row * 30;
         s += `<rect x="${rx}" y="${y + 24}" width="${rw}" height="3" fill="#ff8a3d" opacity="0.8"/>`;
@@ -136,7 +136,7 @@
       }
     }
     // campaign sign: neon "MEGA SALE"
-    s += `<g class="ms-sign"><rect x="146" y="30" width="108" height="56" rx="10" fill="#12081d" stroke="#4a3466"/>`;
+    s += `<g class="ms-sign"><rect x="146" y="30" width="108" height="56" rx="10" fill="#050720" stroke="#2e326c"/>`;
     s += `<text x="200" y="55" text-anchor="middle" font-size="19" font-weight="900" fill="none" stroke="${COL.orange}" stroke-width="1.3" letter-spacing="1.5">MEGA</text>`;
     s += `<text x="200" y="77" text-anchor="middle" font-size="19" font-weight="900" fill="${COL.orange}" letter-spacing="1.5" class="ms-neon">SALE</text></g>`;
     // bunting
@@ -145,50 +145,50 @@
       const x = 4 + i * 20.5, y = 8 + Math.sin(i / 19 * Math.PI) * 9;
       b += `<path d="M${f1(x)} ${f1(y)}l10 0l-5 11z" fill="${[COL.orange, COL.purple, COL.mint, COL.gold][i % 4]}"/>`;
     }
-    s += `<path d="M0 8Q200 26 400 8" fill="none" stroke="#6b5590" stroke-width="1"/>${b}`;
+    s += `<path d="M0 8Q200 26 400 8" fill="none" stroke="#4e5397" stroke-width="1"/>${b}`;
     // status lights along the wall
     s += `<g class="ms-lights">`;
     for (let i = 0; i < 12; i++) s += `<circle class="ms-light" style="animation-delay:-${f1(i * 0.17)}s" cx="${f1(16 + i * 33.5)}" cy="106" r="3.2"/>`;
     s += `</g>`;
-    s += `<rect y="111" width="400" height="3" fill="#4a3466"/>`;
+    s += `<rect y="111" width="400" height="3" fill="#2e326c"/>`;
     // inbound doorway with strip curtain
-    s += `<rect x="0" y="134" width="22" height="88" fill="#12081d"/><rect x="18" y="130" width="6" height="96" rx="2" fill="#4a3466"/>`;
+    s += `<rect x="0" y="134" width="22" height="88" fill="#050720"/><rect x="18" y="130" width="6" height="96" rx="2" fill="#2e326c"/>`;
     for (let i = 0; i < 4; i++) s += `<rect x="${2 + i * 4.5}" y="136" width="3.6" height="84" fill="#9fd8ff" opacity="0.18"/>`;
     s += `<text x="12" y="128" text-anchor="middle" font-size="6.5" font-weight="800" fill="${COL.lav2}" letter-spacing="0.5">IN</text>`;
     // the U-shaped inner floor: packing stations, robot arm, floor decal
-    s += `<text x="186" y="268" text-anchor="middle" font-size="30" font-weight="900" fill="#3a2552" letter-spacing="3">11.11</text>`;
-    s += `<rect x="70" y="226" width="56" height="26" rx="3" fill="#4a3466"/><rect x="70" y="250" width="56" height="4" fill="#2a1840"/>` + crate(76, 230, 14, 12, '#d8a568') + crate(94, 233, 11, 9, '#c98f55') + `<rect x="109" y="231" width="12" height="9" rx="1" fill="#1c0f2b" stroke="${COL.mint}" stroke-width="0.8"/>`;
-    s += `<rect x="232" y="276" width="50" height="20" rx="3" fill="#4a3466"/>` + crate(238, 279, 12, 11, '#d8a568') + crate(254, 281, 16, 9, '#b97f47');
-    s += `<g transform="translate(250 236)"><circle r="11" fill="#4a3466" stroke="#6b5590"/><g class="ms-arm"><rect x="-3" y="-30" width="6" height="30" rx="3" fill="${COL.orange}"/><circle cy="-30" r="4.5" fill="#6b5590"/><g class="ms-arm2" transform="translate(0 -30)"><rect x="-2.5" y="-20" width="5" height="20" rx="2.5" fill="${COL.orange}"/><path d="M-5 -20h10l-2 -5h-6z" fill="#c9b6ff"/></g></g><circle r="4" fill="#c9b6ff"/></g>`;
+    s += `<text x="186" y="268" text-anchor="middle" font-size="30" font-weight="900" fill="#1f2358" letter-spacing="3">11.11</text>`;
+    s += `<rect x="70" y="226" width="56" height="26" rx="3" fill="#2e326c"/><rect x="70" y="250" width="56" height="4" fill="#131645"/>` + crate(76, 230, 14, 12, '#d8a568') + crate(94, 233, 11, 9, '#c98f55') + `<rect x="109" y="231" width="12" height="9" rx="1" fill="#0c0e2f" stroke="${COL.mint}" stroke-width="0.8"/>`;
+    s += `<rect x="232" y="276" width="50" height="20" rx="3" fill="#2e326c"/>` + crate(238, 279, 12, 11, '#d8a568') + crate(254, 281, 16, 9, '#b97f47');
+    s += `<g transform="translate(250 236)"><circle r="11" fill="#2e326c" stroke="#4e5397"/><g class="ms-arm"><rect x="-3" y="-30" width="6" height="30" rx="3" fill="${COL.orange}"/><circle cy="-30" r="4.5" fill="#4e5397"/><g class="ms-arm2" transform="translate(0 -30)"><rect x="-2.5" y="-20" width="5" height="20" rx="2.5" fill="${COL.orange}"/><path d="M-5 -20h10l-2 -5h-6z" fill="#ffc3e3"/></g></g><circle r="4" fill="#ffc3e3"/></g>`;
     // backlog cage at the end of the line
     const c = T.cage;
-    s += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4" fill="#12081d" stroke="#6b5590" stroke-width="1.5"/>`;
+    s += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4" fill="#050720" stroke="#4e5397" stroke-width="1.5"/>`;
     s += `<g class="ms-cage-stack"></g>`;
     s += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4" fill="url(#${uid}-mesh)" pointer-events="none"/>`;
-    s += `<rect x="${c.x + 4}" y="${c.y + 3}" width="${c.w - 8}" height="10" rx="3" fill="#12081d" opacity="0.9"/><text x="${c.x + c.w / 2}" y="${c.y + 10.6}" text-anchor="middle" font-size="7" font-weight="800" fill="${COL.lav}" letter-spacing="0.6">BACKLOG</text>`;
+    s += `<rect x="${c.x + 4}" y="${c.y + 3}" width="${c.w - 8}" height="10" rx="3" fill="#050720" opacity="0.9"/><text x="${c.x + c.w / 2}" y="${c.y + 10.6}" text-anchor="middle" font-size="7" font-weight="800" fill="${COL.lav}" letter-spacing="0.6">BACKLOG</text>`;
     // the conveyor: rails, rubber, moving rollers
     const d = beltPath();
-    s += `<path d="${d}" fill="none" stroke="#0b0414" stroke-width="${T.BELT_W + 14}" opacity="0.5" transform="translate(3 5)"/>`;
-    s += `<path d="${d}" fill="none" stroke="#9a88bf" stroke-width="${T.BELT_W + 10}"/>`;
-    s += `<path d="${d}" fill="none" stroke="#5b4a7a" stroke-width="${T.BELT_W + 4}"/>`;
-    s += `<path d="${d}" fill="none" stroke="#1a1024" stroke-width="${T.BELT_W}"/>`;
-    s += `<path class="ms-rollers" d="${d}" fill="none" stroke="#3b2b52" stroke-width="${T.BELT_W - 6}" stroke-dasharray="3 11"/>`;
+    s += `<path d="${d}" fill="none" stroke="#020316" stroke-width="${T.BELT_W + 14}" opacity="0.5" transform="translate(3 5)"/>`;
+    s += `<path d="${d}" fill="none" stroke="#7178d6" stroke-width="${T.BELT_W + 10}"/>`;
+    s += `<path d="${d}" fill="none" stroke="#444880" stroke-width="${T.BELT_W + 4}"/>`;
+    s += `<path d="${d}" fill="none" stroke="#0d0f27" stroke-width="${T.BELT_W}"/>`;
+    s += `<path class="ms-rollers" d="${d}" fill="none" stroke="#262957" stroke-width="${T.BELT_W - 6}" stroke-dasharray="3 11"/>`;
     s += `<path class="ms-belt-glow" d="${d}" fill="none" stroke="${COL.lav}" stroke-width="${T.BELT_W + 10}" opacity="0"/>`;
     // the end roller and the slide into the backlog cage
-    s += `<path d="M${T.END_X - 14} ${T.B_Y - 31}V${T.B_Y + 31}" stroke="#c9b6ff" stroke-width="4" stroke-linecap="round"/>`;
-    s += `<path d="M${T.END_X - 18} ${T.B_Y + 20}L${c.x + 10} ${c.y + 8}" stroke="#6b5590" stroke-width="10" stroke-linecap="round" opacity="0.6"/>`;
+    s += `<path d="M${T.END_X - 14} ${T.B_Y - 31}V${T.B_Y + 31}" stroke="#ffc3e3" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<path d="M${T.END_X - 18} ${T.B_Y + 20}L${c.x + 10} ${c.y + 8}" stroke="#4e5397" stroke-width="10" stroke-linecap="round" opacity="0.6"/>`;
     // scanner arch over the top belt
-    s += `<g transform="translate(132 0)"><rect x="-4" y="134" width="8" height="88" rx="3" fill="#4a3466"/><rect x="-14" y="132" width="28" height="9" rx="3" fill="#6b5590"/>` +
+    s += `<g transform="translate(132 0)"><rect x="-4" y="134" width="8" height="88" rx="3" fill="#2e326c"/><rect x="-14" y="132" width="28" height="9" rx="3" fill="#4e5397"/>` +
       `<rect x="-3" y="141" width="6" height="74" fill="${COL.red}" opacity="0.18" class="ms-scan"/><circle cy="136.5" r="2.4" fill="${COL.mint}" class="ms-scan-led"/></g>`;
     // motor hub in the middle of the curve (the breakdown wrench appears here)
-    s += `<g transform="translate(${T.motor.x} ${T.motor.y})"><circle r="24" fill="#2a1840" stroke="#6b5590" stroke-width="2"/><g class="ms-gear">` +
-      Array.from({ length: 8 }, (_, i) => `<rect x="-3" y="-21" width="6" height="7" rx="1" fill="#8d78b8" transform="rotate(${i * 45})"/>`).join('') +
-      `<circle r="14" fill="#8d78b8"/><circle r="5" fill="#2a1840"/></g></g>`;
+    s += `<g transform="translate(${T.motor.x} ${T.motor.y})"><circle r="24" fill="#131645" stroke="#4e5397" stroke-width="2"/><g class="ms-gear">` +
+      Array.from({ length: 8 }, (_, i) => `<rect x="-3" y="-21" width="6" height="7" rx="1" fill="#5f67d1" transform="rotate(${i * 45})"/>`).join('') +
+      `<circle r="14" fill="#5f67d1"/><circle r="5" fill="#131645"/></g></g>`;
     // "drop zone" guide arrows between the belt and the lanes
     for (let i = 0; i < 4; i++) {
       const x = 50 + i * 100;
       if (i === 0) continue;
-      s += `<path class="ms-guide" style="animation-delay:-${i * 0.25}s" d="M${x - 7} 396l7 7l7 -7M${x - 7} 406l7 7l7 -7" fill="none" stroke="#6b5590" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<path class="ms-guide" style="animation-delay:-${i * 0.25}s" d="M${x - 7} 396l7 7l7 -7M${x - 7} 406l7 7l7 -7" fill="none" stroke="#4e5397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
     return s;
   }
@@ -213,12 +213,12 @@
       s += `<g transform="translate(${cx} 481)"><circle r="17" fill="${ln.color}" stroke="#fff" stroke-width="2.4"/><g transform="scale(1.45)">${ICONS[LANE_ICON[i]]}</g></g>`;
       s += `<text x="${cx}" y="533" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" letter-spacing="0.2">${ln.label}</text>`;
       // loading dock with a roll-up door
-      s += `<rect x="${x0 + 20}" y="545" width="60" height="44" rx="5" fill="#12081d" stroke="${reject ? '#5a1a33' : '#4a3466'}" stroke-width="1.5"/>`;
-      for (let k = 0; k < 5; k++) s += `<rect x="${x0 + 24}" y="${549 + k * 7.6}" width="52" height="5" rx="1" fill="${reject ? '#3a0f22' : '#2a1840'}"/>`;
+      s += `<rect x="${x0 + 20}" y="545" width="60" height="44" rx="5" fill="#050720" stroke="${reject ? '#5a1a33' : '#2e326c'}" stroke-width="1.5"/>`;
+      for (let k = 0; k < 5; k++) s += `<rect x="${x0 + 24}" y="${549 + k * 7.6}" width="52" height="5" rx="1" fill="${reject ? '#3a0f22' : '#131645'}"/>`;
       s += `<circle class="ms-lane-led" cx="${x0 + 16}" cy="${T.LANE_TOP + 12}" r="3.4" fill="${ln.color}"/><circle class="ms-lane-led" cx="${x0 + 84}" cy="${T.LANE_TOP + 12}" r="3.4" fill="${ln.color}"/>`;
       s += `<rect class="ms-lane-flash" x="${x0 + 3}" y="${T.LANE_TOP}" width="94" height="${600 - T.LANE_TOP - 3}" rx="16" fill="${ln.color}" opacity="0"/>`;
       // offline overlay (scanner incident)
-      s += `<g class="ms-lane-off" opacity="0"><rect x="${x0 + 3}" y="${T.LANE_TOP}" width="94" height="${600 - T.LANE_TOP - 3}" rx="16" fill="#0b0414" opacity="0.86"/>` +
+      s += `<g class="ms-lane-off" opacity="0"><rect x="${x0 + 3}" y="${T.LANE_TOP}" width="94" height="${600 - T.LANE_TOP - 3}" rx="16" fill="#020316" opacity="0.86"/>` +
         `<text x="${cx}" y="468" text-anchor="middle" font-size="10" font-weight="900" fill="${COL.red}" letter-spacing="1">OFFLINE</text>` +
         `<g class="ms-reboot" transform="translate(${cx} 506)"><circle r="23" fill="${COL.red}" stroke="#fff" stroke-width="2.5"/><g transform="scale(1.45)">${ICONS.power}</g></g>` +
         `<text x="${cx}" y="548" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">TAP TO REBOOT</text></g>`;
@@ -233,20 +233,20 @@
     let s = `<svg viewBox="0 0 300 176" role="img" aria-label="Demo: a package arrives on the conveyor, gets dragged into the matching orange lane and ships for points.">`;
     s += `<rect width="300" height="176" fill="${COL.floor}"/><rect width="300" height="26" fill="${COL.plum}"/>`;
     for (let i = 0; i < 15; i++) s += `<path d="M${4 + i * 20} 4l10 0l-5 10z" fill="${[COL.orange, COL.purple, COL.mint, COL.gold][i % 4]}"/>`;
-    s += `<path d="M-10 62H310" stroke="#9a88bf" stroke-width="56"/><path d="M-10 62H310" stroke="#1a1024" stroke-width="46"/>`;
-    s += `<path class="d-rollers" d="M-10 62H310" stroke="#3b2b52" stroke-width="40" stroke-dasharray="3 11"/>`;
+    s += `<path d="M-10 62H310" stroke="#7178d6" stroke-width="56"/><path d="M-10 62H310" stroke="#0d0f27" stroke-width="46"/>`;
+    s += `<path class="d-rollers" d="M-10 62H310" stroke="#262957" stroke-width="40" stroke-dasharray="3 11"/>`;
     const lanes = [['elec', COL.orange], ['fash', COL.purple], ['home', COL.mint]];
     lanes.forEach(([c, col], i) => {
       const cx = 60 + i * 90;
       s += `<g class="d-lane${i === 0 ? ' d-target' : ''}"><rect x="${cx - 40}" y="112" width="80" height="60" rx="12" fill="${col}" fill-opacity="0.12" stroke="${col}" stroke-opacity="0.6" stroke-width="1.5"/>` +
-        `<rect x="${cx - 30}" y="118" width="60" height="44" rx="11" fill="#05020a" stroke="${col}" stroke-width="2.5"/>` +
+        `<rect x="${cx - 30}" y="118" width="60" height="44" rx="11" fill="#01020b" stroke="${col}" stroke-width="2.5"/>` +
         `<g transform="translate(${cx} 140)"><circle r="13" fill="${col}" stroke="#fff" stroke-width="2"/><g transform="scale(1.1)">${ICONS[c]}</g></g></g>`;
     });
     s += `<rect class="d-flash" x="20" y="112" width="80" height="60" rx="12" fill="${COL.orange}" opacity="0"/>`;
     s += `<g class="d-pkg"><g class="d-pkg-in">${packageMarkup(p, 0)}</g></g>`;
-    s += `<text class="d-plus" x="60" y="104" text-anchor="middle" font-size="17" font-weight="900" fill="${COL.mint}" stroke="#1c0f2b" stroke-width="4" paint-order="stroke">+100</text>`;
+    s += `<text class="d-plus" x="60" y="104" text-anchor="middle" font-size="17" font-weight="900" fill="${COL.mint}" stroke="#0c0e2f" stroke-width="4" paint-order="stroke">+100</text>`;
     s += `<g class="d-combo"><rect x="196" y="88" width="88" height="20" rx="10" fill="${COL.gold}"/><text x="240" y="102" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3b2400">COMBO ×1.5</text></g>`;
-    s += `<g class="d-hand"><circle r="10" fill="#fff" opacity="0.35"/><path d="M-1 -6C-1 -8 2 -8 2 -6V1L5 0.5C7 0.2 8 1.5 7.5 3.5L6 9H-2L-5 3C-6 1 -4 0 -3 1.5L-1 3.5Z" fill="#fff" stroke="#1c0f2b" stroke-width="1.2" stroke-linejoin="round"/></g>`;
+    s += `<g class="d-hand"><circle r="10" fill="#fff" opacity="0.35"/><path d="M-1 -6C-1 -8 2 -8 2 -6V1L5 0.5C7 0.2 8 1.5 7.5 3.5L6 9H-2L-5 3C-6 1 -4 0 -3 1.5L-1 3.5Z" fill="#fff" stroke="#0c0e2f" stroke-width="1.2" stroke-linejoin="round"/></g>`;
     s += `</svg>`;
     return s;
   }

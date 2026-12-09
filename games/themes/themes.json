@@ -1,0 +1,166 @@
+{
+  "$comment": "Company-inspired colour families for the games. One source: `python3 tools/site.py build` writes games/themes/<family>.css from this file, and each game in games.json names its family. The CSS file loads into the game's shadow root before the game's own styles, so every game can read --brand-* tokens and extend them with its own (see the token block at the top of each game's styles.css). Brand colours were read from each company's official website on 9 Dec 2026; anything marked as an extension is a game palette derived from them, not an official colour. Inspiration only: no logos, names or claims of affiliation in the games.",
+  "semantic": {
+    "$comment": "Gameplay meaning beats brand: these stay the same in every family. Games pair them with icons, shapes and labels.",
+    "success": "#1F9D57",
+    "error": "#E0483A",
+    "warning": "#F29A16",
+    "reward": "#F2B53A"
+  },
+  "families": {
+    "qlub": {
+      "name": "qlub",
+      "games": [
+        "payment-rush",
+        "waiter-rush",
+        "payment-passport"
+      ],
+      "verified": {
+        "source": "https://qlub.io/ae/en",
+        "checked": "2026-12-09",
+        "colors": {
+          "primary": "#7D00D4",
+          "ink": "#242424",
+          "black": "#0C0C0C",
+          "grey": "#F7F7F7",
+          "line": "#E5E5E5",
+          "gradient-light": "#9D4FFF",
+          "lilac": "#C573FF"
+        },
+        "fonts": "Poppins 600 for display, Plus Jakarta Sans for text"
+      },
+      "tokens": {
+        "primary": "#7D00D4",
+        "secondary": "#242424",
+        "accent": "#B07CFF",
+        "primary-on-dark": "#B07CFF",
+        "primary-soft": "#C9A6FF",
+        "background": "#0C0C0C",
+        "surface": "#F7F7F7",
+        "text": "#242424",
+        "text-on-dark": "#F7F7F7",
+        "border": "#E5E5E5",
+        "button-bg": "linear-gradient(135deg, #9D4FFF, #7D00D4)",
+        "button-text": "#FFFFFF",
+        "button-hover": "linear-gradient(135deg, #B07CFF, #8B3FFF)",
+        "button-glow": "rgba(125, 0, 212, 0.45)",
+        "gradient": "linear-gradient(135deg, #9D4FFF, #7D00D4)",
+        "illustration-1": "#7D00D4",
+        "illustration-2": "#9D4FFF",
+        "illustration-3": "#C573FF",
+        "share-bg": "#0C0816",
+        "share-ink": "#F1EEF8",
+        "share-accent": "#B07CFF",
+        "highlight": "#7D00D4",
+        "highlight-text": "#FFFFFF"
+      },
+      "extensions": {
+        "primary-on-dark": "lighter purple for text on dark grounds (6.6:1 on #120A1A)",
+        "accent": "same",
+        "primary-soft": "soft lilac",
+        "share-bg": "violet night"
+      }
+    },
+    "lazada": {
+      "name": "Lazada",
+      "games": [
+        "mega-sale-madness"
+      ],
+      "verified": {
+        "source": "https://www.lazada.com/en/ and https://www.lazada.sg/",
+        "checked": "2026-12-09",
+        "colors": {
+          "navy": "#0F146D",
+          "orange": "#F57224",
+          "raspberry": "#DE0A4F",
+          "blue": "#209ADF",
+          "campaign-orange": "#FE8D02",
+          "campaign-pink": "#F8455F",
+          "campaign-magenta": "#FF00FC",
+          "blush": "#FFC3E3"
+        },
+        "note": "Campaign colours were sampled from the site's campaign band and logo artwork; Lazada publishes no official HEX list."
+      },
+      "tokens": {
+        "primary": "#0F146D",
+        "secondary": "#F57224",
+        "accent": "#FF00FC",
+        "primary-on-dark": "#FFC3E3",
+        "primary-soft": "#FFC3E3",
+        "background": "#070924",
+        "surface": "#0D103F",
+        "text": "#FFFFFF",
+        "text-on-dark": "#FFFFFF",
+        "border": "rgba(185, 189, 232, 0.16)",
+        "button-bg": "linear-gradient(100deg, #FE8D02 0%, #F8455F 55%, #FF00FC 100%)",
+        "button-text": "#0F146D",
+        "button-hover": "linear-gradient(100deg, #FFA02A 0%, #FA5C73 55%, #FF3DFD 100%)",
+        "button-edge": "#B3006F",
+        "button-glow": "rgba(248, 69, 95, 0.7)",
+        "gradient": "linear-gradient(100deg, #FE8D02 0%, #F8455F 55%, #FF00FC 100%)",
+        "illustration-1": "#0F146D",
+        "illustration-2": "#F57224",
+        "illustration-3": "#FF00FC",
+        "share-bg": "#070924",
+        "share-ink": "#FFFFFF",
+        "share-accent": "#FFC3E3",
+        "highlight": "#F8455F",
+        "highlight-text": "#0F146D"
+      },
+      "extensions": {
+        "background": "navy night",
+        "surface": "navy surface",
+        "button-text": "Lazada navy: white on the orange end is only 2.3:1"
+      }
+    },
+    "snapp": {
+      "name": "Snapp!",
+      "games": [
+        "ride-rush",
+        "traffic-escape"
+      ],
+      "verified": {
+        "source": "Snapp! official website (home page)",
+        "checked": "2026-12-09",
+        "colors": {
+          "green": "#21AA58",
+          "deep": "#17773E",
+          "green-2": "#248A4A",
+          "mint": "#E9F6EE",
+          "ink": "#252A3C",
+          "grey": "#686C79"
+        }
+      },
+      "tokens": {
+        "primary": "#21AA58",
+        "secondary": "#17773E",
+        "accent": "#1FBF6F",
+        "primary-on-dark": "#22C46C",
+        "primary-soft": "#E9F6EE",
+        "background": "#F6EFE3",
+        "surface": "#FFFAF2",
+        "text": "#252A3C",
+        "text-on-dark": "#EEF2F7",
+        "border": "#E7DCC8",
+        "button-bg": "linear-gradient(180deg, #21AA58, #17773E)",
+        "button-text": "#FFFFFF",
+        "button-hover": "linear-gradient(180deg, #26B862, #198344)",
+        "button-edge": "#0F5C2F",
+        "button-glow": "rgba(23, 119, 62, 0.8)",
+        "gradient": "linear-gradient(180deg, #21AA58, #17773E)",
+        "illustration-1": "#1FBF6F",
+        "illustration-2": "#21AA58",
+        "illustration-3": "#17773E",
+        "share-bg": "#0B1018",
+        "share-ink": "#EEF2F7",
+        "share-accent": "#22C46C",
+        "highlight": "#17773E",
+        "highlight-text": "#FFFFFF"
+      },
+      "extensions": {
+        "accent": "Ride Rush's green, the family benchmark",
+        "primary-on-dark": "night green for dark grounds (8.3:1 on #0B1018)"
+      }
+    }
+  }
+}

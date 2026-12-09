@@ -5,9 +5,14 @@
 
   const C = {
     cream: '#f6ecd9', cream2: '#efe0c4', caramel: '#c98a4b', caramelD: '#a86f37', terracotta: '#c8623f',
-    sage: '#9bb08a', sageD: '#7a9269', forest: '#24392f', forest2: '#1b2c24', gold: '#f2c46b', ink: '#2c2a26',
+    sage: '#9bb08a', sageD: '#7a9269', forest: '#3d1a4e', forest2: '#2c1139', gold: '#f2c46b', ink: '#2c2a26',
     wood: '#d8b287', wood2: '#cfa679', woodD: '#b98d5f', wall: '#e9d7b8', tile: '#f3e8d4', steel: '#c9c3b8', red: '#d2523c', white: '#fffaf0'
   };
+  // Chrome colours come from the game's CSS tokens (qlub family), set by the UI at mount.
+  function useTokens(get) {
+    const map = { forest: '--art-chrome', forest2: '--art-chrome2' };
+    for (const k in map) { const v = get(map[k]); if (v) C[k] = v; }
+  }
   const TABLE_COLORS = ['#c8623f', '#6f9a5c', '#d9a23a', '#4f86a8', '#9a5c8f', '#3f9488'];
   const SKIN = ['#f4d3b5', '#e8b98f', '#d19a6c', '#b27a4e', '#8d5a36', '#6b4226'];
   const HAIR = ['#2b1d16', '#4a2f1f', '#7a4b2a', '#c9923f', '#8f8a86', '#a33d2a', '#1d1d24'];
@@ -597,5 +602,5 @@
     (ui.badges || []).forEach(b => badge(ctx, b.x, b.y, b.n, b.active));
   }
 
-  root.WaiterRushArt = { frame, dish, icon, tag, diner, waiter, lookOf, TABLE_COLORS, C, SLOT_X, room, bubble };
+  root.WaiterRushArt = { useTokens, frame, dish, icon, tag, diner, waiter, lookOf, TABLE_COLORS, C, SLOT_X, room, bubble };
 })(typeof window !== 'undefined' ? window : globalThis);

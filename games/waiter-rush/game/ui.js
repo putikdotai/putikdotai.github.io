@@ -42,7 +42,7 @@
   /* ---------- small SVG icons (currentColor) ---------- */
   const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   const ICON = {
-    logo: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#24392f"/><path d="M8 20h16" stroke="#f2c46b" stroke-width="2.4" stroke-linecap="round"/><path d="M10 19a6 6 0 0 1 12 0z" fill="#f6ecd9"/><circle cx="16" cy="11.5" r="1.6" fill="#f6ecd9"/><path d="M10 24h12" stroke="#c8623f" stroke-width="2" stroke-linecap="round"/></svg>`,
+    logo: `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#32173f"/><path d="M8 20h16" stroke="#f2c46b" stroke-width="2.4" stroke-linecap="round"/><path d="M10 19a6 6 0 0 1 12 0z" fill="#f6ecd9"/><circle cx="16" cy="11.5" r="1.6" fill="#f6ecd9"/><path d="M10 24h12" stroke="#7d00d4" stroke-width="2" stroke-linecap="round"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" ${S}><path d="M9 5v14M15 5v14" stroke-width="2.6"/></svg>`,
     soundOff: `<svg viewBox="0 0 24 24" ${S}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`,
     soundOn: `<svg viewBox="0 0 24 24" ${S}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg>`,
@@ -141,6 +141,7 @@
   function mount(rootEl) {
     rootEl.classList.add('wr-root');
     rootEl.innerHTML = TEMPLATE();
+    A.useTokens(n => { try { return getComputedStyle(rootEl).getPropertyValue(n).trim(); } catch (e) { return ''; } });
     // Tells the page a run started or ended (putik.ai turns this into a leaderboard entry). Harmless when nothing listens.
     const emitRun = detail => { try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ } };
     const $ = q => rootEl.querySelector(q);
@@ -325,7 +326,7 @@
           case 'pickup': if (!demo) Sfx.pickup(); break;
           case 'served': {
             const t = T(e.table);
-            burst(t.x, t.y - 6, 10, ['#f2c46b', '#fffaf0', '#9bb08a'], { kind: 'spark', max: 90, g: 0 });
+            burst(t.x, t.y - 6, 10, ['#f2c46b', '#fffaf0', '#d2b3e6'], { kind: 'spark', max: 90, g: 0 });
             if (!demo) {
               Sfx.serve(); buzz(10);
               if (e.multi) float(t.x, t.y - 80, 'Double delivery!', '#f2c46b', 13, { big: true });
@@ -333,16 +334,16 @@
             }
             break;
           }
-          case 'wrong': { const t = T(e.table); float(t.x, t.y - 80, 'Wrong table!', '#ffb4a3', 13, { big: true }); if (!demo) { Sfx.wrong(); buzz([30, 30, 30]); } break; }
+          case 'wrong': { const t = T(e.table); float(t.x, t.y - 80, 'Wrong table!', '#ffc7b5', 13, { big: true }); if (!demo) { Sfx.wrong(); buzz([30, 30, 30]); } break; }
           case 'request': if (!demo) Sfx.request(); break;
           case 'requestDone': if (!demo) Sfx.serve(); break;
-          case 'requestMissed': { const t = T(e.table); float(t.x, t.y - 80, 'They gave up waiting', '#ffb4a3', 11); if (!demo) Sfx.leave(); break; }
+          case 'requestMissed': { const t = T(e.table); float(t.x, t.y - 80, 'They gave up waiting', '#ffc7b5', 11); if (!demo) Sfx.leave(); break; }
           case 'qrPay': { const t = T(e.table); float(t.x, t.y - 82, 'Paying by QR', '#bfe6a8', 11); if (!demo) Sfx.qr(); break; }
           case 'qrPaid': if (!demo) Sfx.qr(); break;
           case 'paid': { const t = T(e.table); if (e.tap) float(t.x, t.y - 92, 'Tap to Pay', '#bfe6a8', 10, { life: 900 }); else if (e.split) float(t.x, t.y - 92, s.unlocked.split ? 'Split in one tap' : 'Splitting the bill…', '#fff3d6', 10, { life: 900 }); break; }
           case 'tip': {
             const t = T(e.table);
-            if (e.grumpy) { float(t.x, t.y - 64, 'No tip', '#ffb4a3', 14, { big: true }); if (!demo) Sfx.leave(); break; }
+            if (e.grumpy) { float(t.x, t.y - 64, 'No tip', '#ffc7b5', 14, { big: true }); if (!demo) Sfx.leave(); break; }
             float(t.x, t.y - 64, '+' + money(e.tip) + ' tip', '#f2c46b', e.tip >= 25 ? 18 : 15, { big: true, life: 1400, rise: 34 });
             float(t.x, t.y - 46, '★'.repeat(e.stars), '#f2c46b', 10, { life: 1300, rise: 30, delay: 120 });
             burst(t.x, t.y - 20, Math.min(22, 6 + e.tip), ['#f2c46b'], { kind: 'coin', max: 110, up: 90, g: 1.4 });
@@ -352,13 +353,13 @@
             }
             break;
           }
-          case 'leave': { const t = T(e.table); float(t.x, t.y - 64, 'Walked out', '#ffb4a3', 14, { big: true }); if (!demo) { Sfx.leave(); buzz([40, 30, 40]); restart(els.rep, 'hurt'); } break; }
-          case 'leaveDoor': float(112, 520, 'Gave up waiting', '#ffb4a3', 12); if (!demo) { Sfx.leave(); restart(els.rep, 'hurt'); } break;
+          case 'leave': { const t = T(e.table); float(t.x, t.y - 64, 'Walked out', '#ffc7b5', 14, { big: true }); if (!demo) { Sfx.leave(); buzz([40, 30, 40]); restart(els.rep, 'hurt'); } break; }
+          case 'leaveDoor': float(112, 520, 'Gave up waiting', '#ffc7b5', 12); if (!demo) { Sfx.leave(); restart(els.rep, 'hurt'); } break;
           case 'binned': float(200, 160, 'Dish sent back', '#fff3d6', 10); break;
           case 'clean': { const t = T(e.table); burst(t.x, t.y, 10, ['#fffaf0', '#f2c46b'], { kind: 'spark', max: 70, g: 0 }); if (!demo) Sfx.clean(); break; }
           case 'reputation': if (e.delta < 0 && !demo) restart(els.rep, 'hurt'); else if (e.delta > 0 && !demo) restart(els.rep, 'heal'); break;
           case 'streak': if (!demo) { callout(e.text); Sfx.streak(); buzz(12); } break;
-          case 'streakLost': if (!demo) float(s.waiter.x, s.waiter.y - 50, 'Streak lost', '#ffb4a3', 11); break;
+          case 'streakLost': if (!demo) float(s.waiter.x, s.waiter.y - 50, 'Streak lost', '#ffc7b5', 11); break;
           case 'multUp': if (!demo) restart(els.streak, 'pop'); break;
           case 'unlock': if (!demo) { banner(e.title, e.sub, 'tech'); Sfx.unlock(); buzz([10, 30, 10]); } break;
           case 'event': if (!demo) { banner(e.title, e.sub, 'event'); Sfx.event(); flags[e.kind] = true; } break;
@@ -388,13 +389,13 @@
       const s = game.state;
       const c = ctx;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      c.fillStyle = '#1b2c24'; c.fillRect(0, 0, cssW, cssH);
+      c.fillStyle = '#26102f'; c.fillRect(0, 0, cssW, cssH);
       if (ox > 4) { // quiet striped wallpaper either side on wide screens
         c.fillStyle = 'rgba(246,236,217,.035)';
         for (let x = ox - 14; x > -14; x -= 28) c.fillRect(x, 0, 12, cssH);
         for (let x = ox + LW * k + 2; x < cssW; x += 28) c.fillRect(x, 0, 12, cssH);
       }
-      if (oy > 4) { c.fillStyle = '#24392f'; c.fillRect(ox, 0, LW * k, oy + 1); decorTop(c); }
+      if (oy > 4) { c.fillStyle = '#32173f'; c.fillRect(ox, 0, LW * k, oy + 1); decorTop(c); }
       c.save();
       c.translate(ox, oy); c.scale(k, k);
       c.beginPath(); c.rect(0, 0, LW, LH); c.clip();

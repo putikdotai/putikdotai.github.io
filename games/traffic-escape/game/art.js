@@ -23,7 +23,7 @@
 
   /* ---------- palettes ---------- */
   const THEMES = {
-    downtown:    { ground: '#3e4656', walk: '#a4adbc', curb: '#d5dae3', road: '#3a3f4a', line: '#eef1f6', edge: '#eef1f6', block: ['#8d9bb5', '#b3a3c7', '#c7a88d', '#8fb0ad', '#a5afc2', '#cdb088', '#7f8fb0'], roof: '#c3cad7', accent: '#38f2b0' },
+    downtown:    { ground: '#3e4656', walk: '#a4adbc', curb: '#d5dae3', road: '#3a3f4a', line: '#eef1f6', edge: '#eef1f6', block: ['#8d9bb5', '#b3a3c7', '#c7a88d', '#8fb0ad', '#a5afc2', '#cdb088', '#7f8fb0'], roof: '#c3cad7', accent: '#22c46c' },
     residential: { ground: '#78b765', walk: '#e2dccd', curb: '#f2efe6', road: '#474c57', line: '#f4f4ee', edge: '#f4f4ee', block: ['#e9a07a', '#e7c77d', '#b9d18c', '#f0ece2', '#c98c6d'], roof: '#b05b45', accent: '#ffc93c' },
     highway:     { ground: '#a9b77d', walk: '#8b9267', curb: '#c9ccb8', road: '#3d424c', line: '#f2f2ea', edge: '#ffd34d', block: ['#7c8a5a', '#93a06a'], roof: '#6b7550', accent: '#ffd34d' },
     airport:     { ground: '#b9c0ca', walk: '#d7dce3', curb: '#eef1f5', road: '#3f4551', line: '#ffffff', edge: '#ffd34d', block: ['#dfe5ee', '#c9d2df', '#aeb9c9'], roof: '#eef2f7', accent: '#3db8ff' }
@@ -34,10 +34,10 @@
 
   /* ---------- the player's cars (cosmetic) ---------- */
   const CARS = [
-    { id: 'compact',   name: 'City Compact',     body: '#2fe0a0', trim: '#0d3b2d', len: 54, w: 30, glass: 'pano', unlock: 'Ready from day one' },
+    { id: 'compact',   name: 'City Compact',     body: '#21aa58', trim: '#0d3d22', len: 54, w: 30, glass: 'pano', unlock: 'Ready from day one' },
     { id: 'taxi',      name: 'Classic Taxi',     body: '#ffc93c', trim: '#2b2205', len: 56, w: 30, glass: 'std', sign: 'TAXI', checker: true, unlock: 'Complete 5 rides in one run' },
     { id: 'executive', name: 'Executive Sedan',  body: '#1f2b47', trim: '#c9d3e6', len: 60, w: 30, glass: 'long', chrome: true, unlock: 'Earn $1,000 in total fares' },
-    { id: 'electric',  name: 'Electric City Car', body: '#eef3f6', trim: '#38f2b0', len: 50, w: 29, glass: 'pano', stripe: '#38f2b0', unlock: '3 perfect rides in one run' },
+    { id: 'electric',  name: 'Electric City Car', body: '#eef3f6', trim: '#22c46c', len: 50, w: 29, glass: 'pano', stripe: '#22c46c', unlock: '3 perfect rides in one run' },
     { id: 'suv',       name: 'Premium SUV',      body: '#2f5d50', trim: '#cfd8d3', len: 60, w: 33, glass: 'std', rails: true, unlock: 'An airport ride without a scratch' },
     { id: 'retro',     name: 'Retro Sports Car', body: '#e8453c', trim: '#fff4e8', len: 58, w: 30, glass: 'short', stripe: '#fff4e8', unlock: 'Score 25,000 in one run' },
     { id: 'golden',    name: 'Golden Taxi',      body: '#f4c542', trim: '#7a5a07', len: 56, w: 30, glass: 'std', sign: 'GOLD', gold: true, unlock: 'Complete 15 rides in one run' }
@@ -219,7 +219,7 @@
   const POWER = {
     turbo:  { col: '#ff6b5b', label: 'Turbo' },
     time:   { col: '#3db8ff', label: '+6 s' },
-    repair: { col: '#38f2b0', label: 'Repair' },
+    repair: { col: '#22c46c', label: 'Repair' },
     magnet: { col: '#a98bff', label: 'Magnet' },
     shield: { col: '#8fd3ff', label: 'Shield' },
     clear:  { col: '#ffc93c', label: 'Clear road' }
@@ -275,7 +275,7 @@
           for (let y = iy + 2; y < iy + ih - 10; y += 12) for (let x = ix + 2; x < ix + iw - 12; x += 14) { c.beginPath(); c.moveTo(x + 6, y); c.lineTo(x + 6, y + 10); c.stroke(); }
         } else if (p.style === 1 && iw > 30) {     // rooftop garden
           c.fillStyle = night ? '#18301f' : '#7fbf6a'; rr(c, ix + 2, iy + 2, iw - 4, Math.min(ih - 4, 46), 4); c.fill();
-          for (let k = 0; k < 3; k++) { c.fillStyle = night ? '#1f4031' : '#3f8f4c'; c.beginPath(); c.arc(ix + 10 + k * (iw - 20) / 2, iy + 14 + (k % 2) * 14, 6, 0, 7); c.fill(); }
+          for (let k = 0; k < 3; k++) { c.fillStyle = night ? '#17402a' : '#3f8f4c'; c.beginPath(); c.arc(ix + 10 + k * (iw - 20) / 2, iy + 14 + (k % 2) * 14, 6, 0, 7); c.fill(); }
           c.fillStyle = night ? '#2a3144' : '#e6e9ef'; c.fillRect(ix + 4, iy + ih - 14, 12, 9);
         } else if (p.style === 2 && iw > 40) {     // helipad
           c.strokeStyle = night ? '#ffd98a' : '#fff'; c.lineWidth = 2;
@@ -327,7 +327,7 @@
           const cx = (p.xs ? p.xs[i] : w / 2), cy = (p.ys ? p.ys[i] : h / 2), r = p.r * (p.rs ? p.rs[i] : 1);
           c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.arc(cx + 3, cy + 4, r, 0, 7); c.fill();
           c.fillStyle = night ? '#173226' : p.col; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
-          c.fillStyle = night ? '#1f4031' : shade(p.col, 0.18); c.beginPath(); c.arc(cx - r * 0.25, cy - r * 0.25, r * 0.6, 0, 7); c.fill();
+          c.fillStyle = night ? '#17402a' : shade(p.col, 0.18); c.beginPath(); c.arc(cx - r * 0.25, cy - r * 0.25, r * 0.6, 0, 7); c.fill();
         }
         break;
       }
@@ -336,7 +336,7 @@
         c.strokeStyle = night ? '#2a3144' : '#e9e2cf'; c.lineWidth = 3; c.beginPath(); c.moveTo(4, h * 0.3); c.quadraticCurveTo(w / 2, h * 0.7, w - 4, h * 0.45); c.stroke();
         for (const [x, y, r] of p.trees) {
           c.fillStyle = 'rgba(0,0,0,0.2)'; c.beginPath(); c.arc(x + 2, y + 3, r, 0, 7); c.fill();
-          c.fillStyle = night ? '#1f4031' : '#3f9a4a'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+          c.fillStyle = night ? '#17402a' : '#3f9a4a'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
         }
         if (p.pond) { c.fillStyle = night ? '#1b2c4a' : '#69b7e6'; c.beginPath(); c.ellipse(w * 0.55, h * 0.62, w * 0.18, h * 0.1, 0, 0, 7); c.fill(); }
         break;
@@ -418,15 +418,15 @@
   // Destination landmark: a building with a big sign and a glowing pin
   const LANDMARK_COL = { cafe: '#e9785c', office: '#5c7bd6', airport: '#3db8ff', hotel: '#a98bff', park: '#3fae5a', station: '#ef8f3a', home: '#e9a07a', museum: '#d6b25c', market: '#e0574f', shop: '#ef6fa0' };
   function landmark(c, p, night, t) {
-    const w = p.w, h = p.h, col = LANDMARK_COL[p.dest] || '#38f2b0';
+    const w = p.w, h = p.h, col = LANDMARK_COL[p.dest] || '#22c46c';
     c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(8, 10, w - 10, h - 10);
     c.fillStyle = night ? shade(col, -0.55) : col; rr(c, 3, 3, w - 10, h - 10, 8); c.fill();
     c.fillStyle = night ? shade(col, -0.35) : shade(col, 0.3); rr(c, 9, 9, w - 22, h - 22, 5); c.fill();
     // glowing pin
     const bob = Math.sin(t / 240) * 3;
     const px = w / 2 - 2, py = h / 2 + bob;
-    c.fillStyle = 'rgba(56,242,176,0.28)'; c.beginPath(); c.arc(px, py + 4, 22 + Math.sin(t / 200) * 3, 0, 7); c.fill();
-    c.fillStyle = '#38f2b0';
+    c.fillStyle = 'rgba(34,196,108,0.28)'; c.beginPath(); c.arc(px, py + 4, 22 + Math.sin(t / 200) * 3, 0, 7); c.fill();
+    c.fillStyle = '#22c46c';
     c.beginPath(); c.arc(px, py - 4, 10, Math.PI, 0); c.quadraticCurveTo(px + 10, py + 4, px, py + 14); c.quadraticCurveTo(px - 10, py + 4, px - 10, py - 4); c.fill();
     c.fillStyle = '#0b1a14'; c.beginPath(); c.arc(px, py - 4, 4, 0, 7); c.fill();
   }

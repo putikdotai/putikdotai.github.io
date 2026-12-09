@@ -16,6 +16,7 @@
       "tagline": "Make every tap count.",
       "description": "Collect payments, dodge fraud and build combos in Classic, a seven-city World Tour, a Daily Challenge and six Boss Battles.",
       "category": "Arcade / Reflex",
+      "family": "qlub",
       "playtime": "30–70 seconds",
       "playtimeISO": "PT1M",
       "cover": "/games/payment-rush/cover.webp",
@@ -26,8 +27,8 @@
         "description": "A free payments arcade game: tap payments, dodge fraud, route around failing gateways. Classic, World Tour, Daily Challenge and Boss Battles."
       },
       "theme": {
-        "background": "#090c15",
-        "accent": "#38f2b0"
+        "background": "#0c0816",
+        "accent": "#b07cff"
       },
       "entry": {
         "type": "script",
@@ -109,6 +110,7 @@
       "tagline": "Beat the rush.",
       "description": "Dispatch cars across a busy miniature city. Match drivers to passengers, chain rides into combos and survive rush hour in 60 seconds.",
       "category": "Strategy / Arcade",
+      "family": "snapp",
       "playtime": "60 seconds",
       "playtimeISO": "PT60S",
       "cover": "/games/ride-rush/cover.webp",
@@ -185,6 +187,7 @@
       "tagline": "Big deals. Bigger chaos.",
       "description": "Sort packages into the right lanes on the biggest shopping night of the year. Reject the damaged ones, catch duplicates and keep the warehouse from overflowing.",
       "category": "Arcade / Sorting",
+      "family": "lazada",
       "playtime": "60 seconds",
       "playtimeISO": "PT60S",
       "cover": "/games/mega-sale-madness/cover.webp",
@@ -195,8 +198,8 @@
         "description": "Drag packages into the right lanes, reject the duplicates and survive the mega sale in this free browser game on putik.ai."
       },
       "theme": {
-        "background": "#150a21",
-        "accent": "#ff8a3d"
+        "background": "#070924",
+        "accent": "#f8455f"
       },
       "entry": {
         "type": "script",
@@ -261,6 +264,7 @@
       "tagline": "Beat the traffic. Beat the clock.",
       "description": "Pick up passengers, dodge traffic and keep your five-star streak alive. An endless ride-hailing arcade game: how many rides can you complete?",
       "category": "Arcade / Driving",
+      "family": "snapp",
       "playtime": "Endless",
       "playtimeISO": "PT2M",
       "cover": "/games/traffic-escape/cover.webp",
@@ -272,7 +276,7 @@
       },
       "theme": {
         "background": "#0b1018",
-        "accent": "#38f2b0"
+        "accent": "#22c46c"
       },
       "entry": {
         "type": "script",
@@ -337,6 +341,7 @@
       "tagline": "Happy diners. Bigger tips. Total chaos.",
       "description": "Take orders, serve food, collect tips and survive the dinner rush. An endless restaurant arcade game: how long can you keep your diners happy?",
       "category": "Arcade / Time management",
+      "family": "qlub",
       "playtime": "Endless",
       "playtimeISO": "PT3M",
       "cover": "/games/waiter-rush/cover.webp",
@@ -347,7 +352,7 @@
         "description": "Take orders, serve the right dishes and collect tips before your diners lose patience in Waiter Rush, a free endless restaurant game on putik.ai."
       },
       "theme": {
-        "background": "#1b2c24",
+        "background": "#26102f",
         "accent": "#f2c46b"
       },
       "entry": {
@@ -413,6 +418,7 @@
       "tagline": "One world. A thousand ways to pay.",
       "description": "A fast trivia adventure about how the world pays. Beat the clock, travel from Pix in Brazil to PayNow in Singapore and collect passport stamps.",
       "category": "Trivia / Quiz",
+      "family": "qlub",
       "playtime": "2–3 minutes",
       "playtimeISO": "PT3M",
       "cover": "/games/payment-passport/cover.webp",
@@ -423,7 +429,7 @@
         "description": "A free, fast-paced trivia game about how the world pays. Answer against the clock, earn passport stamps and test your payments knowledge."
       },
       "theme": {
-        "background": "#0f3a2e",
+        "background": "#1c1534",
         "accent": "#dcc287"
       },
       "entry": {

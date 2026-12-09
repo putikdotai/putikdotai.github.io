@@ -94,9 +94,9 @@
             <g class="ms-l-lanes">${ART.lanesMarkup(uid)}</g>
             <g class="ms-l-pkgs"></g>
             <g class="ms-l-links"></g>
-            <g class="ms-l-hint" opacity="0"><line class="ms-hint-line" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity="0.6"/><g class="ms-hint-hand"><circle r="11" fill="#fff" opacity="0.3"/><path d="M-1 -6C-1 -8 2 -8 2 -6V1L5 0.5C7 0.2 8 1.5 7.5 3.5L6 9H-2L-5 3C-6 1 -4 0 -3 1.5L-1 3.5Z" fill="#fff" stroke="#1c0f2b" stroke-width="1.2" stroke-linejoin="round"/></g></g>
+            <g class="ms-l-hint" opacity="0"><line class="ms-hint-line" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity="0.6"/><g class="ms-hint-hand"><circle r="11" fill="#fff" opacity="0.3"/><path d="M-1 -6C-1 -8 2 -8 2 -6V1L5 0.5C7 0.2 8 1.5 7.5 3.5L6 9H-2L-5 3C-6 1 -4 0 -3 1.5L-1 3.5Z" fill="#fff" stroke="#0c0e2f" stroke-width="1.2" stroke-linejoin="round"/></g></g>
             <g class="ms-l-wrench" visibility="hidden"><g transform="translate(${T.motor.x} ${T.motor.y})"><g class="ms-reboot"><circle r="25" fill="${COL.red}" stroke="#fff" stroke-width="3"/><g transform="scale(1.6)">${ICONS.wrench}</g></g>
-              <text y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" stroke="#150a21" stroke-width="3" paint-order="stroke">TAP TO FIX</text></g></g>
+              <text y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" stroke="#070924" stroke-width="3" paint-order="stroke">TAP TO FIX</text></g></g>
             <g class="ms-l-fly"></g>
             <g class="ms-l-fx"></g>
             <rect class="ms-vignette" width="400" height="600" fill="url(#${uid}-vig)" pointer-events="none"/>
@@ -400,7 +400,7 @@
         const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 62;
         h += `<path class="ms-dup-link" d="M${f1(a.x)} ${f1(a.y - 26)}Q${f1(mx)} ${f1(my)} ${f1(b.x)} ${f1(b.y - 26)}" stroke="${c}"/>` +
           `<circle cx="${f1(a.x)}" cy="${f1(a.y - 26)}" r="2.6" fill="${c}"/><circle cx="${f1(b.x)}" cy="${f1(b.y - 26)}" r="2.6" fill="${c}"/>` +
-          `<g transform="translate(${f1(mx)} ${f1((a.y + b.y) / 2 - 46)})"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="${c}"/><text text-anchor="middle" y="3.4" font-size="8.6" font-weight="900" fill="#1c0f2b">SAME ID</text></g>`;
+          `<g transform="translate(${f1(mx)} ${f1((a.y + b.y) / 2 - 46)})"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="${c}"/><text text-anchor="middle" y="3.4" font-size="8.6" font-weight="900" fill="#0c0e2f">SAME ID</text></g>`;
         key += g + ':' + f1(a.x) + ',' + f1(b.x) + ';';
       }
       V.linked = linked;
@@ -796,25 +796,29 @@
       const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
       const x = c.getContext('2d');
       const D = 'Sora, system-ui, sans-serif', F = 'Inter, system-ui, sans-serif';
-      const g = x.createLinearGradient(0, 0, 0, 630); g.addColorStop(0, '#22123a'); g.addColorStop(1, '#120820');
+      const g = x.createLinearGradient(0, 0, 0, 630); g.addColorStop(0, '#0d103f'); g.addColorStop(1, '#050723');
       x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
-      const glow = x.createRadialGradient(300, 0, 20, 300, 0, 700); glow.addColorStop(0, 'rgba(255,138,61,0.32)'); glow.addColorStop(1, 'rgba(255,138,61,0)');
+      const glow = x.createRadialGradient(300, 0, 20, 300, 0, 700); glow.addColorStop(0, 'rgba(248,69,95,0.30)'); glow.addColorStop(1, 'rgba(248,69,95,0)');
       x.fillStyle = glow; x.fillRect(0, 0, 1200, 630);
       // bunting
       const bc = [COL.orange, COL.purple, COL.mint, COL.gold];
       for (let i = 0; i < 30; i++) { const bx = 10 + i * 40, by = 14 + Math.sin(i / 29 * Math.PI) * 16; x.fillStyle = bc[i % 4]; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + 22, by); x.lineTo(bx + 11, by + 24); x.closePath(); x.fill(); }
       x.textBaseline = 'alphabetic';
-      x.font = `800 48px ${D}`; x.fillStyle = '#f6f0ff'; x.fillText('MEGA SALE', 70, 128);
-      x.fillStyle = COL.orange; x.fillText('MADNESS', 70, 182);
-      x.font = `600 28px ${F}`; x.fillStyle = '#b4a6d6'; x.fillText(`I shipped ${R.shipped} orders and scored`, 70, 262);
+      x.font = `800 48px ${D}`; x.fillStyle = '#ffffff'; x.fillText('MEGA SALE', 70, 128);
+      { // MADNESS in the Lazada campaign gradient, as on the welcome screen
+        const w = x.measureText('MADNESS').width, mg = x.createLinearGradient(70, 0, 70 + w, 0);
+        mg.addColorStop(0, '#fe8d02'); mg.addColorStop(0.55, '#f8455f'); mg.addColorStop(1, '#ff00fc');
+        x.fillStyle = mg; x.fillText('MADNESS', 70, 182);
+      }
+      x.font = `600 28px ${F}`; x.fillStyle = '#b9bde8'; x.fillText(`I shipped ${R.shipped} orders and scored`, 70, 262);
       x.font = `800 128px ${D}`; x.fillStyle = COL.gold; x.shadowColor = 'rgba(255,200,61,0.45)'; x.shadowBlur = 36;
       x.fillText(fmt(R.score), 62, 392); x.shadowBlur = 0;
       x.font = `800 32px ${D}`;
       const rw = x.measureText(R.rank).width + 56;
-      x.fillStyle = '#2b1d55'; x.strokeStyle = '#c9b6ff'; x.lineWidth = 2.5;
+      x.fillStyle = '#161b5c'; x.strokeStyle = '#ffc3e3'; x.lineWidth = 2.5;
       x.beginPath(); x.roundRect(70, 430, rw, 62, 31); x.fill(); x.stroke();
-      x.fillStyle = '#c9b6ff'; x.fillText(R.rank, 98, 472);
-      x.font = `600 24px ${F}`; x.fillStyle = '#b4a6d6';
+      x.fillStyle = '#ffc3e3'; x.fillText(R.rank, 98, 472);
+      x.font = `600 24px ${F}`; x.fillStyle = '#b9bde8';
       x.fillText(`${Math.round(R.accuracy * 100)}% accuracy  ·  best combo ${R.maxCombo}  ·  ${R.express} express`, 70, 560);
       // a stack of boxes
       const box = (bx, by, w, h, tape) => {
@@ -824,7 +828,7 @@
       };
       box(850, 360, 150, 120, '#f3dcae'); box(1010, 380, 120, 100, COL.gold); box(900, 250, 130, 110, '#f3dcae'); box(940, 150, 100, 96, COL.gold);
       [[925, 300, COL.orange], [1070, 420, COL.purple], [990, 188, COL.mint]].forEach(([cx, cy, col]) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, 20, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 4; x.stroke(); });
-      x.font = `700 28px ${D}`; x.fillStyle = '#f6f0ff'; x.textAlign = 'right'; x.fillText('Play at putik.ai', 1130, 560);
+      x.font = `700 28px ${D}`; x.fillStyle = '#ffffff'; x.textAlign = 'right'; x.fillText('Play at putik.ai', 1130, 560);
       return c.toDataURL('image/png');
     }
     async function openCard() {
