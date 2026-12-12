@@ -782,7 +782,19 @@
         const ok = document.execCommand('copy'); ta.remove(); return ok;
       } catch (e) { return false; }
     }
-    async function share() {
+    // On putik.ai the site's share sheet makes an Instagram Story image from this result;
+    // elsewhere (or if the sheet can't load) the text share below is used.
+    function shareSheet(detail) {
+      if (!rootEl.hasAttribute('data-share-sheet')) return false;
+      try { rootEl.dispatchEvent(new CustomEvent('putik:share', { bubbles: true, composed: true, detail: Object.assign({ fallback: textShare }, detail) })); return true; }
+      catch (e) { return false; }
+    }
+    function share() {
+      const R = result;
+      if (!R) return;
+      if (!shareSheet({ game: 'mega-sale-madness', results: R, extras: { best: Math.max(R.prevBest || 0, R.score), isBest: !!(R.isBest && R.plays > 0) } })) textShare();
+    }
+    async function textShare() {
       if (!result) return;
       const text = shareText(result);
       if (navigator.share) {

@@ -894,7 +894,19 @@
       later(resize, 30);
     }
     function status(t) { const el = els.over.querySelector('.te-status'); if (el) el.textContent = t; }
-    async function share() {
+    // On putik.ai the site's share sheet makes an Instagram Story image from this result;
+    // elsewhere (or if the sheet can't load) the text share below is used.
+    function shareSheet(detail) {
+      if (!rootEl.hasAttribute('data-share-sheet')) return false;
+      try { rootEl.dispatchEvent(new CustomEvent('putik:share', { bubbles: true, composed: true, detail: Object.assign({ fallback: textShare }, detail) })); return true; }
+      catch (e) { return false; }
+    }
+    function share() {
+      const R = result;
+      if (!R) return;
+      if (!shareSheet({ game: 'traffic-escape', results: R, extras: { best: Math.max(R.prevBest || 0, R.score), isBest: !!(R.isBest && store.plays > 1) } })) textShare();
+    }
+    async function textShare() {
       const R = result;
       const text = `I completed ${R.rides} ${R.rides === 1 ? 'ride' : 'rides'}, earned ${money(R.fare)} and became a ${R.rank} in Traffic Escape. Think you can beat me? Play at putik.ai.`;
       if (navigator.share) { try { await navigator.share({ title: 'Traffic Escape', text }); status('Shared. Good luck to them.'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }

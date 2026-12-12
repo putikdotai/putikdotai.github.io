@@ -865,6 +865,21 @@
     if (o.mode === 'expert') return `Payment Expert: ${o.correct}/10 on acquiring, tokens, 3-D Secure and settlement, ${fmt(o.score)} points.` + tail;
     return `Quick Checkout: ${o.correct} correct in 60 seconds, ${fmt(o.score)} points.` + tail;
   }
+  // On putik.ai the site's share sheet makes an Instagram Story image; elsewhere the text panel below is used.
+  function shareSheet(kind) {
+    if (!HOST || !HOST.hasAttribute('data-share-sheet')) return false;
+    const pass = PP.passport(COV), o = S.out, fx = S.fx || {};
+    const base = { title: pass.title, mastered: pass.mastered, stamps: pass.stamps };
+    let detail;
+    if (kind === 'passport' || !o) detail = { game: 'payment-passport', results: {}, extras: Object.assign(base, { passport: true, points: pass.points, visited: pass.visited }) };
+    else {
+      const c = o.mode === 'tour' ? PP.countryByCode(o.country) : null;
+      const modeName = c ? c.name + (o.stamp ? ' · ' + cap(o.stamp) + ' stamp' : '') : (PP.MODES[o.mode] || {}).name || 'Quick Checkout';
+      detail = { game: 'payment-passport', results: o, extras: Object.assign(base, { title: roundTitle(o.accuracy), modeName, best: Math.max(fx.prevBest || 0, o.score), isBest: !!fx.newBest }) };
+    }
+    detail.fallback = () => openShare(kind);
+    try { HOST.dispatchEvent(new root.CustomEvent('putik:share', { bubbles: true, composed: true, detail })); return true; } catch (e) { return false; }
+  }
   function openShare(kind) {
     const text = shareText(kind);
     const pass = PP.passport(COV);
@@ -951,7 +966,7 @@
         overlay(`<div class="paper modal" role="dialog" aria-modal="true" aria-labelledby="pp-qt"><h2 id="pp-qt">Leave this challenge?</h2><p>Your answers in this round won’t count. Stamps you’ve already earned are safe.</p><div class="actions"><button class="btn btn-gold" data-action="close">Keep playing</button><button class="btn btn-ghost" style="color:var(--ink)" data-action="quit">Leave</button></div></div>`);
         break;
       case 'close': closeOverlay(); break;
-      case 'share': openShare(t.dataset.kind); break;
+      case 'share': if (!shareSheet(t.dataset.kind)) openShare(t.dataset.kind); break;
       case 'native-share': root.navigator.share({ title: 'Payment Passport', text: S.shareTextNow }).catch(() => {}); break;
       case 'copy-share': copy(S.shareTextNow, (ok) => { const el = OV.querySelector('#pp-copied'); if (el) el.textContent = ok ? 'Copied.' : 'Select the text below to copy it.'; t.innerHTML = ok ? I.check + 'Copied' : I.copy + 'Copy text'; }); break;
       case 'showall': S.showAll = !S.showAll; render(); break;

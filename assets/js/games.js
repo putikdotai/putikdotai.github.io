@@ -7,7 +7,9 @@
                        site styles and game styles never touch each other.
         type "iframe": embed a self-contained game page (any size, any technology).
    4. Page-level "Share game".
-   5. Global leaderboard (assets/js/leaderboard.js), on pages built with one. */
+   5. Global leaderboard (assets/js/leaderboard.js), on pages built with one.
+   6. "Share your result" sheet with an Instagram Story image (assets/js/share/), and
+      privacy-safe share and referral counts (daily totals at api.putik.ai, nothing per visitor). */
 (function () {
   "use strict";
 
@@ -111,6 +113,8 @@
     if (document.querySelector("[data-leaderboard]")) container.setAttribute("data-global-leaderboard", "");
     // Tells a game where "All games" on its results screen should lead.
     container.setAttribute("data-games-url", "/games/");
+    // Tells a game that its Share button can open the site's share sheet (a 'putik:share' event).
+    container.setAttribute("data-share-sheet", "");
 
     Promise.all((entry.styles || []).map(function (href) { return loadStyle(href, entry.isolate === "shadow" ? root : document.head); }))
       .then(function () { return (entry.scripts || []).reduce(function (p, src) { return p.then(function () { return loadScript(src); }); }, Promise.resolve()); })
@@ -165,6 +169,55 @@
       if (window.PutikLeaderboard) window.PutikLeaderboard.run(e.detail); else queued.push(e.detail);
     });
     loadScript("/assets/js/leaderboard.js").catch(function () { leaderboard.hidden = true; });
+  }
+
+  /* 6. Result sharing and share counts ----------------------------------------
+     Games send 'putik:share' (detail: game, results, extras) from their Share button; the sheet
+     and the Story renderer load on first use. Counts are fire-and-forget daily totals per event,
+     game and channel: no player id, cookie or image is sent. */
+  var EVENTS_API = "https://api.putik.ai/v1/events";
+  var counting = location.hostname === "putik.ai" || location.hostname === "www.putik.ai";
+  window.PutikTrack = function (event, game, channel) {
+    if (!counting || !event || !game) return;
+    try {
+      fetch(EVENTS_API, { method: "POST", mode: "cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ event: event, game: game, channel: channel || "none" }) }).catch(function () {});
+    } catch (e) { /* counting is optional */ }
+  };
+  var sheetReady = null;
+  document.addEventListener("putik:share", function (e) {
+    var d = e.detail || {};
+    if (!sheetReady) sheetReady = loadScript("/assets/js/share/story.js").then(function () { return loadScript("/assets/js/share/share.js"); });
+    sheetReady.then(function () { window.PutikShare.open(d); }, function () {
+      sheetReady = null;
+      if (typeof d.fallback === "function") d.fallback(); // the game's own text share
+    });
+  });
+
+  // A visit from a shared link (utm_campaign=game_share) is remembered for this tab only, so the
+  // visitor's first game start and finish can be counted. The tracking tags are then removed from
+  // the address bar, so a bookmark or a re-share starts clean.
+  var stage0 = document.querySelector("[data-game-mount]");
+  var slug = stage0 && (location.pathname.match(/^\/games\/([a-z0-9-]+)\/?$/) || [])[1];
+  if (slug) {
+    var q = new URLSearchParams(location.search), REF = "putik.ref." + slug, ref = null;
+    try { ref = JSON.parse(sessionStorage.getItem(REF)); } catch (e) { ref = null; }
+    if (q.get("utm_campaign") === "game_share") {
+      var src = q.get("utm_source") || "other";
+      var channel = /^(instagram|whatsapp|linkedin|copy_link|native_share)$/.test(src) ? src : "other";
+      if (!ref) { ref = { channel: channel, started: false, ended: false }; window.PutikTrack("referral_visit", slug, channel); }
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { q.delete(k); });
+      try { history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) { /* keep the address */ }
+    }
+    var saveRef = function () { try { sessionStorage.setItem(REF, JSON.stringify(ref)); } catch (e) { /* private mode */ } };
+    if (ref) {
+      saveRef();
+      document.addEventListener("putik:run", function (e) {
+        var phase = e.detail && e.detail.phase;
+        if (phase === "start" && !ref.started) { ref.started = true; saveRef(); window.PutikTrack("referral_start", slug, ref.channel); }
+        if (phase === "end" && !ref.ended) { ref.ended = true; saveRef(); window.PutikTrack("referral_end", slug, ref.channel); }
+      });
+    }
   }
 
   /* 4. Share game -------------------------------------------------------------- */

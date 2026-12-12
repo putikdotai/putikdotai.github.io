@@ -1234,7 +1234,25 @@
         const ok = document.execCommand('copy'); ta.remove(); return ok;
       } catch (e) { return false; }
     }
-    async function share() {
+    // On putik.ai the site's share sheet makes an Instagram Story image from this result;
+    // elsewhere (or if the sheet can't load) the text share below is used.
+    function shareSheet(detail) {
+      if (!rootEl.hasAttribute('data-share-sheet')) return false;
+      try { rootEl.dispatchEvent(new CustomEvent('putik:share', { bubbles: true, composed: true, detail: Object.assign({ fallback: textShare }, detail) })); return true; }
+      catch (e) { return false; }
+    }
+    function share() {
+      const R = result;
+      if (!R) return;
+      const m = R.mode, rec = R.rec || {};
+      const extras = !m || m === 'classic'
+        ? { best: Math.max(R.prevBest || 0, R.gmv), isBest: !!(R.isBest && R.plays > 0), seconds: R.seconds, modeName: m && R.id !== 'normal' ? sess.meta.name : '' }
+        : { points: true, best: rec.best, isBest: rec.best > (rec.prevBest || 0) && rec.prevBest > 0,
+            modeName: m === 'tour' ? 'World Tour · ' + sess.meta.name : m === 'boss' ? 'Boss battle · ' + sess.meta.name : 'Daily Challenge · ' + sess.date,
+            rank: m === 'tour' ? (rec.runStars || 0) + '/3 stars' : m === 'boss' ? (R.outcome === 'win' ? 'Boss defeated' : 'Rematch pending') : rec.streak > 1 ? rec.streak + '-day streak' : sess.meta.name };
+      if (!shareSheet({ game: 'payment-rush', results: R, extras })) textShare();
+    }
+    async function textShare() {
       const text = shareText(result);
       if (navigator.share) {
         try { await navigator.share({ title: 'Payment Rush', text }); status('Shared. Good luck to them.'); return; }

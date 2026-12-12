@@ -656,7 +656,19 @@
       later(resize, 30);
     }
     function status(t) { const el = els.over.querySelector('.wr-status'); if (el) el.textContent = t; }
-    async function share() {
+    // On putik.ai the site's share sheet makes an Instagram Story image from this result;
+    // elsewhere (or if the sheet can't load) the text share below is used.
+    function shareSheet(detail) {
+      if (!rootEl.hasAttribute('data-share-sheet')) return false;
+      try { rootEl.dispatchEvent(new CustomEvent('putik:share', { bubbles: true, composed: true, detail: Object.assign({ fallback: textShare }, detail) })); return true; }
+      catch (e) { return false; }
+    }
+    function share() {
+      const R = result;
+      if (!R) return;
+      if (!shareSheet({ game: 'waiter-rush', results: R, extras: { best: Math.max(R.prevBest || 0, R.score), isBest: !!(R.isBest && store.plays > 1) } })) textShare();
+    }
+    async function textShare() {
       const R = result;
       const m = Math.floor(R.seconds / 60);
       const dur = R.seconds < 60 ? `${R.seconds} seconds` : `${m} ${m === 1 ? 'minute' : 'minutes'}`;
