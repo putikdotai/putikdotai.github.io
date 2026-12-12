@@ -148,6 +148,8 @@
     const uid = 'rr' + (++uidN) + Math.floor(Math.random() * 1e4);
     rootEl.classList.add('rr-root');
     rootEl.innerHTML = TEMPLATE(uid);
+    // On putik.ai the results screen's house button goes back to the Games page (the page sets this attribute).
+    const GAMES_URL = rootEl.getAttribute('data-games-url') || '';
     // Tells the page a run started or ended (putik.ai turns this into a leaderboard entry). Harmless when nothing listens.
     const emitRun = detail => { try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ } };
     const $ = s => rootEl.querySelector(s);
@@ -760,7 +762,7 @@
             <button type="button" class="rr-btn rr-btn-primary" data-act="again">Play again</button>
             <div class="rr-actions-row">
               <button type="button" class="rr-btn" data-act="share">${ICON.share}Share</button>
-              <button type="button" class="rr-btn" data-act="quit">${ICON.menu}Menu</button>
+              ${GAMES_URL ? `<button type="button" class="rr-btn" data-act="games">${ICON.menu}All games</button>` : `<button type="button" class="rr-btn" data-act="quit">${ICON.menu}Menu</button>`}
             </div>
             <p class="rr-status" aria-live="polite"></p>
           </div>
@@ -841,6 +843,7 @@
       if (act === 'play' || act === 'again' || act === 'restart') startRound();
       else if (act === 'pause') setPaused(!paused);
       else if (act === 'resume') setPaused(false);
+      else if (act === 'games') location.href = GAMES_URL;
       else if (act === 'quit') quit();
       else if (act === 'sound') toggleSound();
       else if (act === 'expand') toggleExpand();

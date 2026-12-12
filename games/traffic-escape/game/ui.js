@@ -165,6 +165,8 @@
   function mount(rootEl) {
     rootEl.classList.add('te-root');
     rootEl.innerHTML = TEMPLATE();
+    // On putik.ai the results screen's house button goes back to the Games page (the page sets this attribute).
+    const GAMES_URL = rootEl.getAttribute('data-games-url') || '';
     // Tells the page a run started or ended (putik.ai turns this into a leaderboard entry). Harmless when nothing listens.
     const emitRun = detail => { try { rootEl.dispatchEvent(new CustomEvent('putik:run', { bubbles: true, composed: true, detail })); } catch (e) { /* old browsers */ } };
     const $ = q => rootEl.querySelector(q);
@@ -770,7 +772,7 @@
           <div class="te-row">
             <button type="button" class="te-btn" data-act="share">${ICON.share}Share</button>
             <button type="button" class="te-btn" data-act="garage">${ICON.garage}Garage</button>
-            <button type="button" class="te-btn" data-act="menu">${ICON.menu}Menu</button>
+            ${GAMES_URL ? `<button type="button" class="te-btn" data-act="games">${ICON.menu}All games</button>` : `<button type="button" class="te-btn" data-act="menu">${ICON.menu}Menu</button>`}
           </div>
           <p class="te-status" aria-live="polite"></p>
         </div>`;
@@ -907,6 +909,7 @@
       if (act === 'play' || act === 'again' || act === 'restart') startGame();
       else if (act === 'pause') pause(true);
       else if (act === 'resume') pause(false);
+      else if (act === 'games') location.href = GAMES_URL;
       else if (act === 'menu') toMenu();
       else if (act === 'sound') toggleSound();
       else if (act === 'expand') toggleExpand();

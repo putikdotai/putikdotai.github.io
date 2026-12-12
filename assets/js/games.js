@@ -109,6 +109,8 @@
     var container = document.createElement("div");
     // Tells a game that scores go to the site's global leaderboard (so it can hide its own local one).
     if (document.querySelector("[data-leaderboard]")) container.setAttribute("data-global-leaderboard", "");
+    // Tells a game where "All games" on its results screen should lead.
+    container.setAttribute("data-games-url", "/games/");
 
     Promise.all((entry.styles || []).map(function (href) { return loadStyle(href, entry.isolate === "shadow" ? root : document.head); }))
       .then(function () { return (entry.scripts || []).reduce(function (p, src) { return p.then(function () { return loadScript(src); }); }, Promise.resolve()); })

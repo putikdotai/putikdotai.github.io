@@ -350,6 +350,8 @@
   function mount(rootEl) {
     rootEl.classList.add('pr-root');
     rootEl.innerHTML = TEMPLATE();
+    // On putik.ai the results screen's house button goes back to the Games page (the page sets this attribute).
+    const GAMES_URL = rootEl.getAttribute('data-games-url') || '';
     const $ = s => rootEl.querySelector(s);
     const els = {
       screens: rootEl.querySelectorAll('[data-screen]'),
@@ -1106,7 +1108,7 @@
           <div class="pr-actions-row">
             <button type="button" class="pr-btn" data-act="share">${ICON.share}Share</button>
             <button type="button" class="pr-btn" data-act="card">${ICON.card}Score card</button>
-            <button type="button" class="pr-btn" data-act="quit">${ICON.menu}Menu</button>
+            ${GAMES_URL ? `<button type="button" class="pr-btn" data-act="games">${ICON.menu}All games</button>` : `<button type="button" class="pr-btn" data-act="quit">${ICON.menu}Menu</button>`}
           </div>
           <p class="pr-status" aria-live="polite"></p>
         </div>`;
@@ -1358,6 +1360,7 @@
       if (act === 'play' || act === 'again' || act === 'restart') startRound();
       else if (act === 'pause') setPaused(!paused);
       else if (act === 'resume') setPaused(false);
+      else if (act === 'games') location.href = GAMES_URL;
       else if (act === 'quit') quit();
       else if (act === 'sound') toggleSound();
       else if (act === 'expand') toggleExpand();
