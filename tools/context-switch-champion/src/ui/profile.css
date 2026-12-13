@@ -1,0 +1,32 @@
+.profile .t1{font-size:clamp(34px,5vw,48px);margin-bottom:8px}
+.lede2{max-width:70ch;margin:0 0 16px}
+.emptyp{padding:28px;display:grid;justify-items:center;text-align:center;gap:8px;color:var(--cyan)}
+.emptyp p{color:var(--ink);margin:0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.skills{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.skill{display:grid;gap:6px}
+.sk-top{display:flex;justify-content:space-between;gap:8px}
+.sk-top span{color:var(--lav);font-weight:600}
+.sk-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.sk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--cyan));border-radius:5px}
+.skill small{color:var(--muted);font-size:13px}
+.side{display:grid;gap:14px;align-content:start}
+.card{padding:16px;display:grid;gap:10px}
+.card h3,.bench h3,.hist h3{font-size:19px}
+.pbs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pbs li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.pbs b{color:var(--amber)}
+.practice{justify-content:flex-start;text-align:left}
+.bench,.hist{padding:18px;margin-bottom:14px}
+.bench-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.bench-head p{margin:4px 0 0;max-width:60ch}
+.sparks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.spark{display:grid;gap:4px;padding:12px;border-radius:14px;background:rgba(0,0,0,.2)}
+.spark small{font-size:13px;color:var(--muted)}
+.up{color:var(--mint)}.down{color:var(--amber)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.sparks{grid-template-columns:1fr}}
+@media (max-width:600px){.skills{grid-template-columns:1fr}}

@@ -1,0 +1,13 @@
+.gym-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gym{max-width:680px}
+.gstats{display:flex;gap:14px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.gstats b{color:var(--ink)}
+.gtitle{font-size:28px;margin-bottom:12px}
+.gymwin{min-height:420px}
+.note.big{padding:16px}
+.note.big p{font-size:17px}
+.gfb{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line2)}
+.gfb.ok{color:var(--mint)}.gfb.no{color:var(--amber)}
+.gfb div{color:var(--ink)}
+.gfb .row{grid-column:1/-1;justify-content:flex-start}
+@media (max-width:620px){.gym-list{grid-template-columns:1fr}}

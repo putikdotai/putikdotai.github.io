@@ -18,6 +18,19 @@
 
   /* ---------------------------------------------------------------- game results -> card fields */
   const GAMES = {
+    // Original putik.ai game (no company family): midnight glass, lavender, cyan, mint, amber.
+    'context-switch-champion': {
+      name: 'Context Switch Champion', fonts: ['700 100px Lexend', '600 100px Lexend', '500 40px Lexend', '600 40px Inter'],
+      challenge: 'Think your brain can handle it?',
+      card: (r, x) => {
+        const overload = r.mode === 'overload';
+        const lead = r.boss && r.boss.won ? 'Beat Everything Is Urgent' : x.modeName || 'Switch Rush';
+        const sub = r.recoveries >= 2 ? 'and recovered ' + r.recoveries + ' interrupted tasks' : '';
+        return { score: overload ? mmss(r.duration / 1000) : fmt(r.score), raw: overload ? Math.round(r.duration / 1000) : r.score, lead, sub, rank: r.title,
+          best: x.best > 0 ? (overload ? mmss(x.best / 1000) : fmt(x.best)) : null, overload,
+          metrics: [[r.accuracy != null ? r.accuracy + '%' : '–', 'accuracy'], [String(r.recoveries), r.recoveries === 1 ? 'task recovered' : 'tasks recovered'], [String(r.bestStreak), 'best streak']] };
+      },
+    },
     'payment-rush': {
       name: 'Payment Rush', fonts: ['800 100px Sora', '700 100px Sora', '600 40px Inter', '700 40px Inter'],
       challenge: 'Think you can beat my score?',
@@ -138,6 +151,44 @@
 
   /* ---------------------------------------------------------------- six layouts */
   const LAYOUTS = {
+    // Original game: floating glass task windows on a midnight network of connected dots
+    'context-switch-champion'(c, d, img) {
+      const bg = c.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#161b52'); bg.addColorStop(0.5, '#090c24'); bg.addColorStop(1, '#06081a');
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      const glow = (x, y, r, col) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+      glow(200, 300, 760, 'rgba(182,156,255,.30)'); glow(980, 1600, 700, 'rgba(127,220,255,.16)');
+      const rnd = seeded(23); const pts = Array.from({ length: 36 }, (_, i) => [rnd() * W, i % 2 ? rnd() * 250 : 1680 + rnd() * 240]);
+      c.lineWidth = 2;
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const dd = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if (dd < 230) { c.strokeStyle = 'rgba(182,156,255,' + (0.18 * (1 - dd / 230)) + ')'; c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke(); } }
+      pts.forEach(([x, y], i) => { c.fillStyle = i % 4 ? 'rgba(182,156,255,.5)' : 'rgba(127,220,255,.75)'; c.beginPath(); c.arc(x, y, i % 4 ? 4 : 6, 0, 7); c.fill(); });
+      // the game's cover art in a glass window
+      c.save(); c.translate(80, 280); c.rotate(-0.015);
+      c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 50; c.shadowOffsetY = 24; rr(c, 0, 0, 920, 420, 36); c.fillStyle = '#0d1236'; c.fill(); c.restore();
+      cover(c, img, 0, 0, 920, 420, 36, 0.4);
+      rr(c, 0, 0, 920, 420, 36); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke();
+      c.restore();
+      c.textAlign = 'left'; c.font = '600 34px Lexend, Inter, sans-serif'; c.fillStyle = '#7fdcff'; c.fillText(d.lead, 80, 772);
+      fit(c, 'Context Switch Champion', '700 {s}px Lexend, Inter, sans-serif', 60, 44, 920); c.fillStyle = '#eef0ff'; c.fillText('Context Switch Champion', 80, 840);
+      // glass panel: title, score, three measured numbers
+      rr(c, 70, 880, 940, 440, 40); c.fillStyle = 'rgba(255,255,255,.08)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 2; c.stroke();
+      c0 = c;
+      const rw = pill(c, 110, 920, d.rank, '#b69cff', '#0b0d24', { font: '700 30px Lexend, Inter, sans-serif' });
+      bestLine(d, 110 + rw + 18, 920, '#aab1d6', '#ffc46b', '#1a1200', '600 30px Lexend, Inter, sans-serif');
+      c.font = '500 30px Lexend, Inter, sans-serif'; c.fillStyle = '#aab1d6'; c.fillText(d.overload ? 'Lasted in AI Overload' : 'Score', 110, 1036);
+      fit(c, d.score, '700 {s}px Lexend, Inter, sans-serif', 140, 90, 560); c.fillStyle = grad(c, 110, 0, 700, 0, [['#eef0ff'], ['#b69cff']]); c.fillText(d.score, 106, 1160);
+      const tw = (860 - 40) / 3, tones = ['#6ff0c0', '#7fdcff', '#ffc46b'];
+      d.metrics.forEach((m, i) => {
+        const x = 110 + i * (tw + 20), y = 1192;
+        rr(c, x, y, tw, 106, 22); c.fillStyle = 'rgba(0,0,0,.3)'; c.fill();
+        c.fillStyle = tones[i]; fit(c, m[0], '600 {s}px Lexend, Inter, sans-serif', 50, 34, tw - 40); c.fillText(m[0], x + 24, y + 56);
+        c.fillStyle = '#aab1d6'; c.font = '500 24px Lexend, Inter, sans-serif'; c.fillText(m[1], x + 24, y + 90);
+      });
+      // a line built only from measured results, then the challenge
+      let y2 = 1394;
+      if (d.sub) { const line = 'I ' + d.sub.replace(/^and /, '') + '.'; fit(c, line, '500 {s}px Lexend, Inter, sans-serif', 36, 28, 920); c.fillStyle = '#eef0ff'; c.fillText(line, 80, y2); y2 += 58; }
+      fit(c, d.challenge, '600 {s}px Lexend, Inter, sans-serif', 44, 32, 920); c.fillStyle = '#b69cff'; c.fillText(d.challenge, 80, d.sub ? y2 : 1420);
+      dock(c, d, 'rgba(255,255,255,.1)', '#eef0ff', 'rgba(182,156,255,.7)');
+    },
     // qlub family, energetic and digital: violet night, payment-tile metrics, neon purple score
     'payment-rush'(c, d, img) {
       c.fillStyle = '#0c0816'; c.fillRect(0, 0, W, H);
@@ -355,7 +406,7 @@
   };
 
   // The card fonts, loaded once on first use (each game page only loads the weights it needs).
-  const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Sora:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@600&family=JetBrains+Mono:wght@500;700&display=swap';
+  const FONTS = 'https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@600;700;800&family=Sora:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@600&family=JetBrains+Mono:wght@500;700&display=swap';
   let sheet = null;
   function fontSheet() {
     if (!sheet) sheet = new Promise(res => {

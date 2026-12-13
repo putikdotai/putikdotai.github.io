@@ -1,0 +1,41 @@
+/* Context Switch Champion: midnight navy, electric lavender, soft cyan, mint and warm amber on
+   glass. A night game, so one palette in both viewer themes. Lexend for clear reading under pressure. */
+:root,:host{color-scheme:dark;--bg:#080b1f;--bg2:#0f1538;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);
+--ink:#eef0ff;--muted:#aab1d6;--dim:#8189b3;--lav:#b69cff;--cyan:#7fdcff;--mint:#6ff0c0;--amber:#ffc46b;--coral:#ff8d9b;--r:20px;
+--font:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+.csc{position:relative;isolation:isolate;background:radial-gradient(1200px 700px at 15% -10%,#1b1f5a 0,transparent 60%),radial-gradient(900px 600px at 110% 10%,#0f2f4a 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip;-webkit-tap-highlight-color:transparent;text-align:left}
+.csc.standalone{min-height:100vh;min-height:100dvh}
+.csc.embedded{min-height:760px;border-radius:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+a{color:var(--cyan)}
+a.btn{text-decoration:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:12px}
+.num{font-variant-numeric:tabular-nums}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.standalone .backdrop{position:fixed}
+.csc>:not(.backdrop){position:relative;z-index:1}
+.icon{flex:none;display:block}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;background:var(--glass2);border:1px solid var(--line2);transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(120deg,var(--lav),#8fb4ff);color:#0b0d24;border:0}
+.btn.ghost{background:transparent}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px}
+.screen{max-width:1180px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--muted)}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line)}
+.t1,h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--glass2);border:1px solid var(--line)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(127,220,255,.18)}}
+@keyframes float{50%{transform:translateY(-8px) rotate(var(--rot,0deg))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.csc.calm *{animation:none!important;transition:none!important}

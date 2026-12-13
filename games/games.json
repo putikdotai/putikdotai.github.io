@@ -497,6 +497,89 @@
           }
         ]
       }
+    },
+    {
+      "id": "context-switch-champion",
+      "slug": "context-switch-champion",
+      "status": "published",
+      "featured": false,
+      "published": "2026-12-13",
+      "title": "Context Switch Champion",
+      "tagline": "Too many tabs. One brain.",
+      "description": "A brain game about working in the AI era: easy tasks whose rules keep changing, interruptions that steal your place, and notifications that all claim to be urgent.",
+      "category": "Brain game / Arcade",
+      "playtime": "2 minutes",
+      "playtimeISO": "PT2M",
+      "cover": "/games/context-switch-champion/cover.webp",
+      "coverAlt": "Floating glass task windows on a midnight network of connected dots: an Odd or even? card showing 7, a Match the shape card with a Rule changed tag, a memory card with three symbols, an AI agent notification, an incident alert and two paused tasks",
+      "ogImage": "/games/context-switch-champion/og.jpg",
+      "seo": {
+        "title": "Context Switch Champion: a brain game | Putik Dhiraramanti",
+        "description": "Switch rules, recover interrupted tasks and triage fake notifications in Context Switch Champion, a free science-inspired brain game on putik.ai."
+      },
+      "theme": {
+        "background": "#080b1f",
+        "accent": "#b69cff"
+      },
+      "entry": {
+        "type": "script",
+        "isolate": "shadow",
+        "fonts": "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap",
+        "styles": [
+          "/games/context-switch-champion/game/game.css"
+        ],
+        "scripts": [
+          "/games/context-switch-champion/game/game.js"
+        ],
+        "mount": "ContextSwitch.mount",
+        "minHeight": "760px",
+        "scrollIntoViewOn": "[data-start]"
+      },
+      "personalBest": {
+        "storageKey": "contextSwitchChampion.v1",
+        "path": "best.rush",
+        "format": "number",
+        "label": "Your best"
+      },
+      "howToPlay": [
+        "Each task is easy: odd or even, below or above 5, match a card by shape, colour or number, read a colour word or name its ink. The banner above the task says which rule applies right now, and it changes. Answer by the rule you see, not the one you just used.",
+        "Interruptions park the task you were doing in a tab. Finish the interruption, then go back: the first right answer after returning earns a Context Recovery Bonus. Memory Vault asks you to memorise a few symbols before you are pulled away, then rebuild them when you come back.",
+        "Notifications arrive with a tag. Incidents and approvals due in under 10 minutes are Now; AI drafts, questions and reminders are Later; FYI, reactions and newsletters are Dismiss. Focus Mode holds the non-urgent ones for 12 seconds.",
+        "Accuracy is worth more than speed, and leaving unfinished work for no reason costs points. Tap the answers, or use 1 to 5 and the arrow keys; N, L and D answer the top notification, F turns on Focus Mode and Esc pauses. The game pauses itself if you leave the tab.",
+        "Switch Rush lasts two minutes. AI Overload is endless, Everything Is Urgent is a 75-second boss, the Daily Brain Challenge gives everyone the same run each day, and Brain Gym lets you practise one challenge without a clock."
+      ],
+      "about": [
+        "Context Switch Champion is an original game inspired by Putik Dhiraramanti's observations about working in the AI era, when one person can end up juggling several AI agents, documents, meetings and notifications at once. It turns that feeling into short rounds that build from one calm task to absolute cognitive chaos.",
+        "The tasks borrow from classic cognitive psychology experiments on task switching, Stroop interference, working memory and interruptions, and the game's Science section explains them with references. It is practice for these specific in-game tasks, not a test or a treatment, and it makes no claim to improve intelligence, productivity or real-world multitasking. All notifications are fictional. Free to play in any browser, with no sign-up; your history stays on your device."
+      ],
+      "keywords": [
+        "brain game",
+        "task switching game",
+        "cognitive game",
+        "Stroop game",
+        "memory game",
+        "multitasking game",
+        "browser game"
+      ],
+      "leaderboard": {
+        "boards": [
+          {
+            "id": "rush",
+            "label": "Switch Rush",
+            "format": "number"
+          },
+          {
+            "id": "daily",
+            "label": "Daily Brain Challenge",
+            "format": "number"
+          },
+          {
+            "id": "overload",
+            "label": "AI Overload",
+            "format": "number"
+          }
+        ]
+      }
     }
   ]
 }

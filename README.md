@@ -167,6 +167,8 @@ The landing page adapts by itself: a single game gets a wide card, two games sit
 
 Each game keeps its own scores under its own storage key; the site only reads them. Game code is only downloaded on that game's own page, when its stage scrolls into view.
 
+**Context Switch Champion** is an original game (no company family; its own midnight, lavender, cyan, mint and amber palette). The site serves the built `games/context-switch-champion/game/game.js` and `game.css`; the React source, simulated-player balance tool and cover tool are in `tools/context-switch-champion/` (see its README). Leaderboards: `rush`, `daily` (first run of the day) and `overload`; paused runs are never submitted.
+
 **Payment Passport** lives in `games/payment-passport/game/` (a trivia game: `questions.js` holds the question bank with a source for every published fact; `registry.js` holds the markets). Its working copy, tests and cover tool live outside this repo. Change facts only after checking a source.
 
 **Payment Rush** lives in `games/payment-rush/game/`. Those five files are the finished prototype. Don't edit them as part of site changes.
