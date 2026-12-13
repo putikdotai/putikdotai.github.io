@@ -1,7 +1,7 @@
 // Brain Gym: untimed practice on one module. Difficulty adapts to recent accuracy (allowed
 // here, never in Switch Rush, Daily or Benchmark). Wrong answers explain themselves and can be retried.
 import { rng, pick } from '../core/rng.js';
-import { MODULES } from '../tasks/index.js';
+import { MODULES, ruleInfo } from '../tasks/index.js';
 import { makeVault, scoreRecall } from '../tasks/memory.js';
 import { makeNote, explain as noteExplain, BOSS_LINES } from '../tasks/notify.js';
 
@@ -26,11 +26,12 @@ export class Gym {
   constructor(module, { access = false, seed = String(Date.now()) } = {}) {
     this.module = module; this.access = access; this.r = rng('gym:' + module + ':' + seed);
     this.level = 0; this.recent = []; this.n = 0; this.right = 0; this.lastRule = null; this.streak = 0; this.best = 0;
+    this.items = 0; this.retrying = false; this.byRule = {}; this.startLevel = 0;
     this.next();
   }
   get levels() { return LEVELS[this.module]; }
   next() {
-    this.feedback = null; this.n0 = performance.now?.() ?? 0;
+    this.feedback = null; this.retrying = false; this.items++;
     const L = this.levels[this.level];
     if (this.module === 'memory') { this.vault = makeVault(this.r, L.len); this.stage = 'memorize'; this.trial = null; return; }
     if (this.module === 'notify') { this.note = makeNote(this.r, { now: 0.34, later: 0.33, dismiss: 0.33 }); if (L.fake) this.note.shout = pick(this.r, BOSS_LINES); this.trial = null; return; }
@@ -40,7 +41,17 @@ export class Gym {
     this.lastRule = rule;
   }
   lockVault() { if (this.stage !== 'memorize') return; this.stage = 'between'; this.trial = MODULES.number.makeTrial(this.r, 'parity', {}); }
+  /** What the current item practises, for the end-of-set summary. */
+  label() {
+    if (this.module === 'memory') return `${this.vault.len}-symbol sequences`;
+    if (this.module === 'notify') return { now: 'Now calls', later: 'Later calls', dismiss: 'Dismiss calls' }[this.note.action];
+    if (this.module === 'aiqc') return { ok: 'Spotting good output', count: 'Too many items', number: 'Wrong numbers', order: 'Wrong order', missing: 'Missing requirements' }[this.trial.answer];
+    return ruleInfo(this.module, this.trial.rule, this.access).label;
+  }
   score(correct, explanation) {
+    // A retry is practice: it gets feedback but doesn't change the stats or the level.
+    if (this.retrying) { this.feedback = { correct, explanation, moved: 0, retry: true }; return this.feedback; }
+    const k = this.label(); const t = (this.byRule[k] ||= [0, 0]); t[1]++; if (correct) t[0]++;
     this.n++; if (correct) { this.right++; this.streak++; this.best = Math.max(this.best, this.streak); } else this.streak = 0;
     this.recent.push(correct); if (this.recent.length > 8) this.recent.shift();
     const acc = this.recent.filter(Boolean).length / this.recent.length;
@@ -71,5 +82,11 @@ export class Gym {
     }
   }
   undo() { if (this.stage === 'recall' && this.input.length) this.input.pop(); }
-  retry() { this.feedback = null; if (this.module === 'memory') { this.stage = 'memorize'; this.vault.input = []; } }
+  retry() { this.feedback = null; this.retrying = true; if (this.module === 'memory') { this.stage = 'memorize'; this.input = []; } }
+  summary() {
+    const rows = Object.entries(this.byRule).map(([k, [r, n]]) => ({ k, r, n, rate: r / n }));
+    const hard = rows.filter((x) => x.n >= 2 && x.rate < 1).sort((a, b) => a.rate - b.rate)[0] || null;
+    return { answered: this.n, right: this.right, accuracy: this.n ? Math.round((100 * this.right) / this.n) : null, best: this.best,
+      level: this.level + 1, levels: this.levels.length, rows: rows.sort((a, b) => b.n - a.n), hard };
+  }
 }

@@ -41,7 +41,7 @@ export default function App() {
     case 'science': el = <Science onBack={() => go('home')} />; break;
     case 'settings': el = <Settings settings={settings} setSettings={setSettings} onBack={() => go('home')} onReset={() => { const d = { ...load(), best: {}, daily: {}, history: [], played: 0, settings }; save(d); setData(d); }} />; break;
     case 'gym': el = <GymPick onPick={(m) => go('gym', m)} onBack={() => go('home')} />; break;
-    case 'gymplay': el = <GymView key={view.key} module={view.module} settings={settings} onBack={() => go('gym')} />; break;
+    case 'gymplay': el = <GymView key={view.key} module={view.module} settings={settings} onBack={() => go('gym')} onHome={() => go('home')} />; break;
     default: el = <Home data={data} go={go} setSettings={setSettings} />;
   }
   return (<div className={'csc ' + (env.embedded ? 'embedded' : 'standalone') + (calm ? ' calm' : '')}><Backdrop energy={energy} calm={calm} />{el}</div>);

@@ -11,3 +11,13 @@
 .gfb div{color:var(--ink)}
 .gfb .row{grid-column:1/-1;justify-content:flex-start}
 @media (max-width:620px){.gym-list{grid-template-columns:1fr}}
+.gtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gq{color:var(--muted);font-size:14px;font-weight:500}
+.gprog{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:-4px 0 12px}
+.gprog i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--cyan));transition:width .25s}
+.gsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.gbreak{padding:14px;display:grid;gap:8px;margin-bottom:14px}
+.grow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.gbar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.gbar i{display:block;height:100%;background:var(--mint)}
+.grow b{text-align:right}
+@media (max-width:600px){.gsum{grid-template-columns:1fr}}
