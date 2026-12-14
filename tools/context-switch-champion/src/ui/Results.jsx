@@ -66,7 +66,7 @@ export default function Results({ r, best, onReplay, onHome, onGym }) {
           <div className="sug glass">
             <span className="lbl">Suggested practice</span>
             <p>{sug[2]}</p>
-            <button className="btn small" onClick={() => onGym(sug[0])}><Icon name="gym" size={18} />Brain Gym: {NAMES[sug[0]]}</button>
+            <button className="btn small" onClick={() => onGym(sug[0])}><Icon name="gym" size={18} />Practice Lab: {NAMES[sug[0]]}</button>
           </div>
         </section>
         <section className="stats">

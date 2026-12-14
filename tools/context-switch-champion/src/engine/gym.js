@@ -1,4 +1,4 @@
-// Brain Gym: untimed practice on one module. Difficulty adapts to recent accuracy (allowed
+// Practice Lab: untimed practice on one module. Difficulty adapts to recent accuracy (allowed
 // here, never in Switch Rush, Daily or Benchmark). Wrong answers explain themselves and can be retried.
 import { rng, pick } from '../core/rng.js';
 import { MODULES, ruleInfo } from '../tasks/index.js';

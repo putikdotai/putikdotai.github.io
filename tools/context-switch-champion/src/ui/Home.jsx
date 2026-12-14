@@ -14,7 +14,7 @@ export default function Home({ data, go, setSettings }) {
     { id: 'overload', icon: 'infinite', name: 'AI Overload', line: 'Endless. Agents, pings and pending reviews pile up. Keep the load meter out of the red.', best: b.overload != null ? 'Best ' + mmss(b.overload) : null },
     { id: 'boss', icon: 'swords', name: 'Boss: Everything Is Urgent', line: '75 seconds. Every sender shouts URGENT. Only the tag tells the truth.', best: b.boss != null ? 'Best ' + fmt(b.boss) : null },
     { id: 'daily', icon: 'calendar', name: 'Daily Brain Challenge', line: 'Same tasks, schedule and scoring for everyone today. First complete run counts.', best: dailyDone ? 'Today ' + fmt(dailyDone.score) : 'Not played today' },
-    { id: 'gym', icon: 'gym', name: 'Brain Gym', line: 'Untimed practice on one challenge. Adapts to you, explains every miss.', best: null },
+    { id: 'gym', icon: 'gym', name: 'Practice Lab', line: 'Untimed practice on one challenge. Adapts to you, explains every miss.', best: null },
   ];
   return (
     <div className="screen home">

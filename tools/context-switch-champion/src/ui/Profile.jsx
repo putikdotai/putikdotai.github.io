@@ -58,7 +58,7 @@ export default function Profile({ data, onBack, onBench, onGym }) {
                 <li><span>Benchmark</span><b className="num">{fmt(b.bench)}</b></li>
               </ul>
             </div>
-            {lows.length > 0 && <div className="glass card"><h3>Worth practising</h3>{lows.map((x) => <button key={x.id} className="btn small practice" onClick={() => onGym(x.gym)}><Icon name="gym" size={18} />{x.label}: Brain Gym {NAMES[x.gym]}</button>)}</div>}
+            {lows.length > 0 && <div className="glass card"><h3>Worth practising</h3>{lows.map((x) => <button key={x.id} className="btn small practice" onClick={() => onGym(x.gym)}><Icon name="gym" size={18} />{x.label}: Practice Lab {NAMES[x.gym]}</button>)}</div>}
           </section>
         </div>
       )}

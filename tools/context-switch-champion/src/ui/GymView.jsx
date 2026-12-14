@@ -17,7 +17,7 @@ export function GymPick({ onPick, onBack }) {
   return (
     <div className="screen narrow">
       <div className="top"><button className="btn ghost small" onClick={onBack}><Icon name="home" size={18} />Home</button></div>
-      <T1>Brain Gym</T1>
+      <T1>Practice Lab</T1>
       <p className="muted">Untimed practice on one challenge. Difficulty adapts to your recent accuracy, and every miss explains itself.</p>
       <div className="gym-list">{LIST.map((m) => <button key={m} className="mode glass" onClick={() => onPick(m)}><span className="mode-ico"><Icon name={ICON[m]} size={22} /></span><span className="mode-txt"><b>{NAMES[m]}</b><span>{GYM_INFO[m]}</span></span></button>)}</div>
     </div>
@@ -43,7 +43,7 @@ export default function GymView({ module, settings, onBack, onHome }) {
     const S = g.summary();
     return (
       <div className="screen gym">
-        <div className="top"><button className="btn ghost small" onClick={onBack}><Icon name="gym" size={18} />Brain Gym</button></div>
+        <div className="top"><button className="btn ghost small" onClick={onBack}><Icon name="gym" size={18} />Practice Lab</button></div>
         <T1 className="gtitle">Practice done</T1>
         <p className="muted">{NAMES[module]} · untimed practice, so these numbers aren’t compared with your rounds.</p>
         <div className="gsum">
