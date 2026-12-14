@@ -129,7 +129,8 @@
     html += '<div class="lb-you">';
     if (p) {
       html += '<p>Playing as <b><bdi>' + esc(p.name) + '</bdi> <span class="lb-tag">#' + esc(p.tag) + "</span></b>" +
-        (d && d.me && d.me.rank ? ". Your rank here: <b>#" + d.me.rank + "</b>, best " + fmt(d.me.score, state.board) + "." : d ? ". No score on this board yet." : ".") + "</p>" +
+        (d && d.me && d.me.rank ? ". Your rank here: <b>#" + d.me.rank + "</b>, best " + fmt(d.me.score, state.board) + "." : d && d.me && d.me.held ? "." : d ? ". No score on this board yet." : ".") +
+        (d && d.me && d.me.held ? " <span class=\"lb-held\">Your " + fmt(d.me.held, state.board) + " is a new record and is waiting for review. It will appear here once it’s approved.</span>" : "") + "</p>" +
         '<div class="lb-you-actions"><button type="button" class="lb-link" data-lb-act="rename">Change name</button><button type="button" class="lb-link lb-link--quiet" data-lb-act="remove">Remove my scores</button></div>';
     } else {
       html += "<p>" + (unsaved ? "Your last score (" + fmt(unsaved.score, unsaved.board) + ") is only in this browser." : "Your scores stay in this browser until you add a nickname.") + "</p>" +
@@ -333,7 +334,8 @@
         var line = rankLine(r);
         toast((r.improved ? "<b>New best on the leaderboard.</b> " : "<b>Score saved.</b> Your best stays: ") + esc(line) + ".", { actions: SEE });
       } else {
-        toast(esc(r.message || "Score saved."), { actions: SEE, ms: 9000 });
+        // held for review: keep the message up until the player closes it
+        toast(r.status === "held" ? "<b>" + fmt(run.score, run.board) + " saved for review.</b> " + esc(r.message || "") : esc(r.message || "Score saved."), { actions: SEE, stay: r.status === "held", ms: 9000 });
       }
       if (state.board !== run.board) { state.board = run.board; state.data = null; }
       load();

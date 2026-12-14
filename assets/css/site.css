@@ -457,3 +457,5 @@ div.ph, p.ph, li.ph { display: block; padding: .8rem 1rem; margin: .5rem 0; line
   .tl-panel { grid-template-rows: 1fr !important; }
   a { text-decoration: underline; }
 }
+
+.lb-held{display:block;margin-top:4px;color:var(--ink-2,#4a5262);font-weight:500}
